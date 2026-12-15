@@ -7,6 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from .checkout import git_environment
 from .task import diagnose, gold, parse, prompt, public, score
 
 UPSTREAM = "37ee1f9d18b22e3f33eb8d21a028c3eb828c512a"
@@ -15,10 +16,11 @@ UPSTREAM = "37ee1f9d18b22e3f33eb8d21a028c3eb828c512a"
 def load_loop(repo):
     repo = Path(repo).resolve()
     rev = subprocess.check_output(
-        ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
+        ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True, env=git_environment()
     ).strip()
     if rev != UPSTREAM or subprocess.check_output(
-        ["git", "-C", str(repo), "status", "--porcelain", "--", "ouroboros"]
+        ["git", "-C", str(repo), "status", "--porcelain", "--", "ouroboros"],
+        env=git_environment(),
     ):
         raise RuntimeError("Unexpected Ouroboros revision or local source changes")
     sys.path.insert(0, str(repo))

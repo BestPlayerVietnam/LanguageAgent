@@ -2,7 +2,6 @@
 
 import importlib
 import json
-import os
 import queue
 import subprocess
 import sys
@@ -10,6 +9,7 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
+from .checkout import git_environment
 from .engine import UPSTREAM
 from .evidence import SOURCES, augment, fingerprint, parse_route, route_question
 from .klan import klan_batch
@@ -541,21 +541,7 @@ def load_workflow(repo):
     """Use the same immutable checkout as the baseline, with a fresh scoped registry."""
     root = Path(repo).resolve()
     git = ["git", "-C", str(root)]
-    redirected = {
-        "GIT_DIR",
-        "GIT_WORK_TREE",
-        "GIT_INDEX_FILE",
-        "GIT_COMMON_DIR",
-        "GIT_NAMESPACE",
-        "GIT_OBJECT_DIRECTORY",
-        "GIT_ALTERNATE_OBJECT_DIRECTORIES",
-    }
-    env = {
-        name: value
-        for name, value in os.environ.items()
-        if name.upper() not in redirected and not name.upper().startswith("GIT_CONFIG_")
-    }
-    env["GIT_OPTIONAL_LOCKS"] = "0"
+    env = git_environment()
     revision = subprocess.check_output(
         [*git, "rev-parse", "HEAD"], text=True, env=env
     ).strip()

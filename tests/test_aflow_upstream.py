@@ -37,6 +37,19 @@ class UpstreamAFlowTests(unittest.TestCase):
             raise unittest.SkipTest("Install the pinned AFlow checkout and NumPy")
         cls.backend = load_aflow(cls.repo)
 
+    def test_revision_check_is_isolated_from_partial_git_environment(self):
+        with patch.dict(
+            "os.environ",
+            {
+                "GIT_CONFIG_COUNT": "4",
+                "GIT_DIR": "missing-repo",
+                "GIT_INDEX_FILE": "missing-index",
+            },
+        ):
+            self.assertEqual(
+                load_aflow(self.repo).provenance(), self.backend.provenance()
+            )
+
     def test_upstream_parent_distribution_and_random_draws_match_oracles(self):
         np = self.backend.numpy
         with self.backend.session(19) as runtime:

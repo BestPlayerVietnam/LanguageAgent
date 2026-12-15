@@ -25,6 +25,8 @@ from tempfile import TemporaryDirectory
 from types import CodeType, ModuleType, SimpleNamespace
 from typing import Any, Literal, Optional
 
+from .checkout import git_environment
+
 AFLOW_REVISION = "3f457218fc716093fe53f6df8a5d5e6379d66346"
 _SOURCE_SHA256: dict[str, str] = {
     "LICENSE": "bce279a8f86499db0f9b1962884544108e4f81705d7c966ad59c66917b1131e5",
@@ -150,6 +152,7 @@ def load_aflow(repo=None) -> UpstreamAFlow:
     try:
         output = subprocess.check_output(
             ["git", "-C", str(path), "rev-parse", "--show-toplevel", "HEAD"],
+            env=git_environment(),
             text=True,
             encoding="utf-8",
             stderr=subprocess.DEVNULL,

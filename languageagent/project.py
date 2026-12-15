@@ -14,6 +14,7 @@ from uuid import uuid4
 
 from . import corpus
 from .budget import GRAPH_ARMS, TOOL_ARMS, load_plan
+from .checkout import git_environment
 from .datasets import SOURCES as CORPORA
 from .datasets import prepare
 from .evidence import SOURCES, Examples, nlp_batch
@@ -173,7 +174,9 @@ def doctor(data, cli, nlp):
     for module, item in commits.items():
         repo = ROOT / "modules" / module
         actual = subprocess.check_output(
-            ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
+            ["git", "-C", str(repo), "rev-parse", "HEAD"],
+            text=True,
+            env=git_environment(),
         ).strip()
         if actual != item["commit"]:
             raise RuntimeError(f"Wrong {module} revision")
