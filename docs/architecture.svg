@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1010" viewBox="0 0 1180 1010" role="img" aria-labelledby="title desc">
+<title id="title">LanguageAgent. От поиска инструкций до оценки на документах RuSERRC</title>
+<desc id="desc">Слева показаны конфигурации с фиксированной схемой и GEPA, справа — парный поиск AFlow через инструменты Ouroboros. Только в первой серии предусмотрена независимая оценка. KLAN отдельно проверяет границы.</desc>
+<rect x="0" y="0" width="1180" height="1010" rx="20" fill="#F6F9FC" stroke="none" stroke-width="1.6"/>
+<rect x="31" y="25" width="1118" height="109" rx="16" fill="#122D45" stroke="none" stroke-width="1.6"/>
+<text x="59" y="70" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#fff">LanguageAgent</text>
+<text x="59" y="108" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#CEDEED">RuSERRC v2   /   Термины и отношения   /   Веса модели фиксированы</text>
+<circle cx="902" cy="61" r="6" fill="#F9CA72"/>
+<text x="920" y="68" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#FFE4A2">Проверено без API</text>
+<rect x="71" y="155" width="1038" height="72" rx="14" fill="#FFFFFF" stroke="#CAD8E3" stroke-width="1.6"/>
+<text x="92" y="185" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#122D45">Данные для поиска</text>
+<text x="92" y="211" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#455F72">Тексты и разметка train</text>
+<path d="M360 171v40" stroke="#DCE4EC" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="387" y="185" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#122D45">Модель рефлексии</text>
+<text x="387" y="211" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#455F72">Изучает ошибки и правит план</text>
+<path d="M726 171v40" stroke="#DCE4EC" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="754" y="185" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#122D45">Лимиты для каждого метода</text>
+<text x="754" y="211" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#455F72">Запросы, токены и стоимость</text>
+<path d="M322 227 v28" stroke="#265AAF" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<path d="M316 248 l6 7 6 -7" stroke="#265AAF" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="71" y="260" width="502" height="125" rx="14" fill="#E5EEFF" stroke="none" stroke-width="1.6"/>
+<text x="93" y="290" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265AAF">01     ФИКСИРОВАННАЯ СХЕМА</text>
+<text x="93" y="324" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#122D45">GEPA и сравнения   /   8 вариантов</text>
+<text x="93" y="362" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#455F72">Поочерёдная правка инструкций</text>
+<path d="M322 386 v27" stroke="#265AAF" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<path d="M316 406 l6 7 6 -7" stroke="#265AAF" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="71" y="418" width="502" height="155" rx="14" fill="#fff" stroke="#B6CAF0" stroke-width="1.6"/>
+<text x="93" y="453" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#122D45">Прямой вызов или Ouroboros</text>
+<text x="93" y="485" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#455F72">Целевая LLM, заданный порядок этапов</text>
+<rect x="93" y="506" width="176" height="45" rx="8" fill="#ECF2FF" stroke="none" stroke-width="1.6"/>
+<text x="181" y="536" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#265AAF">Извлечение</text>
+<path d="M279 528h48m-8 -6l8 6 -8 6" stroke="#265AAF" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="339" y="506" width="212" height="45" rx="8" fill="#ECF2FF" stroke="none" stroke-width="1.6"/>
+<text x="445" y="536" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#265AAF">Проверка*</text>
+<path d="M322 573 v36" stroke="#265AAF" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<path d="M316 602 l6 7 6 -7" stroke="#265AAF" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<path d="M71 652H35V321H67" stroke="#265AAF" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="6 7"/>
+<path d="M59 315l8 6 -8 6" stroke="#265AAF" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<path d="M858 227 v28" stroke="#007565" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<path d="M852 248 l6 7 6 -7" stroke="#007565" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="607" y="260" width="502" height="125" rx="14" fill="#DDF3EE" stroke="none" stroke-width="1.6"/>
+<text x="629" y="290" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#007565">02     ПОИСК СТРУКТУРЫ</text>
+<text x="629" y="324" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#122D45">AFlow   /   2 варианта</text>
+<text x="629" y="362" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#455F72">Правка текста или структуры графа</text>
+<path d="M858 386 v27" stroke="#007565" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<path d="M852 406 l6 7 6 -7" stroke="#007565" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="607" y="418" width="502" height="155" rx="14" fill="#fff" stroke="#99D1C6" stroke-width="1.6"/>
+<text x="629" y="453" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#122D45">Ouroboros с инструментами</text>
+<text x="629" y="485" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#455F72">Целевая LLM внутри инструментов</text>
+<rect x="629" y="506" width="176" height="45" rx="8" fill="#E0F3EE" stroke="none" stroke-width="1.6"/>
+<text x="717" y="536" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#007565">Извлечение</text>
+<path d="M815 528h48m-8 -6l8 6 -8 6" stroke="#007565" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="875" y="506" width="212" height="45" rx="8" fill="#E0F3EE" stroke="none" stroke-width="1.6"/>
+<text x="981" y="536" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#007565">Проверка*</text>
+<path d="M858 573 v36" stroke="#007565" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<path d="M852 602 l6 7 6 -7" stroke="#007565" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<path d="M1109 652H1145V321H1113" stroke="#007565" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="6 7"/>
+<path d="M1121 315l-8 6 8 6" stroke="#007565" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="71" y="613" width="1038" height="82" rx="14" fill="#fff" stroke="#BFCFDC" stroke-width="1.6"/>
+<text x="590" y="647" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#122D45">Валидация   /   среднее F1 по документам</text>
+<text x="590" y="676" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#455F72">Следующая правка по истории выполнения или фиксация лучшей программы</text>
+<path d="M322 695 v33" stroke="#265AAF" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<path d="M316 721 l6 7 6 -7" stroke="#265AAF" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<path d="M858 695 v33" stroke="#007565" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<path d="M852 721 l6 7 6 -7" stroke="#007565" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="71" y="732" width="502" height="108" rx="14" fill="#E5EEFF" stroke="none" stroke-width="1.6"/>
+<rect x="607" y="732" width="502" height="108" rx="14" fill="#DDF3EE" stroke="none" stroke-width="1.6"/>
+<text x="93" y="762" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265AAF">ПОСЛЕ ФИКСАЦИИ</text>
+<text x="629" y="762" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#007565">ТЕХНИЧЕСКИЙ ПИЛОТ</text>
+<text x="93" y="795" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#122D45">Независимый тест запланирован</text>
+<text x="93" y="821" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#455F72">Парная разность micro-F1 и цена</text>
+<text x="629" y="795" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#122D45">Повторное исполнение графов</text>
+<text x="629" y="821" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#455F72">Только обучающие документы</text>
+<rect x="71" y="862" width="1038" height="69" rx="12" fill="#FFF1DF" stroke="#F1D7B5" stroke-width="1.6"/>
+<text x="93" y="903" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#975119">KLAN</text>
+<text x="181" y="903" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#6D411F">Диагностика границ при повторном запуске. На ответ модели не влияет.</text>
+<text x="71" y="964" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#455F72">* Проверка вызывается для каждого кандидата, если этот этап включён.</text>
+<text x="71" y="991" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#455F72">Пунктир показывает возврат оценки в поиск. Для базовых вариантов поиск отключён.</text>
+</svg>
