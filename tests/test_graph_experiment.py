@@ -67,6 +67,21 @@ class GraphExperiment(unittest.TestCase):
         self.assertEqual(row["arms"]["aflow_structural"]["application"], 24)
         self.assertFalse(row["fits_call_limits"])
 
+    def test_calibration_envelope_is_explicit_and_preserves_run_caps(self):
+        plan = load_plan(
+            EXAMPLE.with_name("aflow-calibration.json"), GRAPH_ARMS, 150, 0.25
+        )
+        config = AFlowConfig(max_rounds=1, max_proposals=1, validation_repeats=1)
+        self.assertEqual(sum(v.calls for v in plan.allocations().values()), 150)
+        self.assertEqual(sum(v.tokens for v in plan.allocations().values()), 580000)
+        self.assertEqual(
+            sum(v.usd for v in plan.allocations().values()), plan.total.usd
+        )
+        for k in (1, 3, 15, 23, 24):
+            row = cli.forecast(1, 1, 1, config, k, plan)
+            self.assertEqual(row["calls"], 12 + 3 * k)
+            self.assertEqual(row["fits_call_limits"], k <= 23)
+
     def test_route_and_budget_checked_before_provider(self):
         with (
             patch.object(cli.router, "require_key", side_effect=AssertionError("key")),
