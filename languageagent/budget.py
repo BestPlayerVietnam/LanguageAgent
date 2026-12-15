@@ -11,8 +11,9 @@ from .optimize import ARMS, CONTROLS, SEARCH_ARMS, VERIFIED_ARMS
 DEFAULT_RATES = (0.10, 0.15)
 # Pinned GEPA 0.1.4 default EpochShuffledBatchSampler pads each epoch to this size.
 MINIBATCH_SIZE = 3
-SEARCH = frozenset((*SEARCH_ARMS, "one_edit"))
-ALL_ARMS = frozenset((*ARMS, *CONTROLS, "one_edit"))
+GRAPH_ARMS = ("aflow_fixed", "aflow_structural")
+SEARCH = frozenset((*SEARCH_ARMS, "one_edit", *GRAPH_ARMS))
+ALL_ARMS = frozenset((*ARMS, *CONTROLS, "one_edit", *GRAPH_ARMS))
 PHASES = {"train": "search", "val": "search", "test": "application"}
 DIMENSIONS = ("calls", "tokens", "usd")
 MILLION = Decimal(1_000_000)
@@ -329,6 +330,8 @@ def pilot_feasibility(
 ):
     """Closed-form lower bound and full-candidate scenarios; no texts or model calls."""
     arms = validate_arms(arms)
+    if set(arms).intersection(GRAPH_ARMS):
+        raise ValueError("GEPA call estimates do not apply to AFlow")
     for value, name in (
         (train, "train"),
         (val, "val"),
