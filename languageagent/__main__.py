@@ -9,8 +9,10 @@ from importlib.metadata import version
 from pathlib import Path
 
 from . import corpus, router
+from .budget import BudgetExceeded, load_plan, pilot_feasibility
 from .corpus import read, save, split
 from .engine import UPSTREAM, Engine, load_loop
+from .fixture import Fixture
 from .klan import benchmark
 from .optimize import (
     ARMS,
@@ -30,30 +32,32 @@ KLAN = (
 )
 
 
-class Fixture:
-    """Offline transport. Generate test items only from the public task input."""
+def arms_for(args):
+    return (
+        list(ARMS)
+        + (["one_edit"] if args.one_edit else [])
+        + (list(CONTROLS) if args.control else [])
+    )
 
-    fixture = True
-    model = router.MODEL
-    calls = 0
-    tokens = 0
-    cost = 0.0
 
-    def call(self, messages, arm, phase, uid, kind="extract"):
-        self.calls += 1
-        if kind == "reflect":
-            return "Тестовая инструкция для проверки передачи параметров.", {}
-        if kind == "verify":
-            return '{"answer":"YES"}', {}
-        if self.task == "ner":
-            raw = '{"items":[[0,1]]}'
-        else:
-            # An arbitrary synthetic relation exercises RE verification without labels.
-            content = next(m["content"] for m in messages if m["role"] == "user")
-            spans = json.loads(content.rsplit("нумерация с нуля: ", 1)[1])
-            items = [[spans[0][0], spans[1][0], "COMPARE"]] if len(spans) >= 2 else []
-            raw = json.dumps({"items": items})
-        return raw, {"prompt_tokens": 0, "completion_tokens": 0, "cost": 0.0}
+def prepare_splits(args):
+    """Keep a paid calibration entirely within train, with disjoint subsets."""
+    if min(args.train, args.val, args.test) < 0:
+        raise ValueError("Document counts cannot be negative")
+    if args.pilot:
+        if min(args.train, args.val, args.test) < 1:
+            raise ValueError("Pilot requires explicit positive train/val/test sizes")
+        middle = args.train + args.val
+        docs = split(args.data, "train", args.task, middle + args.test)
+        return docs[: args.train], docs[args.train : middle], docs[middle:]
+    if args.mode == "smoke":
+        subset = split(args.data, "train", args.task, 4)
+        return subset[:2], split(args.data, "val", args.task, 2), subset[2:]
+    return (
+        split(args.data, "train", args.task, args.train),
+        split(args.data, "val", args.task, args.val),
+        None,
+    )
 
 
 def run(args):
@@ -62,7 +66,57 @@ def run(args):
         raise ValueError("Invalid budget")
     if fixture:
         args.train, args.val, args.test, args.steps = 2, 2, 2, 2
-    else:
+    arms = arms_for(args)
+    plan = (
+        load_plan(args.budget_plan, arms, args.max_calls, args.usd)
+        if args.budget_plan
+        else None
+    )
+    train, val, reserved = prepare_splits(args)
+    manifest = read(args.data / "manifest.json")
+    available = manifest["splits"]["test"]["re_docs" if args.task == "re" else "docs"]
+    if reserved is None and not (0 <= args.test <= available):
+        raise ValueError("Invalid test size")
+    n = len(reserved) if reserved is not None else args.test or available
+    forecast = pilot_feasibility(
+        arms,
+        len(train),
+        len(val),
+        n,
+        args.steps,
+        plan,
+        max_calls=args.max_calls,
+        usd=args.usd,
+    )
+    if args.mode == "preflight":
+        print(
+            json.dumps(
+                {
+                    "task": args.task,
+                    "pilot": args.pilot,
+                    "test_loaded": False,
+                    "train": [d["id"] for d in train],
+                    "validation": [d["id"] for d in val],
+                    "application_from_train": [d["id"] for d in reserved]
+                    if reserved
+                    else None,
+                    "forecast": forecast,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return
+    if not fixture:
+        if not forecast["lower_bound"]["fits_call_limits"]:
+            raise ValueError(
+                "Call limits below mandatory work. Run preflight before changing scope."
+            )
+        if not forecast["scenarios"][0]["fits_call_limits"]:
+            print(
+                "Warning: even with zero checks, scoring each change can exceed call limits.",
+                file=sys.stderr,
+            )
         router.require_key()
     route = (
         {"model": "fixture", "provider": "offline"}
@@ -70,29 +124,25 @@ def run(args):
         else router.check(args.model, args.provider)
     )
     loop = load_loop(args.ouroboros)
+    mode = "pilot" if args.pilot and not fixture else args.mode
     folder = args.out / (
-        args.mode + "-" + args.task + "-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+        mode + "-" + args.task + "-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     )
     folder.mkdir(parents=True, exist_ok=False)
     print("Run:", folder, flush=True)
     api = (
         Fixture()
         if fixture
-        else router.Router(route, folder, args.seed, args.max_calls, args.usd)
+        else router.Router(
+            route, folder, args.seed, args.max_calls, args.usd, budget=plan
+        )
     )
     if fixture:
         api.task = args.task
-    train = split(args.data, "train", args.task, args.train)
-    val = split(args.data, "val", args.task, args.val)
     random.Random(args.seed).shuffle(train)
-    arms = (
-        list(ARMS)
-        + (["one_edit"] if args.one_edit else [])
-        + (list(CONTROLS) if args.control else [])
-    )
     config = {
         "provider": route,
-        "protocol": "gepa-component-verification-v2",
+        "protocol": "gepa-component-verification-v3",
         "gepa": version("gepa"),
         "ouroboros": UPSTREAM,
         "seed": args.seed,
@@ -102,8 +152,13 @@ def run(args):
         "steps": args.steps,
         "train": [x["id"] for x in train],
         "validation": [x["id"] for x in val],
-        "test_size": args.test,
-        "manifest": read(args.data / "manifest.json"),
+        "test_size": n,
+        "application_source": "train" if reserved is not None else "test",
+        "application_from_train": [d["id"] for d in reserved] if reserved else None,
+        "budget_plan": plan.as_dict() if plan else None,
+        "pilot": args.pilot,
+        "budgets_enforced": plan is not None and not fixture,
+        "manifest": manifest,
         "max_calls": args.max_calls,
         "usd": args.usd,
         "python": sys.version,
@@ -115,6 +170,7 @@ def run(args):
     }
     save(folder / "protocol.json", config)
     try:
+        save(folder / "forecast.json", forecast)
         engine = Engine(api, loop, args.task, folder)
         plans = {k: base(args.task, verified=k in VERIFIED_ARMS) for k in arms}
         for name in SEARCH_ARMS:
@@ -126,12 +182,12 @@ def run(args):
         if args.one_edit:
             plans["one_edit"] = one_edit(engine, train)
         save(folder / "frozen.json", plans)
+        if not fixture:
+            api.freeze_search()
         search = api.calls
         print("Frozen plans. Evaluation", flush=True)
         test = (
-            split(args.data, "train", args.task, 4)[2:]
-            if fixture
-            else split(args.data, "test", args.task, args.test)
+            reserved if reserved is not None else split(args.data, "test", args.task, n)
         )
         rows = {k: [] for k in arms}
         for i, d in enumerate(test):
@@ -140,7 +196,10 @@ def run(args):
             for arm in arms[j:] + arms[:j]:
                 rows[arm].extend(engine.evaluate(arm, "test", plans[arm], [d]))
         res = {
-            "status": "fixture_only" if fixture else "complete",
+            "status": "fixture_only"
+            if fixture
+            else ("pilot_only" if args.pilot else "complete"),
+            "budget": None if fixture else api.budget_snapshot(),
             "calls": api.calls,
             "search_calls": search,
             "usd": api.cost,
@@ -167,7 +226,13 @@ def run(args):
     except BaseException as exc:
         save(
             folder / "incomplete.json",
-            {"error": type(exc).__name__, "calls": api.calls, "usd": api.cost},
+            {
+                "error": type(exc).__name__,
+                "calls": api.calls,
+                "usd": api.cost,
+                "budget": None if fixture else api.budget_snapshot(),
+                "violation": exc.as_dict() if isinstance(exc, BudgetExceeded) else None,
+            },
         )
         raise
 
@@ -176,9 +241,21 @@ def main():
     ap = argparse.ArgumentParser(
         description="RuSERRC v2. Only run makes paid model calls."
     )
-    ap.add_argument("mode", choices=["prepare", "check", "klan", "smoke", "run"])
+    ap.add_argument(
+        "mode", choices=["prepare", "check", "klan", "smoke", "run", "preflight"]
+    )
     ap.add_argument("--data", type=Path, default=Path("data"))
     ap.add_argument("--archive", type=Path)
+    ap.add_argument(
+        "--pilot",
+        action="store_true",
+        help="Use three disjoint train subsets. Never touches the test split.",
+    )
+    ap.add_argument(
+        "--budget-plan",
+        type=Path,
+        help="JSON ceilings per method and stage for real runs or preflight",
+    )
     ap.add_argument("--out", type=Path, default=Path("runs"))
     ap.add_argument("--ouroboros", type=Path, default=CACHE / "ouroboros")
     ap.add_argument("--klan", type=Path, default=KLAN)

@@ -1,7 +1,9 @@
 param(
-    [ValidateSet("check","smoke","run","klan","prepare")][string]$Mode="check",
+    [ValidateSet("check","smoke","run","klan","prepare","preflight")][string]$Mode="check",
     [ValidateSet("ner","re")][string]$Task="ner",
-    [int]$Seed=42, [double]$Budget=0.25, [int]$MaxCalls=150, [switch]$OneEdit, [switch]$Control
+    [int]$Seed=42, [double]$Budget=0.25, [int]$MaxCalls=150, [switch]$OneEdit, [switch]$Control,
+    [int]$Train=4, [int]$Val=4, [int]$Test=8, [int]$Steps=3,
+    [string]$BudgetPlan, [switch]$Pilot
 )
 $ErrorActionPreference="Stop"
 $python=Join-Path $env:LOCALAPPDATA 'LanguageAgent\venv\Scripts\python.exe'
@@ -17,6 +19,9 @@ try {
         $secret.Dispose()
     }
     $params=@('-m','languageagent',$Mode,'--task',$Task,'--seed',"$Seed",'--max-calls',"$MaxCalls",'--usd',$Budget.ToString([CultureInfo]::InvariantCulture))
+    $params += @('--train',"$Train",'--val',"$Val",'--test',"$Test",'--steps',"$Steps")
+    if ($Pilot) {$params += '--pilot'}
+    if ($BudgetPlan) {$params += @('--budget-plan',$BudgetPlan)}
     if ($OneEdit) {$params += '--one-edit'}
     if ($Control) {$params += '--control'}
     & $python @params

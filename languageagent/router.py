@@ -7,12 +7,14 @@ import shutil
 import subprocess
 import time
 from pathlib import Path
+from threading import Lock
 
+from .budget import DEFAULT_RATES, BudgetTracker, Limits, money
 from .corpus import digest
 
 MODEL = "qwen/qwen3.5-9b"
 TAG = "deepinfra/bf16"
-RATES = (0.10, 0.15)  # maximum USD per million tokens
+RATES = DEFAULT_RATES  # maximum USD per million tokens
 
 
 def wire(path, payload=None):
@@ -88,25 +90,56 @@ def require_key():
 class Router:
     fixture = False
 
-    def __init__(self, route, folder, seed, max_calls, usd, rates=RATES):
+    def __init__(
+        self, route, folder, seed, max_calls, usd, rates=RATES, *, budget=None
+    ):
         require_key()
         self.route, self.folder, self.seed = route, folder, seed
         self.model = route["model"]
         self.max_calls, self.usd, self.rates = max_calls, usd, rates
-        self.cost = self.calls = 0
-        self.tokens = 0
+        self.cost = self.calls = self.tokens = 0
         self.last_start = 0
         self.failure = None
+        self._error = None
+        self._lock = Lock()
+        self._application_open = False
+        if budget is not None and (
+            budget.total.calls > max_calls or budget.total.usd > money(usd)
+        ):
+            raise ValueError("The budget plan cannot raise the existing run limits")
+        self.budget = BudgetTracker(budget, rates) if budget is not None else None
+
+    def budget_snapshot(self):
+        if self.budget is None:
+            return None
+        with self._lock:
+            return self.budget.snapshot()
+
+    def freeze_search(self):
+        """Call after saving all eligible plans and before loading test data."""
+        with self._lock:
+            if self._error is not None:
+                raise self._error
+            self._application_open = True
 
     def call(self, messages, arm, phase, uid, kind="extract"):
-        if self.failure:
-            raise RuntimeError(self.failure)
-        try:
-            return self._call(messages, arm, phase, uid, kind)
-        except Exception as exc:
-            # Do not let an upstream runtime turn a transport error into a prediction.
-            self.failure = str(exc)
-            raise
+        with self._lock:
+            if self._error is not None:
+                raise self._error
+            try:
+                if (
+                    self.budget is not None
+                    and (phase == "test") != self._application_open
+                ):
+                    raise RuntimeError(
+                        "Search and application are separated by freeze_search()"
+                    )
+                return self._call(messages, arm, phase, uid, kind)
+            except Exception as exc:
+                # Do not let an upstream runtime turn a transport or budget error into a prediction.
+                self.failure = str(exc)
+                self._error = exc
+                raise
 
     def _call(self, messages, arm, phase, uid, kind):
         cap = 512 if kind == "reflect" else 768
@@ -131,16 +164,17 @@ class Router:
         if kind != "reflect" and "response_format" in params:
             body["response_format"] = {"type": "json_object"}
         raw = json.dumps(body, ensure_ascii=False).encode()
-        # Conservative estimate. A provider-side key cap is the authoritative stop.
-        reserve = ((len(raw) + 512) * self.rates[0] + cap * self.rates[1]) / 1e6
+        prompt_reserve = len(raw) + 512
+        reserve = (prompt_reserve * self.rates[0] + cap * self.rates[1]) / 1e6
         for attempt in range(3):
-            if self.calls >= self.max_calls or self.cost + reserve > self.usd:
+            if self.budget is None and (
+                self.calls >= self.max_calls or self.cost + reserve > self.usd
+            ):
                 raise RuntimeError("Search or evaluation budget exhausted")
             if self.model.endswith(":free"):
                 time.sleep(max(0, 3.2 - (time.monotonic() - self.last_start)))
-            self.calls += 1
-            self.last_start = time.monotonic()
-            result = wire("chat/completions", body)
+            context = arm, phase, uid, kind
+            result = self._attempt(body, context, prompt_reserve, cap)
             if result.get("http_error") != 429 or attempt == 2:
                 break
             time.sleep(max(result.get("retry", 0), 2 ** (attempt + 1)))
@@ -149,9 +183,9 @@ class Router:
                 f"OpenRouter request failed: {result.get('http_error', 'provider error')}"
             )
         usage = result["usage"]
-        self.tokens += usage["prompt_tokens"] + usage["completion_tokens"]
+        if self.budget is None:
+            self._record_usage(usage)
         cost = float(usage["cost"])
-        self.cost += cost
         event = {
             "arm": arm,
             "phase": phase,
@@ -167,10 +201,71 @@ class Router:
             "finish": result["choices"][0]["finish_reason"],
             "sha256": digest(raw),
         }
-        with (self.folder / "usage.jsonl").open("a", encoding="utf8") as f:
-            f.write(json.dumps(event) + "\n")
+        self._log("usage.jsonl", event)
         if event["model"] != self.model or event["provider"] != route["provider"]:
             raise RuntimeError("Route changed, do not pool this run")
-        if self.cost > self.usd or cost < 0:
+        if self.budget is None and (self.cost > self.usd or cost < 0):
             raise RuntimeError("Provider reported cost outside budget")
+        if self.budget is not None and event["finish"] == "length":
+            raise RuntimeError(
+                f"Truncated {kind} response in {arm}/{phase}; experiment incomplete"
+            )
         return result["choices"][0]["message"].get("content") or "", usage
+
+    def _attempt(self, body, context, prompt_reserve, completion_reserve):
+        arm, phase, uid, kind = context
+        ticket = (
+            self.budget.begin(arm, phase, prompt_reserve, completion_reserve)
+            if self.budget is not None
+            else None
+        )
+        self.calls += 1
+        self.last_start = time.monotonic()
+        if ticket is None:
+            return wire("chat/completions", body)
+        result = None
+        error = None
+        try:
+            result = wire("chat/completions", body)
+            usage = result.get("usage")
+            if usage is not None:
+                try:
+                    self.budget.settle(ticket, usage)
+                finally:
+                    # A valid provider charge is reported even if it exceeded a ceiling.
+                    if ticket.settled:
+                        self._record_usage(usage)
+            elif "http_error" not in result and "error" not in result:
+                raise RuntimeError("Provider response omitted usage")
+            return result
+        except Exception as exc:
+            error = type(exc).__name__
+            raise
+        finally:
+            self._log(
+                "budget_attempts.jsonl",
+                {
+                    "arm": arm,
+                    "phase": phase,
+                    "uid": uid,
+                    "kind": kind,
+                    "number": self.calls,
+                    "http_error": result.get("http_error")
+                    if result is not None
+                    else None,
+                    "usage_reported": ticket.settled,
+                    "reported": result["usage"] if ticket.settled else None,
+                    "reservation": Limits(
+                        1, ticket.held_tokens, ticket.held_usd
+                    ).as_dict(),
+                    "error": error,
+                },
+            )
+
+    def _record_usage(self, usage):
+        self.tokens += usage["prompt_tokens"] + usage["completion_tokens"]
+        self.cost += float(usage["cost"])
+
+    def _log(self, filename, event):
+        with (self.folder / filename).open("a", encoding="utf8") as file:
+            file.write(json.dumps(event) + "\n")

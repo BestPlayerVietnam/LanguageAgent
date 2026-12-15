@@ -1,0 +1,5 @@
+{
+  "max_tokens": 580000,
+  "search": {"calls": 21, "tokens": 84000, "usd": "0.03"},
+  "application": {"calls": 5, "tokens": 20000, "usd": "0.0125"}
+}

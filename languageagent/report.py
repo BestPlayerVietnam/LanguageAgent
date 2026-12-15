@@ -136,6 +136,18 @@ def write_table(folder, summary):
             f"| {arm} | {row['precision']:.4f} | {row['recall']:.4f} | {f1} | "
             f"{search['usd']:.6f} | {apply['usd']:.6f} | {apply['calls']} | {row['invalid_items']} |"
         )
+    if summary.get("status") == "pilot_only":
+        lines.insert(
+            2,
+            "**Калибровка на train.** Все три части взяты из обучающей выборки. Независимый тест закрыт.\n",
+        )
+        lines[0] = "# LanguageAgent. Калибровка на обучающей части RuSERRC v2"
+        lines = [
+            line.replace("Документов в тесте", "Документов для калибровки")
+            .replace("Тест, $", "Применение, $")
+            .replace("Запросы на тесте", "Запросы применения")
+            for line in lines
+        ]
     comparisons = summary.get("comparisons", [])
     if comparisons:
         lines.extend(
