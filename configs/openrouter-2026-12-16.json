@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-16",
+  "currency": "USD",
+  "routes": [
+    {
+      "model": "meta-llama/llama-3.1-8b-instruct",
+      "provider": "DeepInfra",
+      "tag": "deepinfra/fp8",
+      "quantization": "fp8",
+      "input_usd_per_million": 0.02,
+      "output_usd_per_million": 0.04,
+      "seed": true,
+      "response_format": true,
+      "source": "https://openrouter.ai/api/v1/models/meta-llama/llama-3.1-8b-instruct/endpoints"
+    },
+    {
+      "model": "mistralai/mistral-nemo",
+      "provider": "DeepInfra",
+      "tag": "deepinfra/fp8",
+      "quantization": "fp8",
+      "input_usd_per_million": 0.029,
+      "output_usd_per_million": 0.03,
+      "seed": true,
+      "response_format": true,
+      "source": "https://openrouter.ai/api/v1/models/mistralai/mistral-nemo/endpoints"
+    },
+    {
+      "model": "google/gemma-3-4b-it",
+      "provider": "DeepInfra",
+      "tag": "deepinfra/bf16",
+      "quantization": "bf16",
+      "input_usd_per_million": 0.05,
+      "output_usd_per_million": 0.1,
+      "seed": true,
+      "response_format": true,
+      "source": "https://openrouter.ai/api/v1/models/google/gemma-3-4b-it/endpoints"
+    },
+    {
+      "model": "google/gemma-3-12b-it",
+      "provider": "DeepInfra",
+      "tag": "deepinfra/bf16",
+      "quantization": "bf16",
+      "input_usd_per_million": 0.05,
+      "output_usd_per_million": 0.15,
+      "seed": true,
+      "response_format": true,
+      "source": "https://openrouter.ai/api/v1/models/google/gemma-3-12b-it/endpoints"
+    },
+    {
+      "model": "qwen/qwen3.5-9b",
+      "provider": "DeepInfra",
+      "tag": "deepinfra/bf16",
+      "quantization": "bf16",
+      "input_usd_per_million": 0.1,
+      "output_usd_per_million": 0.15,
+      "seed": true,
+      "response_format": true,
+      "source": "https://openrouter.ai/api/v1/models/qwen/qwen3.5-9b/endpoints"
+    },
+    {
+      "model": "mistralai/ministral-3b-2512",
+      "provider": "Mistral",
+      "tag": "mistral/zdr",
+      "quantization": "unknown",
+      "input_usd_per_million": 0.1,
+      "output_usd_per_million": 0.1,
+      "seed": true,
+      "response_format": true,
+      "source": "https://openrouter.ai/api/v1/models/mistralai/ministral-3b-2512/endpoints"
+    }
+  ]
+}

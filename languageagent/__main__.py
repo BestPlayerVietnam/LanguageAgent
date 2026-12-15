@@ -95,6 +95,8 @@ def run(args):
                     "task": args.task,
                     "pilot": args.pilot,
                     "test_loaded": False,
+                    "requested_route": {"model": args.model, "tag": args.provider},
+                    "route_checked": False,
                     "train": [d["id"] for d in train],
                     "validation": [d["id"] for d in val],
                     "application_from_train": [d["id"] for d in reserved]

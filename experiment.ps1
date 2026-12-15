@@ -3,9 +3,11 @@ param(
     [ValidateSet("ner","re")][string]$Task="ner",
     [int]$Seed=42, [double]$Budget=0.25, [int]$MaxCalls=150, [switch]$OneEdit, [switch]$Control,
     [int]$Train=4, [int]$Val=4, [int]$Test=8, [int]$Steps=3,
-    [string]$BudgetPlan, [switch]$Pilot
+    [string]$BudgetPlan, [switch]$Pilot,
+    [string]$Model, [string]$Provider
 )
 $ErrorActionPreference="Stop"
+if (([bool]$Model) -xor ([bool]$Provider)) {throw "Specify Model and Provider together"}
 $python=Join-Path $env:LOCALAPPDATA 'LanguageAgent\venv\Scripts\python.exe'
 if (-not (Test-Path -LiteralPath $python)) {throw "See README.md for setup"}
 $oldKey=$env:OPENROUTER_API_KEY
@@ -22,6 +24,7 @@ try {
     $params += @('--train',"$Train",'--val',"$Val",'--test',"$Test",'--steps',"$Steps")
     if ($Pilot) {$params += '--pilot'}
     if ($BudgetPlan) {$params += @('--budget-plan',$BudgetPlan)}
+    if ($Model) {$params += @('--model',$Model,'--provider',$Provider)}
     if ($OneEdit) {$params += '--one-edit'}
     if ($Control) {$params += '--control'}
     & $python @params

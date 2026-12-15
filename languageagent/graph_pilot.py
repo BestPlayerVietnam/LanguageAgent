@@ -113,6 +113,7 @@ def pilot(api, runtime, data, task, config, *, train, val, application):
             "config": asdict(config),
             "model": api.model,
             "provider": api.route["provider"],
+            "route": api.route,
             "fixture": api.fixture,
             "validation_objective": "mean_document_f1_empty_agreement_1",
             "limits": api.budget.plan.as_dict(),
