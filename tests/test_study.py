@@ -13,6 +13,7 @@ from languageagent import __main__ as cli
 from languageagent.aflow import AFlowConfig, Node, Workflow
 from languageagent.budget import BudgetExceeded
 from languageagent.corpus import digest, read, save
+from languageagent.paired_bootstrap import analyze_runs
 from languageagent.rehearsal import (
     compare_search,
     compile_workflow,
@@ -149,6 +150,31 @@ class Study(unittest.TestCase):
         self.assertFalse((folder / "summary.json").exists())
         self.assertFalse((folder / "frozen.json").exists())
         self.assertEqual(self.requests, 0)
+
+    def test_analysis_reads_actual_cli_schema_on_synthetic_splits(self):
+        # Entirely synthetic documents and mocked network in a temporary directory.
+        self.args.pilot = False
+        manifest = {"splits": {}}
+        for name, parts in (
+            ("train", self.docs[:4]),
+            ("val", self.docs[4:6]),
+            ("test", self.docs[6:]),
+        ):
+            path = self.args.data / f"{name}.json"
+            save(path, parts)
+            manifest["splits"][name] = {
+                "docs": len(parts),
+                "re_docs": len(parts),
+                "ids": [d["id"] for d in parts],
+                "sha256": digest(path.read_bytes()),
+            }
+        save(self.args.data / "manifest.json", manifest)
+        self.simulate()
+        run = next(self.args.out.iterdir())
+        result = analyze_runs([run], "ours", "extract_only", replicates=20)
+        self.assertEqual(result["runs"][0]["delta_micro_f1"], 0)
+        self.assertEqual(result["runs"][0]["percentile_interval"], [0, 0])
+        self.assertIsNotNone(result["context"]["budget_plan"])
 
     def test_reject_illegal_graph_before_execution(self):
         with self.assertRaises(ValueError):
