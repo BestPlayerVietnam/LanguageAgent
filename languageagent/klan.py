@@ -1,6 +1,7 @@
 """Batch stateless local KLAN analysis with reversible UTF-8/token offsets."""
 
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -27,6 +28,7 @@ def klan_batch(cli, docs):
     result = subprocess.run(
         [str(cli), "analyze", "--mode", "full"],
         input=bytes(buf),
+        env={k: v for k, v in os.environ.items() if k.upper() != "OPENROUTER_API_KEY"},
         cwd=cli.parents[2],
         capture_output=True,
         timeout=240,

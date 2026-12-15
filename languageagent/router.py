@@ -11,6 +11,7 @@ from threading import Lock
 
 from .budget import DEFAULT_RATES, BudgetTracker, Limits, money
 from .corpus import digest
+from .revision import SAMPLE_KINDS, TEMPERATURE
 
 MODEL = "qwen/qwen3.5-9b"
 TAG = "deepinfra/bf16"
@@ -147,7 +148,7 @@ class Router:
         body = {
             "model": self.model,
             "messages": messages,
-            "temperature": 0,
+            "temperature": TEMPERATURE if kind in SAMPLE_KINDS else 0,
             "max_tokens": cap,
             "provider": {
                 "order": [route["tag"]],
@@ -158,7 +159,11 @@ class Router:
         }
         params = route["params"]
         if "seed" in params:
-            body["seed"] = self.seed
+            body["seed"] = (
+                self.seed + SAMPLE_KINDS.index(kind)
+                if kind in SAMPLE_KINDS
+                else self.seed
+            )
         if "reasoning" in params:
             body["reasoning"] = {"enabled": False}
         if kind != "reflect" and "response_format" in params:

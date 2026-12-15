@@ -1,0 +1,103 @@
+{
+  "scope": "train_only_without_llm",
+  "inputs": {
+    "ruserrc": {
+      "docs": 79,
+      "train_sha256": "35445c11a72e8a4542fe3a18a49b862d0821a125b13612c04ffa8a3310e599b9"
+    },
+    "inscriptor": {
+      "docs": 24,
+      "train_sha256": "7d436ff5f6dfdfb7bd58a0a0f451b124471efb9a74bd3d3be761da91d4b6cfbe"
+    },
+    "factrueval": {
+      "docs": 97,
+      "train_sha256": "fb6b4468166f69d84734c17ca227b8e3e37dd4fb457021ab41a03d1cfff7488c"
+    }
+  },
+  "ruserrc": {
+    "klan": {
+      "meta": {
+        "mode": "full",
+        "lemmatizer": "dialing",
+        "cli_sha256": "19c0985d8c280cc1e744c0f1b5811f25c4f2b09ec75313794b4ccde95a7ff9a3",
+        "input_sha256": "d525ff1562fef5718b60d058484dd6c713fae433b2fdcb5b4776f1306898c34f",
+        "unaligned": 0
+      },
+      "results": {
+        "single_tokens": {
+          "proposals": 6504,
+          "exact": 351,
+          "gold": 351,
+          "coverage": 1.0
+        },
+        "phrases": {
+          "proposals": 3654,
+          "exact": 555,
+          "gold": 816,
+          "coverage": 0.6801470588235294
+        },
+        "windows_2_4": {
+          "proposals": 22074,
+          "exact": 754,
+          "gold": 816,
+          "coverage": 0.9240196078431373
+        },
+        "combined": {
+          "proposals": 10158,
+          "exact": 906,
+          "gold": 1167,
+          "coverage": 0.7763496143958869
+        }
+      }
+    }
+  },
+  "inscriptor": {
+    "klan": {
+      "meta": {
+        "mode": "full",
+        "lemmatizer": "dialing",
+        "cli_sha256": "19c0985d8c280cc1e744c0f1b5811f25c4f2b09ec75313794b4ccde95a7ff9a3",
+        "input_sha256": "5c6c479631fa1efa2caf2d1141300897147fba998a75ba4a1b504af0d52d7ba7",
+        "unaligned": 0
+      },
+      "results": {
+        "single_tokens": {
+          "proposals": 919,
+          "exact": 33,
+          "gold": 33,
+          "coverage": 1.0
+        },
+        "phrases": {
+          "proposals": 290,
+          "exact": 20,
+          "gold": 47,
+          "coverage": 0.425531914893617
+        },
+        "windows_2_4": {
+          "proposals": 3183,
+          "exact": 42,
+          "gold": 47,
+          "coverage": 0.8936170212765957
+        },
+        "combined": {
+          "proposals": 1209,
+          "exact": 53,
+          "gold": 80,
+          "coverage": 0.6625
+        }
+      }
+    }
+  },
+  "factrueval": {
+    "slovnet_untyped_envelopes": {
+      "tp": 1570,
+      "fp": 243,
+      "fn": 481,
+      "precision": 0.8659680088251517,
+      "recall": 0.765480253534861,
+      "f1": 0.8126293995859213
+    },
+    "unaligned_counted_as_fp": 3,
+    "docs_with_predictions": 97
+  }
+}

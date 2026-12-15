@@ -94,7 +94,22 @@ class PairedStudy(unittest.TestCase):
     def wire(self, path, payload):
         self.assertEqual(path, "chat/completions")
         system, user = (m["content"] for m in payload["messages"])
-        if "modification" in system:
+        if "diagnoses" in system:
+            self.assertNotIn("валидация", user)
+            self.assertNotIn("применение", user)
+            text = json.dumps(
+                {
+                    "diagnoses": [
+                        {
+                            "case": 0,
+                            "hypothesis": "test",
+                            "conditions": "fixture",
+                            "evidence": [[0, 0]],
+                        }
+                    ]
+                }
+            )
+        elif "modification" in system:
             self.prompts.append(user)
             self.assertEqual(payload["response_format"], {"type": "json_object"})
             verify = "Меняй только" not in system
@@ -121,7 +136,7 @@ class PairedStudy(unittest.TestCase):
             "choices": [{"finish_reason": "stop", "message": {"content": text}}],
         }
 
-    def simulate(self, task, cap=21):
+    def simulate(self, task, cap=21, diagnostic=False):
         self.task = task
         doc = read(EXAMPLE)
         doc["search"]["calls"] = cap
@@ -148,6 +163,7 @@ class PairedStudy(unittest.TestCase):
                 train=1,
                 val=1,
                 application=1,
+                trace_diagnosis=diagnostic,
             )
 
     def check_pair(self, task):
@@ -202,3 +218,14 @@ class PairedStudy(unittest.TestCase):
         self.assertTrue((self.folder / "incomplete.json").exists())
         self.assertFalse((self.folder / "summary.json").exists())
         self.assertFalse((self.folder / "frozen.json").exists())
+
+    def test_diagnosed_search_is_train_only_and_billed(self):
+        result = self.simulate("ner", diagnostic=True)
+        self.assertEqual(len(self.prompts), 2)
+        for text in self.prompts:
+            self.assertEqual(json.loads(text)["diagnoses"][0]["evidence"], [[0, 0]])
+        self.assertTrue((self.folder / "diagnoses.jsonl").is_file())
+        for arm, calls in zip(GRAPH_ARMS, (6, 8), strict=True):
+            self.assertEqual(
+                result["budget"]["arms"][arm]["search"]["charged"]["calls"], calls
+            )

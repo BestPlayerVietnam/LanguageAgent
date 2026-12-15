@@ -11,7 +11,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .engine import UPSTREAM
+from .evidence import SOURCES, augment, fingerprint, parse_route, route_question
 from .klan import klan_batch
+from .revision import SAMPLE_KINDS, SAMPLES, consensus, correction, critique, review
 from .task import parse, prompt
 from .verification import decision, question
 
@@ -21,13 +23,76 @@ class WorkflowGraph:
     verify: bool = False
     inspect_klan: bool = False
 
+    sources: tuple[str, ...] = ()
+    routed: bool = False
+    visible: bool = True
+    method: str = "single"
+
     def __post_init__(self):
+        if (
+            self.method not in ("single", "consensus", "critic")
+            or type(self.sources) is not tuple
+            or any(type(s) is not str or s not in SOURCES for s in self.sources)
+            or len(set(self.sources)) != len(self.sources)
+            or type(self.routed) is not bool
+            or type(self.visible) is not bool
+            or (not self.sources and (self.routed or not self.visible))
+        ):
+            raise ValueError("Unsupported observation graph")
         if type(self.verify) is not bool or type(self.inspect_klan) is not bool:
             raise ValueError("Workflow flags must be boolean")
 
     def as_dict(self):
-        nodes = [{"id": "extract", "tool": "la_extract", "after": []}]
+        nodes = (
+            [{"id": "route", "tool": "la_route", "after": []}] if self.routed else []
+        )
+        for source in self.sources:
+            nodes.append(
+                {
+                    "id": source,
+                    "tool": "la_" + source,
+                    "after": ["route"] if self.routed else [],
+                    **({"if_route": source} if self.routed else {}),
+                }
+            )
         terminal = "extract"
+        if self.method == "critic":
+            nodes.insert(0, {"id": "draft", "tool": "la_draft", "after": []})
+            for node in nodes[1:]:
+                if not node["after"]:
+                    node["after"] = ["draft"]
+            nodes.append(
+                {
+                    "id": "critique",
+                    "tool": "la_critique",
+                    "after": ["draft", *self.sources],
+                }
+            )
+            nodes.append(
+                {
+                    "id": "extract",
+                    "tool": "la_correct",
+                    "after": ["critique"],
+                    "if_incorrect": True,
+                    "else": "draft.items",
+                }
+            )
+        elif self.method == "consensus":
+            nodes.append(
+                {
+                    "id": "samples",
+                    "tool": "la_sample",
+                    "after": list(self.sources),
+                    "repeat": SAMPLES,
+                }
+            )
+            nodes.append(
+                {"id": "extract", "tool": "la_consensus", "after": ["samples"]}
+            )
+        else:
+            nodes.append(
+                {"id": "extract", "tool": "la_extract", "after": list(self.sources)}
+            )
         if self.verify:
             nodes.append(
                 {
@@ -47,8 +112,14 @@ class WorkflowGraph:
                 }
             )
         return {
-            "version": 1,
-            "scheduler": "fixed",
+            "version": 3 if self.method != "single" else 2 if self.sources else 1,
+            **({"method": self.method} if self.method != "single" else {}),
+            "scheduler": "routed" if self.routed else "fixed",
+            **(
+                {"sources": list(self.sources), "visible": self.visible}
+                if self.sources
+                else {}
+            ),
             "nodes": nodes,
             "output": "verify.accepted" if self.verify else "extract.items",
         }
@@ -59,7 +130,17 @@ class WorkflowGraph:
         if type(value) is dict and type(value.get("version")) is int:
             for verify in (False, True):
                 for inspect_klan in (False, True):
-                    graph = cls(verify, inspect_klan)
+                    sources = value.get("sources", [])
+                    if type(sources) is not list:
+                        raise ValueError("Expected a source list")
+                    graph = cls(
+                        verify,
+                        inspect_klan,
+                        tuple(sources),
+                        value.get("scheduler") == "routed",
+                        value.get("visible", True),
+                        value.get("method", "single"),
+                    )
                     if value == graph.as_dict():
                         return graph
         raise ValueError("Unsupported workflow specification")
@@ -112,7 +193,10 @@ def _plan(graph, task, value):
 
 
 class _State:
-    def __init__(self, graph, task, plan, view, send, klan_cli):
+    def __init__(self, graph, task, plan, view, send, klan_cli, observe):
+        self.observe = observe
+        self.observations = {}
+        self.selected = None if graph.routed else graph.sources
         self.graph, self.task, self.plan, self.view = graph, task, plan, view
         self.send, self.klan_cli = send, klan_cli
         self.row = {
@@ -132,7 +216,22 @@ class _State:
         self.diagnostic_done = False
 
     def next_call(self):
+        if self.graph.method == "critic" and "draft" not in self.row:
+            return "la_draft", {}
+        if self.selected is None:
+            return "la_route", {}
+        for source in self.selected:
+            if source not in self.observations:
+                return "la_" + source, {}
         if self.row["raw"] is None:
+            if self.graph.method == "critic":
+                return ("la_correct" if "critique" in self.row else "la_critique"), {}
+            if self.graph.method == "consensus":
+                return (
+                    "la_sample"
+                    if len(self.row.get("samples", [])) < SAMPLES
+                    else "la_consensus"
+                ), {}
             return "la_extract", {}
         index = len(self.row["checks"])
         if self.graph.verify and index < len(self.row["initial"]):
@@ -149,20 +248,88 @@ class _State:
         self.row["usage"].append({**clean_usage, "kind": kind})
         return answer
 
+    def shown(self):
+        shown = self.observations if self.graph.visible else {}
+        if self.graph.sources:
+            self.row["delivered"] = {k: fingerprint(v) for k, v in shown.items()}
+        return shown
+
+    def generated(self, request, kind):
+        raw = self.invoke(request, kind)
+        candidates, bad = parse(raw, self.view, self.task, self.plan["format"])
+        return {
+            "raw": raw,
+            "items": [list(item) for item in candidates],
+            "invalid": bad,
+        }
+
+    def finish(self, detail):
+        self.row.update(
+            raw=detail["raw"], initial=detail["items"], invalid=detail["invalid"]
+        )
+        if not self.graph.verify:
+            self.row["output"] = list(detail["items"])
+
     def execute(self, name, arguments):
         """Enter only the one operation issued by the local scheduler."""
         if (name, arguments) != self.pending or self.failure or self.terminal_sent:
             raise RuntimeError("Tool call outside the scheduled graph")
-        if name == "la_extract":
-            request = prompt(self.view, self.task, self.plan)
-            raw = self.invoke(request, "extract")
-            candidates, invalid = parse(raw, self.view, self.task, self.plan["format"])
-            self.row.update(
-                raw=raw, initial=[list(item) for item in candidates], invalid=invalid
+        if name == "la_route":
+            raw = self.invoke(
+                route_question(self.view, self.plan, self.graph.sources), "route"
             )
-            if not self.graph.verify:
-                self.row["output"] = list(self.row["initial"])
-            detail = {"items": self.row["initial"], "invalid": invalid, "raw": raw}
+            choice, valid = parse_route(raw, self.graph.sources)
+            self.selected = () if choice == "none" else (choice,)
+            detail = {"raw": raw, "selected": choice, "valid": valid}
+            self.row["routing"] = detail
+        elif name[3:] in SOURCES:
+            source = name[3:]
+            result = self.observe(source, self.view)
+            self.observations[source] = result
+            detail = {
+                "observation": result,
+                "sha256": fingerprint(result),
+                "visible": self.graph.visible,
+            }
+        elif name == "la_draft":
+            detail = self.generated(prompt(self.view, self.task, self.plan), "extract")
+            self.row["request_sha256"] = fingerprint(
+                prompt(self.view, self.task, self.plan)
+            )
+            self.row["draft"] = detail
+        elif name == "la_critique":
+            request = critique(
+                self.view, self.task, self.plan, self.row["draft"]["raw"], self.shown()
+            )
+            self.row["critique_sha256"] = fingerprint(request)
+            detail = review(self.invoke(request, "critique"))
+            self.row["critique"] = detail
+            if detail["correct"]:
+                self.finish(self.row["draft"])
+        elif name == "la_correct":
+            request = correction(
+                self.view,
+                self.task,
+                self.plan,
+                self.row["draft"]["raw"],
+                self.row["critique"],
+            )
+            detail = self.generated(request, "correct")
+            self.finish(detail)
+        elif name in ("la_sample", "la_extract"):
+            request = augment(prompt(self.view, self.task, self.plan), self.shown())
+            self.row["request_sha256"] = fingerprint(request)
+            if name == "la_sample":
+                samples = self.row.setdefault("samples", [])
+                detail = self.generated(request, SAMPLE_KINDS[len(samples)])
+                samples.append(detail)
+            else:
+                detail = self.generated(request, "extract")
+                self.finish(detail)
+        elif name == "la_consensus":
+            items = consensus(self.row["samples"])
+            detail = {"raw": json.dumps({"items": items}), "items": items, "invalid": 0}
+            self.finish(detail)
         elif name == "la_verify_candidate":
             index = arguments["index"]
             candidate = self.row["initial"][index]
@@ -242,6 +409,13 @@ def _definition(name):
     return {
         "name": name,
         "description": {
+            "la_draft": "Extract a first response without observations.",
+            "la_sample": "Draw one independent extraction sample.",
+            "la_consensus": "Vote over exact untyped spans.",
+            "la_critique": "Check a draft against the public evidence.",
+            "la_correct": "Generate a full corrected response.",
+            "la_route": "Choose one registered source or direct extraction.",
+            **{"la_" + k: v for k, v in SOURCES.items()},
             "la_extract": "Generate candidates for the public document.",
             "la_verify_candidate": "Verify one extracted occurrence.",
             "la_inspect_klan": "Read the local KLAN diagnostic for the public document.",
@@ -262,15 +436,25 @@ class WorkflowRuntime:
         self._run_loop, self._registry, self._entry = run_loop, registry, entry
         self._close_stores = close_stores
 
-    def predict(self, graph, task, plan, view, send, klan_cli=None):
+    def predict(self, graph, task, plan, view, send, klan_cli=None, *, observe=None):
         if not isinstance(graph, WorkflowGraph):
             raise TypeError("Expected WorkflowGraph")
+        if graph.method == "consensus" and (task != "ner" or plan["format"] != "span"):
+            raise ValueError("Consensus requires untyped span NER")
         if graph.inspect_klan != (klan_cli is not None):
             raise ValueError(
                 "The KLAN diagnostic requires an explicit executable and graph node"
             )
+        if bool(graph.sources) != callable(observe):
+            raise ValueError("Observation nodes require an explicit local toolbox")
         state = _State(
-            graph, task, _plan(graph, task, plan), _view(task, view), send, klan_cli
+            graph,
+            task,
+            _plan(graph, task, plan),
+            _view(task, view),
+            send,
+            klan_cli,
+            observe,
         )
 
         def handler(name):

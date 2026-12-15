@@ -15,7 +15,9 @@ from .graph_pilot import pilot
 from .workflow import load_workflow
 
 
-def forecast(train, val, application, config, candidates, plan):
+def forecast(
+    train, val, application, config, candidates, plan, *, trace_diagnosis=False
+):
     """Every proposal evaluated, with verification on all structural children.
 
     The seed program has no verifier. Choose the most expensive permitted
@@ -31,7 +33,9 @@ def forecast(train, val, application, config, candidates, plan):
     steps = config.max_proposals
     batch = config.validation_repeats * (train + val)
     fixed = (1 + steps) * batch + steps
-    base = batch + 1
+    if trace_diagnosis:
+        fixed += steps
+    base = batch + 1 + int(trace_diagnosis)
     arms = {}
     for name, k in zip(GRAPH_ARMS, (0, candidates), strict=True):
         search = fixed + steps * k * batch
@@ -65,6 +69,7 @@ def main(argv=None):
     p.add_argument("--train", type=int, default=1)
     p.add_argument("--val", type=int, default=1)
     p.add_argument("--application", type=int, default=1)
+    p.add_argument("--trace-diagnosis", action="store_true")
     p.add_argument("--rounds", type=int, default=1)
     p.add_argument("--repeats", type=int, default=1)
     p.add_argument("--selection", choices=("code", "paper"), default="code")
@@ -88,7 +93,16 @@ def main(argv=None):
         seed=a.seed,
     )
     cases = [
-        forecast(a.train, a.val, a.application, config, k, plan) for k in a.candidates
+        forecast(
+            a.train,
+            a.val,
+            a.application,
+            config,
+            k,
+            plan,
+            trace_diagnosis=a.trace_diagnosis,
+        )
+        for k in a.candidates
     ]
     size = a.train + a.val + a.application
     ids = [row["id"] for row in split(a.data, "train", a.task, size)]
@@ -96,6 +110,7 @@ def main(argv=None):
         raise ValueError("Expected disjoint train-only subsets")
     summary = {
         "task": a.task,
+        "trace_diagnosis": a.trace_diagnosis,
         "data_source": "train",
         "test_loaded": False,
         "config": asdict(config),
@@ -133,6 +148,7 @@ def main(argv=None):
         train=a.train,
         val=a.val,
         application=a.application,
+        trace_diagnosis=a.trace_diagnosis,
     )
 
 

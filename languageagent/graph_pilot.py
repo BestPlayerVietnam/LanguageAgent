@@ -13,6 +13,7 @@ from .budget import GRAPH_ARMS, BudgetExceeded
 from .corpus import digest, read, save, split
 from .engine import UPSTREAM, log
 from .rehearsal import compare_search, compile_workflow, execute
+from .revision import diagnose, diagnosis_input
 from .task import BASE, micro
 
 
@@ -84,7 +85,9 @@ def decode(raw):
     return Proposal(graph, edit)
 
 
-def pilot(api, runtime, data, task, config, *, train, val, application):
+def pilot(
+    api, runtime, data, task, config, *, train, val, application, trace_diagnosis=False
+):
     """Use one client and two budget accounts, then apply both frozen programs."""
     folder = Path(api.folder)
     if api.budget is None or api.budget.plan.arms != GRAPH_ARMS:
@@ -104,6 +107,7 @@ def pilot(api, runtime, data, task, config, *, train, val, application):
         folder / "protocol.json",
         {
             "protocol": "aflow-train-pilot-v1",
+            "trace_diagnosis": trace_diagnosis,
             "data_source": "train",
             "source_sha256": read(data / "manifest.json")["splits"]["train"]["sha256"],
             "train": ids[:train],
@@ -131,6 +135,31 @@ def pilot(api, runtime, data, task, config, *, train, val, application):
 
             def propose(ctx, arm=arm):
                 messages = request(task, ctx)
+                if trace_diagnosis:
+                    cases = diagnosis_input(ctx.traces)
+
+                    def ask(query):
+                        return api.call(
+                            query, arm, "train", f"parent-{ctx.parent.id}", "diagnose"
+                        )[0]
+
+                    findings = diagnose(cases, ctx.parent.workflow.to_dict(), ask)
+                    log(
+                        folder / "diagnoses.jsonl",
+                        {
+                            "parent": ctx.parent.id,
+                            "arm": arm,
+                            "cases": cases,
+                            "diagnoses": findings,
+                        },
+                    )
+                    payload = json.loads(messages[1]["content"])
+                    payload["diagnoses"] = findings
+                    payload["train_events"] = cases
+                    messages[1]["content"] = json.dumps(payload, ensure_ascii=False)
+                    messages[0]["content"] += (
+                        " Сопоставь диагнозы с событиями. Учитывай только обоснованные гипотезы. Сохрани ограничения на правку."
+                    )
                 raw, _ = api.call(
                     messages, arm, "train", f"parent-{ctx.parent.id}", "graph"
                 )
