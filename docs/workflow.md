@@ -33,7 +33,7 @@
 [Сценарий](../languageagent/rehearsal.py) соединяет [ядро поиска AFlow](literature.md) с реальными вызовами инструментов в Ouroboros. Для каждой задачи используются три непересекающихся документа из train. Первый даёт наблюдения для предложения, второй нужен для оценки, третий проверяет загрузку и повторное исполнение. Сценарий не загружает документы из val и test.
 
 ~~~powershell
-$python = Join-Path $env:LOCALAPPDATA 'LanguageAgent/venv/Scripts/python.exe'
+$python = Join-Path $env:LOCALAPPDATA 'LanguageAgent/station/main/Scripts/python.exe'
 & $python -m languageagent.rehearsal --task ner --selection code
 & $python -m languageagent.rehearsal --task re --selection paper
 ~~~
@@ -58,7 +58,7 @@ $python = Join-Path $env:LOCALAPPDATA 'LanguageAgent/venv/Scripts/python.exe'
 Две ветви `aflow_fixed` и `aflow_structural` получают одинаковые индивидуальные лимиты. На один оценённый граф с `r` повторами нужно минимум `r × (train + val)` обращений. К этой сумме прибавляются проверки всех допустимых кандидатов и отдельный запрос на каждое предложение, включая отклонённые. Расчёт GEPA к данному поиску неприменим. В журнале клиента фаза `test` отражает оплату применения зафиксированных программ. В этом пилоте все три множества формируются исключительно из разных документов train. Их ID сохраняются в `protocol.json`.
 
 ~~~powershell
-$python = Join-Path $env:LOCALAPPDATA 'LanguageAgent/venv/Scripts/python.exe'
+$python = Join-Path $env:LOCALAPPDATA 'LanguageAgent/station/main/Scripts/python.exe'
 & $python -m unittest discover -s tests -p test_graph_pilot.py -v
 ~~~
 
@@ -69,7 +69,7 @@ $python = Join-Path $env:LOCALAPPDATA 'LanguageAgent/venv/Scripts/python.exe'
 [Командная строка](../languageagent/graph_experiment.py) по умолчанию открывает только train и проверяет число обращений. Этот режим обходится без сети и ключа.
 
 ~~~powershell
-$python = Join-Path $env:LOCALAPPDATA 'LanguageAgent/venv/Scripts/python.exe'
+$python = Join-Path $env:LOCALAPPDATA 'LanguageAgent/station/main/Scripts/python.exe'
 & $python -m languageagent.graph_experiment preflight --task ner --budget-plan configs/budget.example.json --rounds 1 --repeats 1 --train 1 --val 1 --application 1 --candidates 0 1 3 15
 ~~~
 
@@ -91,7 +91,7 @@ from pathlib import Path
 from languageagent.optimize import base
 from languageagent.workflow import WorkflowGraph, graph_for, load_workflow
 
-repo = Path(os.environ["LOCALAPPDATA"]) / "LanguageAgent" / "ouroboros"
+repo = Path("modules/ouroboros").resolve()
 runtime = load_workflow(repo)
 spec = json.dumps(graph_for(verify=True).as_dict())
 graph = WorkflowGraph.from_dict(json.loads(spec))
@@ -116,10 +116,10 @@ assert [call["tool"] for call in row["native_tool_calls"]] == [
 Для сравнения без проверки сохраните и восстановите `graph_for(verify=False)`. Транспорт получит один запрос извлечения. Для диагностики создайте `graph_for(verify=True, inspect_klan=True)` и передайте абсолютный путь к доверенному `klan_cli.exe` параметром `klan_cli`. Все возвращаемые записи используют JSON-совместимые типы. Если для оценки используется `task.score`, преобразуйте массивы кандидатов в кортежи на стороне вызывающей стороны.
 
 ```powershell
-$python = "$env:LOCALAPPDATA/LanguageAgent/venv/Scripts/python.exe"
+$python = "$env:LOCALAPPDATA/LanguageAgent/station/main/Scripts/python.exe"
 & $python -m unittest discover -s tests -p test_workflow.py -v
 ```
 
-Проверка в закреплённом окружении 16.12.2026 включала вызов локального KLAN.
+Проверка в закреплённом окружении включала вызов локального KLAN.
 
 Тест принимает `LANGUAGEAGENT_OUROBOROS` для другого локального расположения закреплённой ревизии и `LANGUAGEAGENT_KLAN` для локального исполняемого файла KLAN. Прогон на заданных ответах проверяет порядок действий, передачу аргументов, отсутствие повторной отправки после сбоя и реальный путь исполнения. Такие ответы не измеряют качество языковой модели.

@@ -6,6 +6,8 @@ from collections import Counter
 from pathlib import Path
 from statistics import fmean
 
+from modules.autosaddler.pareto import pareto_front
+
 from . import router
 from .aflow import Workflow
 from .budget import GRAPH_ARMS, TOOL_ARMS, load_plan, money
@@ -60,8 +62,11 @@ def program(manifest, task, docs, fixture, route, folder=None, arm=None):
         or (not fixture and saved != route)
     ):
         raise ValueError("Incompatible training run")
-    if set(protocol["train"] + protocol["validation"]) & {d["id"] for d in docs}:
-        raise ValueError("Program fitted on pilot documents")
+    applied = protocol.get("application" if graph else "application_from_train") or []
+    if set(protocol["train"] + protocol["validation"] + applied) & {
+        d["id"] for d in docs
+    }:
+        raise ValueError("Program fitted on pilot documents or already applied to them")
     frozen = read(folder / "frozen.json")[arm]
     return compile_workflow(Workflow.from_dict(frozen))[1] if graph else frozen
 
@@ -117,14 +122,7 @@ def portfolio(rows, charges, limit):
     costs = {k: money(c) for k, c in charges.items()}
     objectives = {k: fmean(map(document_f1, group)) for k, group in rows.items()}
 
-    def dominates(a, b):
-        return (
-            costs[a] <= costs[b]
-            and objectives[a] >= objectives[b]
-            and (costs[a] < costs[b] or objectives[a] > objectives[b])
-        )
-
-    frontier = [b for b in rows if not any(dominates(a, b) for a in rows)]
+    frontier = pareto_front({k: (objectives[k], costs[k]) for k in rows})
     cap = money(limit)
     eligible = [k for k in frontier if costs[k] <= cap]
     return {
@@ -412,6 +410,14 @@ def main():
             "code": {
                 f.name: digest(f.read_bytes())
                 for f in Path(__file__).parent.glob("*.py")
+            },
+            "adapter_sha256": {
+                module: digest(
+                    (
+                        Path(__file__).resolve().parents[1] / "modules" / module
+                    ).read_bytes()
+                )
+                for module in ("critic/qa_step.py", "autosaddler/pareto.py")
             },
             "tool_versions": {
                 **(morphology_sources() if "klan_phrases" in menu else {}),

@@ -21,8 +21,7 @@
 
 ~~~powershell
 git submodule update --init --checkout modules/aflow
-$python = Join-Path $env:LOCALAPPDATA 'LanguageAgent\venv\Scripts\python.exe'
-& $python -m pip install 'numpy==1.26.4'
+$python = Join-Path $env:LOCALAPPDATA 'LanguageAgent\station\main\Scripts\python.exe'
 & $python -B -m languageagent.rehearsal --task ner
 & $python -B -m unittest discover -s tests -p 'test_aflow*.py' -v
 ~~~

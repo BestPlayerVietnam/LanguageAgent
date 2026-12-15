@@ -1,6 +1,6 @@
 # Токены и цена восьми методов и парного пилота AFlow
 
-Расчёт от 16.12.2026 использует штатные шаблоны проекта, обучающую часть RuSERRC v2 и заданные тарифы за миллион токенов. Ниже приведены сценарные оценки для двух задач вместе. Корпусные validation и test представлены только размерами выборок.
+Расчёт использует штатные шаблоны проекта, обучающую часть RuSERRC v2 и заданные тарифы за миллион токенов. Ниже приведены сценарные оценки для двух задач вместе. Корпусные validation и test представлены только размерами выборок.
 
 ## Сценарии и цены
 
@@ -12,7 +12,7 @@
 | 4/4/8, 3 шага, 3 повтора | 4 541–6 074 | 4,774–6,284 | 60,7–79,6 | 3,468–4,645 |
 | 4/2/2, 1 шаг, train-калибровка | 494–580 | 0,527–0,610 | 6,7–7,8 | 0,377–0,443 |
 
-Цена при прокси-длине ответа, USD. Исполнитель и оптимизатор в каждой строке считают по одному тарифу. [Локальный снимок маршрутов OpenRouter от 16.12.2026](../configs/openrouter-2026-12-16.json).
+Цена при прокси-длине ответа, USD. Исполнитель и оптимизатор в каждой строке считают по одному тарифу. [Локальный снимок маршрутов OpenRouter](../configs/openrouter.json).
 
 | Модель | 4/4/8 × 1 | 4/4/8 × 3 | Train-калибровка |
 |---|---:|---:|---:|
@@ -81,9 +81,9 @@
 Цена равна `(входные токены × тариф входа + выходные токены × тариф выхода) / 1 000 000`. JSON содержит два сценария ответа, `proxy` и `cap` (512 токенов для рефлексии, 768 для извлечения и проверки). Транспортные повторы, кэш и разрастание инструкций требуют отдельного учёта. В прокси-сценарии с полной разметкой уже одна train-калибровка NER даёт около 382–449 обращений, поэтому глобального лимита 150 на запуск недостаточно.
 
 ```powershell
-$python = Join-Path $env:LOCALAPPDATA 'LanguageAgent\venv\Scripts\python.exe'
-$ouroboros = Join-Path $env:LOCALAPPDATA 'LanguageAgent\ouroboros'
-& $python -B -m languageagent.costing --train data/train.json --rates-file configs/openrouter-2026-12-16.json --ouroboros-repo $ouroboros --graph-pilot
+$python = Join-Path $env:LOCALAPPDATA 'LanguageAgent\station\main\Scripts\python.exe'
+$ouroboros = (Resolve-Path modules/ouroboros).Path
+& $python -B -m languageagent.costing --train data/train.json --rates-file configs/openrouter.json --ouroboros-repo $ouroboros --graph-pilot
 & $python -B -m languageagent.costing --rates 0.02 0.04 --candidates 0 1 3 5
 & $python -B -m unittest discover -s tests -p test_costing.py -v
 ```

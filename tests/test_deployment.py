@@ -4,6 +4,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from languageagent.budget import load_plan, pilot_feasibility
+from languageagent.optimize import ARMS
 from languageagent.project import ROOT, command, experiment, settings
 from languageagent.retrieval import ALLABEL, bm25, diverse_pool
 
@@ -57,6 +59,18 @@ class Deployment(unittest.TestCase):
             self.assertNotIn("TEST_API_KEY", env)
             self.assertEqual(env["OPENROUTER_API_KEY"], "one-call")
             self.assertNotIn("one-call", str(run.call_args.args))
+
+    def test_two_component_profile_is_explicit_and_bounded(self):
+        cfg = settings(ROOT / "configs/two-step.toml")
+        limits = cfg["limits"]
+        self.assertEqual(cfg["experiment"]["steps"], 2)
+        self.assertEqual(limits["usd"], settings()["limits"]["usd"])
+        self.assertEqual(settings()["limits"]["calls"], 150)
+        plan = load_plan(limits["baseline"], ARMS, limits["calls"], limits["usd"])
+        report = pilot_feasibility(
+            ARMS, 2, 2, 2, 2, plan, [20], max_calls=limits["calls"], usd=limits["usd"]
+        )
+        self.assertTrue(all(row["fits_call_limits"] for row in report["scenarios"]))
 
     def test_presets(self):
         for file in ("lab", "news"):

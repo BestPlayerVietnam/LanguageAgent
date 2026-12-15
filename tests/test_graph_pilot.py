@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from languageagent import router
-from languageagent.aflow import AFlowConfig
+from languageagent.aflow import AFlowConfig, default_aflow_path, load_aflow
 from languageagent.budget import (
     GRAPH_ARMS,
     BudgetExceeded,
@@ -18,6 +18,7 @@ from languageagent.budget import (
 from languageagent.corpus import digest, read, save
 from languageagent.graph_pilot import decode, pilot
 from languageagent.rehearsal import pipeline
+from languageagent.tool_study import program
 from languageagent.workflow import load_workflow
 
 REPO = Path(
@@ -136,7 +137,7 @@ class PairedStudy(unittest.TestCase):
             "choices": [{"finish_reason": "stop", "message": {"content": text}}],
         }
 
-    def simulate(self, task, cap=21, diagnostic=False):
+    def simulate(self, task, cap=21, diagnostic=False, upstream=None):
         self.task = task
         doc = read(EXAMPLE)
         doc["search"]["calls"] = cap
@@ -164,6 +165,7 @@ class PairedStudy(unittest.TestCase):
                 val=1,
                 application=1,
                 trace_diagnosis=diagnostic,
+                upstream=upstream,
             )
 
     def check_pair(self, task):
@@ -218,6 +220,38 @@ class PairedStudy(unittest.TestCase):
         self.assertTrue((self.folder / "incomplete.json").exists())
         self.assertFalse((self.folder / "summary.json").exists())
         self.assertFalse((self.folder / "frozen.json").exists())
+
+    @unittest.skipUnless(
+        (default_aflow_path() / "scripts").is_dir(), "Initialize AFlow"
+    )
+    def test_upstream_search_diagnosis_and_frozen_tool_handoff(self):
+        result = self.simulate("ner", diagnostic=True, upstream=load_aflow())
+        self.assertEqual(result["status"], "fixture_only")
+        protocol = read(self.folder / "protocol.json")
+        self.assertEqual(protocol["aflow"]["backend"], "foundationagents-aflow")
+        self.assertEqual(len(self.prompts), 2)
+        self.assertTrue((self.folder / "diagnoses.jsonl").stat().st_size)
+        for arm in GRAPH_ARMS:
+            frozen = program(
+                read(self.data / "manifest.json"),
+                "ner",
+                [{"id": "independent"}],
+                True,
+                {},
+                self.folder,
+                arm,
+            )
+            self.assertIn("instruction", frozen)
+            with self.assertRaises(ValueError):
+                program(
+                    read(self.data / "manifest.json"),
+                    "ner",
+                    [{"id": "2"}],
+                    True,
+                    {},
+                    self.folder,
+                    arm,
+                )
 
     def test_diagnosed_search_is_train_only_and_billed(self):
         result = self.simulate("ner", diagnostic=True)

@@ -3,3 +3,4 @@
 *.png binary
 *.jpg binary
 *.zip binary
+modules/critic/LICENSE -text whitespace=cr-at-eol

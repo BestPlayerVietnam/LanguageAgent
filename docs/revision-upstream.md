@@ -27,7 +27,7 @@
 ```powershell
 git submodule update --init -- modules/ner-sc
 git -C modules/ner-sc rev-parse HEAD
-$python = Join-Path $env:LOCALAPPDATA 'LanguageAgent/venv/Scripts/python.exe'
+$python = Join-Path $env:LOCALAPPDATA 'LanguageAgent/station/main/Scripts/python.exe'
 & $python -B -m unittest discover -s tests -p 'test_upstream_revision*.py' -v
 & $python -B -m unittest discover -s tests -p test_tool_study.py -v
 ```

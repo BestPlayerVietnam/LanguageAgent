@@ -43,7 +43,7 @@ SQLite сохраняет контрольные суммы CLI и подклю�
 
 **TF** — число индексированных вхождений в выбранной коллекции. **DF** — число выбранных документов хотя бы с одним таким вхождением. Взвешенный показатель равен `TF × (1 + ln((N + 1) / (DF + 1)))`, где `N` — число документов после фильтра по группе и источнику. Для ранжирования по TF и DF используются исходные счётчики. Взвешенный показатель равен сумме TF-IDF по выбранным документам. Эта сумма вычисляется непосредственно из корпусной TF, поскольку все документы используют один IDF. Используются исходная TF, сглаженный IDF и отсутствие нормировки по документу, как при `sublinear_tf=False, smooth_idf=True, norm=None` в описании scikit-learn. [Manning, Raghavan и Schütze, Introduction to Information Retrieval, гл. 6](https://nlp.stanford.edu/IR-book/html/htmledition/term-frequency-and-weighting-1.html), [scikit-learn, TfidfTransformer](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfTransformer.html).
 
-Стоп-слова KLAN по умолчанию исключены из частотных списков. Лемматизация и правила зависят от выбранной сборки и словаря. [Описание движка KLAN](../FUNCTIONALITY.md).
+Стоп-слова KLAN по умолчанию исключены из частотных списков. Лемматизация и правила зависят от выбранной сборки и словаря. [Описание движка KLAN](../README.md).
 
 ## Экспорт и воспроизведение
 

@@ -52,6 +52,10 @@ def settings(path=None):
     ):
         raise ValueError("Specify a pinned model and provider")
     exp, tools, graph = config["experiment"], config["tools"], config["graph"]
+    if not exp["candidate_scenarios"] or any(
+        type(n) is not int or n < 0 for n in exp["candidate_scenarios"]
+    ):
+        raise ValueError("Candidate scenarios must be nonnegative counts")
     if exp["task"] not in ("ner", "re") or tools["method"] not in (
         "single",
         "critic",
@@ -283,7 +287,17 @@ def experiment(cfg, action, cli, nlp, out, *, paid=False):
             nlp,
             *(["--paid"] if paid else []),
         ]
-    common = [*shared, *ouro, "--data", data, "--out", out, *sizes]
+    common = [
+        *shared,
+        *ouro,
+        "--data",
+        data,
+        "--out",
+        out,
+        *sizes,
+        "--candidates",
+        *exp["candidate_scenarios"],
+    ]
     if action == "graph":
         return "languageagent.graph_experiment", [
             "pilot" if paid else "preflight",
@@ -438,6 +452,8 @@ def main():
             route["provider"],
             cfg["limits"]["usd"],
             "USD ceiling",
+            cfg["limits"]["calls"],
+            "call ceiling",
         )
         if not key:
             if not sys.stdin.isatty():

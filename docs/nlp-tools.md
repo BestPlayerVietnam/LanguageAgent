@@ -36,20 +36,18 @@
 
 ## Установка и вызов
 
-Проверенное окружение находится в `%LOCALAPPDATA%\LanguageAgent\nlp-tools-venv`. Из корня проекта выполните:
+Проверенное окружение находится в `%LOCALAPPDATA%\LanguageAgent\station\nlp`. После установки через `Start.cmd` выберите интерпретатор из корня проекта.
 
 ```powershell
-$toolEnv = Join-Path $env:LOCALAPPDATA 'LanguageAgent\nlp-tools-venv'
-py -3.10 -m venv $toolEnv
+$toolEnv = Join-Path $env:LOCALAPPDATA 'LanguageAgent\station\nlp'
 $toolPython = Join-Path $toolEnv 'Scripts\python.exe'
-& $toolPython -m pip install -r requirements-tools.lock
 ```
 
 Применяется [отдельный файл зависимостей](../requirements-tools.lock). Проверено на CPython 3.10 x64. `pymorphy2 0.9.1` использует `inspect.getargspec`, удалённый в Python 3.11. Изоляция сохраняет совместимость извлечения дат с основным окружением LanguageAgent. При исполнении веса читаются из локального пакета.
 
 ```powershell
 $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
-$request = @{text = '15 мая 2024 года Иван Петров приехал в Москву. Компания Яндекс открыла офис.'}
+$request = @{text = 'Иван Петров приехал в Москву. Компания Яндекс открыла офис.'}
 $request | ConvertTo-Json -Compress | & $toolPython -B -m languageagent.nlp_tools russian_entities
 $request | ConvertTo-Json -Compress | & $toolPython -B -m languageagent.nlp_tools russian_dependencies
 $request | ConvertTo-Json -Compress | & $toolPython -B -m languageagent.nlp_tools russian_dates
@@ -60,7 +58,7 @@ $request | ConvertTo-Json -Compress | & $toolPython -B -m languageagent.nlp_tool
 
 ## Локальные проверки и сравнение
 
-На русском примере выше NER извлёк «Иван Петров» (`PER`), «Москву» (`LOC`), «Яндекс» (`ORG`), дата получила ISO `2024-05-15`. Синтаксис вернул 15 записей, включая два корня предложений. У персоны символьный интервал `[17,28)`, байтовый `[24,45)` и токенный `[4,6)`. Все 11 тестов в отдельном окружении прошли. Среди проверок — частичное совпадение границ, многодокументный JSONL, ошибка в строке потока и повторяемость результата NER.
+В приведённом примере NER распознаёт «Иван Петров» (`PER`), «Москву» (`LOC`) и «Яндекс» (`ORG`). Первый интервал равен `[0,11)` в символах, `[0,21)` в байтах и `[0,2)` в токенах. Синтаксический анализатор вернул 11 записей. Список календарных дат ожидаемо пуст. Отдельные тесты проверяют полные, неполные и некорректные даты, границы, потоковый ввод и повторяемость NER.
 
 Пакетный запуск на всех 79 аннотациях RuSERRC v2 train передавал инструментам только массивы токенов. NER выдал 38 прогнозов с точно спроецированными границами, синтаксис обработал 7 516 токенов, а грамматика дат не нашла совпадений. Для всех возвращённых фрагментов исходные символьные и байтовые срезы совпали. Это проверка исполнения и координат.
 

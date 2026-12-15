@@ -1,6 +1,6 @@
 # Дополнительные корпуса LanguageAgent
 
-Проверка проведена 16 декабря 2026 года. Подготовлены две локальные коллекции и отдельный лабораторный резерв BIO. Все исходники и преобразованные тексты хранятся в игнорируемом `data/external/`. Числа ниже описывают перенос разметки и контроль целостности.
+Подготовлены две локальные коллекции и отдельный лабораторный резерв BIO. Все исходники и преобразованные тексты хранятся в игнорируемом `data/external/`. Числа ниже описывают перенос разметки и контроль целостности.
 
 ## Источники
 
@@ -19,11 +19,11 @@ FactRuEval-2016 — ручная разметка русскоязычных н�
 Из корня LanguageAgent выполните следующие команды. Параметр `--download` заполняет отсутствующий локальный исходник из закреплённого URL. Уже имеющийся файл проверяется по SHA-256. Для локального снимка используйте `--source`. Конвертеры не вносят изменений в файлы снимка.
 
 ~~~powershell
-$python = Join-Path $env:LOCALAPPDATA 'LanguageAgent\venv\Scripts\python.exe'
+$python = Join-Path $env:LOCALAPPDATA 'LanguageAgent\station\main\Scripts\python.exe'
 & $python -B -m languageagent.datasets inscriptor --download
 & $python -B -m languageagent.datasets factrueval --download
 
-$lab = Join-Path $HOME 'OneDrive\Рабочий стол\prompt\approach-to-IE-based-on-a-chain-of-LLMs'
+$lab = $env:INSCRIPTOR_REPO  # необязательный локальный клон Inscriptor
 & $python -B -m languageagent.datasets inscriptor --source $lab --out data/external/inscriptor-local-verified
 & $python -B -m languageagent.lab_bio --source $lab
 ~~~

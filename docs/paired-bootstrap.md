@@ -18,7 +18,7 @@ Berg-Kirkpatrick, Burkett и Klein в § 2.2 и на рисунке 1 берут
 Из корня проекта укажите один или несколько каталогов завершённых запусков. Команда работает с локальными журналами. Ей не требуются ключ, доступ к API или отдельное чтение файлов корпуса.
 
 ~~~powershell
-$python = Join-Path $env:LOCALAPPDATA 'LanguageAgent\venv\Scripts\python.exe'
+$python = Join-Path $env:LOCALAPPDATA 'LanguageAgent\station\main\Scripts\python.exe'
 & $python -B -m languageagent.paired_bootstrap .\runs\run-ner-FIRST .\runs\run-ner-SECOND --left ours --right extract_only --replicates 10000 --seed 42 --confidence 0.95
 ~~~
 

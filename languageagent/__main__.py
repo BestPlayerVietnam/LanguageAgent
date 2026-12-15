@@ -88,6 +88,7 @@ def run(args):
         n,
         args.steps,
         plan,
+        candidates_per_document=getattr(args, "candidates", (0, 1, 3, 5)),
         max_calls=args.max_calls,
         usd=args.usd,
     )
@@ -273,6 +274,13 @@ def main():
     ap.add_argument("--val", type=int, default=4)
     ap.add_argument("--test", type=int, default=8)
     ap.add_argument("--steps", type=int, default=3)
+    ap.add_argument(
+        "--candidates",
+        type=int,
+        nargs="+",
+        default=[0, 1, 3, 5],
+        help="Accounting scenarios only, never truncates predictions",
+    )
     ap.add_argument("--one-edit", action="store_true")
     ap.add_argument(
         "--control",

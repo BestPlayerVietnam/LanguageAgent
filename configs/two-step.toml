@@ -1,0 +1,9 @@
+# Opt-in train-only profile for exercising both GEPA components.
+# Limits cover the 20-candidate accounting scenario without retries.
+[experiment]
+steps = 2
+[limits]
+calls = 928
+usd = "0.25"
+baseline = "configs/two-step.json"
+graph = "configs/graph-pair.json"
