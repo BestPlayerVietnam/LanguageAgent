@@ -113,6 +113,12 @@ def micro(rows):
     return metrics(*(sum(row["score"][k] for row in rows) for k in ("tp", "fp", "fn")))
 
 
+def document_f1(row):
+    """Eq. (5) uses perfect empty/empty agreement only for program selection."""
+    value = row["score"]["f1"]
+    return 1.0 if value is None else value
+
+
 def diagnose(expected, actual, invalid):
     """Exact multiset differences. No guessing which unmatched spans belong together."""
     target, answer = Counter(expected), Counter(actual)

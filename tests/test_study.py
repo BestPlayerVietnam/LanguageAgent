@@ -19,6 +19,7 @@ from languageagent.rehearsal import (
     pipeline,
     scripted_proposal,
 )
+from languageagent.task import micro, score
 
 
 class Study(unittest.TestCase):
@@ -156,6 +157,38 @@ class Study(unittest.TestCase):
             graph, plan = compile_workflow(pipeline("re", verify))
             self.assertEqual(graph.verify, verify)
             self.assertEqual("verifier" in plan, verify)
+
+    def test_selection_weights_documents_equally_and_counts_empty_agreement(self):
+        class Executor:
+            @staticmethod
+            def predict(graph, task, plan, view, send, klan_cli):
+                items = [[0, 1]] if view["id"] == "3" else []
+                return {"output": items, "initial": items, "invalid": 0}
+
+        validation = [
+            self.docs[1],
+            dict(self.docs[2], terms=[]),
+            dict(self.docs[3], terms=[[0, 1]]),
+        ]
+        rows = [
+            {"score": score([(0, 1), (2, 3)], [])},
+            {"score": score([], [])},
+            {"score": score([(0, 1)], [(0, 1)])},
+        ]
+        self.assertEqual(micro(rows)["f1"], 0.5)
+        self.assertIsNone(micro([rows[1]])["f1"])
+        for fixed in (True, False):
+            result = compare_search(
+                Executor(),
+                "ner",
+                self.docs[:1],
+                validation,
+                lambda ctx: scripted_proposal("ner", ctx),
+                lambda *args: None,
+                AFlowConfig(max_rounds=1, max_proposals=1, validation_repeats=1),
+                fixed_graph=fixed,
+            )
+            self.assertEqual([r.score for r in result.rounds], [2 / 3, 2 / 3])
 
     def test_only_train_traces_go_to_proposer(self):
         class Executor:

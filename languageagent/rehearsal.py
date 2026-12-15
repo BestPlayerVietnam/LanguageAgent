@@ -5,13 +5,14 @@ import json
 from datetime import datetime
 from itertools import pairwise
 from pathlib import Path
+from statistics import fmean
 
 from .aflow import AFlowConfig, Evaluation, Node, Proposal, Workflow, search
 from .corpus import digest, read, save, split
 from .engine import UPSTREAM
 from .fixture import Fixture
 from .optimize import base
-from .task import gold, micro, public, score
+from .task import document_f1, gold, public, score
 from .workflow import WorkflowGraph, graph_for, load_workflow
 
 ALLOWED = ("la_extract", "la_verify_candidate")
@@ -84,9 +85,7 @@ def compare_search(
                 }
             )
         val_rows = [apply(d, "val") for d in val]
-        metric = micro(val_rows)["f1"]
-        if metric is None:
-            raise ValueError("Undefined validation micro-F1")
+        metric = fmean(document_f1(row) for row in val_rows)
         return Evaluation(metric, tuple(train_rows))
 
     return search(
@@ -137,6 +136,7 @@ def rehearse(data, output, repo, task, *, seed=42, selection="code", klan_cli=No
         "ids": [training["id"], validation["id"], replay["id"]],
         "ouroboros": UPSTREAM,
         "selection": selection,
+        "validation_objective": "mean_document_f1_empty_agreement_1",
         "seed": seed,
         "generator": "scripted_proposal",
         "code": {

@@ -1,7 +1,7 @@
 """Use gepa-ai/gepa 0.1.4 directly, without a custom action policy or local reranking."""
 
 from .engine import log
-from .task import BASE, gold, public
+from .task import BASE, document_f1, gold, public
 from .verification import VERIFY
 
 ARMS = ("llm", "gepa", "ouroboros", "ours")
@@ -77,10 +77,7 @@ def gepa_search(engine, train, val, seed, steps, arm="gepa"):
                 raise ValueError("Mixed data sources")
             phase = roles.pop()
             rows = engine.evaluate(arm, phase, dict(initial, **candidate), batch)
-            # F1 on a single document. Exact empty/empty agreement is a perfect match.
-            scores = [
-                1.0 if r["score"]["f1"] is None else r["score"]["f1"] for r in rows
-            ]
+            scores = [document_f1(r) for r in rows]
             traces = (
                 [feedback(task, d, r) for d, r in zip(batch, rows)]
                 if capture_traces
