@@ -1,0 +1,28 @@
+param(
+    [ValidateSet("check","smoke","run","klan","prepare")][string]$Mode="check",
+    [ValidateSet("ner","re")][string]$Task="ner",
+    [int]$Seed=42, [double]$Budget=0.25, [int]$MaxCalls=150, [switch]$OneEdit, [switch]$Control
+)
+$ErrorActionPreference="Stop"
+$python=Join-Path $env:LOCALAPPDATA 'LanguageAgent\venv\Scripts\python.exe'
+if (-not (Test-Path -LiteralPath $python)) {throw "See README.md for setup"}
+$oldKey=$env:OPENROUTER_API_KEY
+$oldEncoding=$env:PYTHONUTF8
+Push-Location -LiteralPath $PSScriptRoot
+try {
+    $env:PYTHONUTF8="1"
+    if ($Mode -eq "run" -and -not $oldKey) {
+        $secret=Read-Host "OpenRouter API key (hidden, for this run only)" -AsSecureString
+        $env:OPENROUTER_API_KEY=[System.Net.NetworkCredential]::new("", $secret).Password
+        $secret.Dispose()
+    }
+    $params=@('-m','languageagent',$Mode,'--task',$Task,'--seed',"$Seed",'--max-calls',"$MaxCalls",'--usd',$Budget.ToString([CultureInfo]::InvariantCulture))
+    if ($OneEdit) {$params += '--one-edit'}
+    if ($Control) {$params += '--control'}
+    & $python @params
+    if ($LASTEXITCODE -ne 0) {throw "Experiment stopped. See run directory if created."}
+} finally {
+    $env:OPENROUTER_API_KEY=$oldKey
+    $env:PYTHONUTF8=$oldEncoding
+    Pop-Location
+}

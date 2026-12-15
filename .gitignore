@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.key
+.private/
+data/
+runs/
+.pytest_cache/
+.ruff_cache/
+# Local thesis drafts, project memory, connections and personal artifacts
+AGENTS.md
+MEMORY.md
+ROADMAP.md
+memory/
+*.docx
+*.pdf
+Problem.tex
+~$*
+*.pem
+*.log
+*.sqlite*
+results/hint-policy.json
+.idea/
+.vscode/

@@ -1,0 +1,245 @@
+import argparse
+import json
+import os
+import random
+import sys
+import urllib.request
+from datetime import datetime
+from importlib.metadata import version
+from pathlib import Path
+
+from . import corpus, router
+from .corpus import read, save, split
+from .engine import UPSTREAM, Engine, load_loop
+from .klan import benchmark
+from .optimize import (
+    ARMS,
+    CONTROLS,
+    SEARCH_ARMS,
+    VERIFIED_ARMS,
+    base,
+    gepa_search,
+    one_edit,
+)
+from .report import paired_effects, summary, write_table
+
+CACHE = Path(os.getenv("LOCALAPPDATA", Path.home() / ".cache")) / "LanguageAgent"
+KLAN = (
+    Path(os.getenv("KLAN_HOME", Path.home() / "OneDrive" / "Рабочий стол" / "KLAN"))
+    / "out/local/klan_cli.exe"
+)
+
+
+class Fixture:
+    """Offline transport. Generate test items only from the public task input."""
+
+    fixture = True
+    model = router.MODEL
+    calls = 0
+    tokens = 0
+    cost = 0.0
+
+    def call(self, messages, arm, phase, uid, kind="extract"):
+        self.calls += 1
+        if kind == "reflect":
+            return "Тестовая инструкция для проверки передачи параметров.", {}
+        if kind == "verify":
+            return '{"answer":"YES"}', {}
+        if self.task == "ner":
+            raw = '{"items":[[0,1]]}'
+        else:
+            # An arbitrary synthetic relation exercises RE verification without labels.
+            content = next(m["content"] for m in messages if m["role"] == "user")
+            spans = json.loads(content.rsplit("нумерация с нуля: ", 1)[1])
+            items = [[spans[0][0], spans[1][0], "COMPARE"]] if len(spans) >= 2 else []
+            raw = json.dumps({"items": items})
+        return raw, {"prompt_tokens": 0, "completion_tokens": 0, "cost": 0.0}
+
+
+def run(args):
+    fixture = args.mode == "smoke"
+    if not (1 <= args.steps <= 50 and args.usd > 0 and args.max_calls > 0):
+        raise ValueError("Invalid budget")
+    if fixture:
+        args.train, args.val, args.test, args.steps = 2, 2, 2, 2
+    else:
+        router.require_key()
+    route = (
+        {"model": "fixture", "provider": "offline"}
+        if fixture
+        else router.check(args.model, args.provider)
+    )
+    loop = load_loop(args.ouroboros)
+    folder = args.out / (
+        args.mode + "-" + args.task + "-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    )
+    folder.mkdir(parents=True, exist_ok=False)
+    print("Run:", folder, flush=True)
+    api = (
+        Fixture()
+        if fixture
+        else router.Router(route, folder, args.seed, args.max_calls, args.usd)
+    )
+    if fixture:
+        api.task = args.task
+    train = split(args.data, "train", args.task, args.train)
+    val = split(args.data, "val", args.task, args.val)
+    random.Random(args.seed).shuffle(train)
+    arms = (
+        list(ARMS)
+        + (["one_edit"] if args.one_edit else [])
+        + (list(CONTROLS) if args.control else [])
+    )
+    config = {
+        "provider": route,
+        "protocol": "gepa-component-verification-v2",
+        "gepa": version("gepa"),
+        "ouroboros": UPSTREAM,
+        "seed": args.seed,
+        "task": args.task,
+        "arms": arms,
+        "fixture": fixture,
+        "steps": args.steps,
+        "train": [x["id"] for x in train],
+        "validation": [x["id"] for x in val],
+        "test_size": args.test,
+        "manifest": read(args.data / "manifest.json"),
+        "max_calls": args.max_calls,
+        "usd": args.usd,
+        "python": sys.version,
+        "code": {
+            f.name: corpus.digest(f.read_bytes())
+            for f in Path(__file__).parent.glob("*")
+            if f.suffix in (".py", ".ps1")
+        },
+    }
+    save(folder / "protocol.json", config)
+    try:
+        engine = Engine(api, loop, args.task, folder)
+        plans = {k: base(args.task, verified=k in VERIFIED_ARMS) for k in arms}
+        for name in SEARCH_ARMS:
+            if name in arms:
+                print("GEPA search:", name, flush=True)
+                plans[name] = gepa_search(
+                    engine, train, val, args.seed, args.steps, name
+                )
+        if args.one_edit:
+            plans["one_edit"] = one_edit(engine, train)
+        save(folder / "frozen.json", plans)
+        search = api.calls
+        print("Frozen plans. Evaluation", flush=True)
+        test = (
+            split(args.data, "train", args.task, 4)[2:]
+            if fixture
+            else split(args.data, "test", args.task, args.test)
+        )
+        rows = {k: [] for k in arms}
+        for i, d in enumerate(test):
+            # Rotate method order to spread transient provider effects.
+            j = i % len(arms)
+            for arm in arms[j:] + arms[:j]:
+                rows[arm].extend(engine.evaluate(arm, "test", plans[arm], [d]))
+        res = {
+            "status": "fixture_only" if fixture else "complete",
+            "calls": api.calls,
+            "search_calls": search,
+            "usd": api.cost,
+            "ids": [d["id"] for d in test],
+        }
+        if not fixture:
+            events = [
+                json.loads(line)
+                for line in (folder / "usage.jsonl")
+                .read_text(encoding="utf8")
+                .splitlines()
+            ]
+            res.update(
+                task=args.task,
+                model=route["model"],
+                tag=route["tag"],
+                seed=args.seed,
+                scores=summary(rows, events),
+            )
+            res["comparisons"] = paired_effects(rows, res["scores"])
+            write_table(folder, res)
+        save(folder / "summary.json", res)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    except BaseException as exc:
+        save(
+            folder / "incomplete.json",
+            {"error": type(exc).__name__, "calls": api.calls, "usd": api.cost},
+        )
+        raise
+
+
+def main():
+    ap = argparse.ArgumentParser(
+        description="RuSERRC v2. Only run makes paid model calls."
+    )
+    ap.add_argument("mode", choices=["prepare", "check", "klan", "smoke", "run"])
+    ap.add_argument("--data", type=Path, default=Path("data"))
+    ap.add_argument("--archive", type=Path)
+    ap.add_argument("--out", type=Path, default=Path("runs"))
+    ap.add_argument("--ouroboros", type=Path, default=CACHE / "ouroboros")
+    ap.add_argument("--klan", type=Path, default=KLAN)
+    ap.add_argument("--task", choices=["ner", "re"], default="ner")
+    ap.add_argument("--train", type=int, default=4)
+    ap.add_argument("--val", type=int, default=4)
+    ap.add_argument("--test", type=int, default=8)
+    ap.add_argument("--steps", type=int, default=3)
+    ap.add_argument("--one-edit", action="store_true")
+    ap.add_argument(
+        "--control",
+        action="store_true",
+        help="Add fixed and extractor-only two-stage controls and GEPA inside one-stage Ouroboros",
+    )
+    ap.add_argument("--model", default=router.MODEL)
+    ap.add_argument("--provider", default=router.TAG)
+    ap.add_argument("--max-calls", type=int, default=150)
+    ap.add_argument("--usd", type=float, default=0.25)
+    ap.add_argument("--seed", type=int, default=42)
+    args = ap.parse_args()
+    if args.mode == "prepare":
+        archive = args.archive
+        if not archive:
+            args.data.mkdir(exist_ok=True, parents=True)
+            archive = args.data / "ruserrc_v2.zip"
+            if not archive.exists():
+                raw = urllib.request.urlopen(corpus.SOURCE, timeout=40).read()
+                if corpus.digest(raw) != corpus.SHA:
+                    raise ValueError("Unexpected archive")
+                archive.write_bytes(raw)
+        result = corpus.prepare(archive, args.data)
+        print(
+            {
+                k: (v["docs"], v["terms"], v["relations"])
+                for k, v in result["splits"].items()
+            }
+        )
+    elif args.mode == "check":
+        print(router.check(args.model, args.provider))
+        if os.getenv("OPENROUTER_API_KEY"):
+            key = router.get("key")
+            print(
+                {
+                    k: key.get(k)
+                    for k in ("limit_remaining", "free_model_daily_requests")
+                }
+            )
+        else:
+            print("Public catalog OK. No API key in this session.")
+    elif args.mode == "klan":
+        result = benchmark(args.klan, split(args.data, "train", "ner"))
+        result.update(
+            corpus_sha256=corpus.SHA,
+            split="train",
+            date=datetime.now().date().isoformat(),
+        )
+        save(args.out / "klan-ruserrc-train.json", result)
+        print(result["results"])
+    else:
+        run(args)
+
+
+if __name__ == "__main__":
+    main()
