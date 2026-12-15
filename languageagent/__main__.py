@@ -26,9 +26,12 @@ from .optimize import (
 from .report import paired_effects, summary, write_table
 
 CACHE = Path(os.getenv("LOCALAPPDATA", Path.home() / ".cache")) / "LanguageAgent"
-KLAN = (
-    Path(os.getenv("KLAN_HOME", Path.home() / "OneDrive" / "Рабочий стол" / "KLAN"))
-    / "out/local/klan_cli.exe"
+KLAN = Path(
+    os.getenv(
+        "LANGUAGEAGENT_KLAN",
+        Path(os.getenv("KLAN_HOME", CACHE / "station" / "klan"))
+        / "Release/klan_cli.exe",
+    )
 )
 
 
@@ -259,7 +262,11 @@ def main():
         help="JSON ceilings per method and stage for real runs or preflight",
     )
     ap.add_argument("--out", type=Path, default=Path("runs"))
-    ap.add_argument("--ouroboros", type=Path, default=CACHE / "ouroboros")
+    ap.add_argument(
+        "--ouroboros",
+        type=Path,
+        default=Path(__file__).resolve().parents[1] / "modules" / "ouroboros",
+    )
     ap.add_argument("--klan", type=Path, default=KLAN)
     ap.add_argument("--task", choices=["ner", "re"], default="ner")
     ap.add_argument("--train", type=int, default=4)
@@ -312,7 +319,6 @@ def main():
         result.update(
             corpus_sha256=corpus.SHA,
             split="train",
-            date=datetime.now().date().isoformat(),
         )
         save(args.out / "klan-ruserrc-train.json", result)
         print(result["results"])

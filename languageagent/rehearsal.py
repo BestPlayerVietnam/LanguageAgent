@@ -7,7 +7,16 @@ from itertools import pairwise
 from pathlib import Path
 from statistics import fmean
 
-from .aflow import AFlowConfig, Evaluation, Node, Proposal, Workflow, search
+from .aflow import (
+    AFlowConfig,
+    Evaluation,
+    Node,
+    Proposal,
+    Workflow,
+    default_aflow_path,
+    load_aflow,
+    search,
+)
 from .corpus import digest, read, save, split
 from .engine import UPSTREAM
 from .fixture import Fixture
@@ -56,7 +65,7 @@ def execute(runtime, task, workflow, doc, send, klan_cli=None):
 
 
 def compare_search(
-    runtime, task, train, val, propose, transport, config, *, fixed_graph
+    runtime, task, train, val, propose, transport, config, *, fixed_graph, upstream=None
 ):
     """Apply both experimental conditions with one executor and one search algorithm.
 
@@ -95,6 +104,7 @@ def compare_search(
         allowed_operators=ALLOWED,
         config=config,
         fixed_graph=fixed_graph,
+        upstream=upstream,
     )
 
 
@@ -110,7 +120,9 @@ def scripted_proposal(task, context):
     return Proposal(pipeline(task, True), "fixture: add binary verification")
 
 
-def rehearse(data, output, repo, task, *, seed=42, selection="code", klan_cli=None):
+def rehearse(
+    data, output, repo, task, *, seed=42, selection="code", klan_cli=None, upstream=None
+):
     # Reserve one further train document to check serialization and replay.
     training, validation, replay = split(data, "train", task, 3)
     runtime = load_workflow(repo)
@@ -136,6 +148,9 @@ def rehearse(data, output, repo, task, *, seed=42, selection="code", klan_cli=No
         "ids": [training["id"], validation["id"], replay["id"]],
         "ouroboros": UPSTREAM,
         "selection": selection,
+        "aflow": upstream.provenance()
+        if upstream is not None
+        else {"backend": "reference"},
         "validation_objective": "mean_document_f1_empty_agreement_1",
         "seed": seed,
         "generator": "scripted_proposal",
@@ -162,6 +177,7 @@ def rehearse(data, output, repo, task, *, seed=42, selection="code", klan_cli=No
             transport,
             config,
             fixed_graph=fixed,
+            upstream=upstream,
         )
         if len(result.rounds) != 2:
             raise RuntimeError("The scripted proposal was not evaluated")
@@ -258,13 +274,15 @@ def rehearse(data, output, repo, task, *, seed=42, selection="code", klan_cli=No
 
 
 def main():
-    import os
 
-    cache = Path(os.getenv("LOCALAPPDATA", Path.home() / ".cache")) / "LanguageAgent"
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--data", type=Path, default=Path("data"))
     ap.add_argument("--out", type=Path, default=Path("runs"))
-    ap.add_argument("--ouroboros", type=Path, default=cache / "ouroboros")
+    ap.add_argument(
+        "--ouroboros",
+        type=Path,
+        default=Path(__file__).resolve().parents[1] / "modules" / "ouroboros",
+    )
     ap.add_argument("--task", choices=["ner", "re"], required=True)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--selection", choices=["code", "paper"], default="code")
@@ -273,7 +291,14 @@ def main():
         type=Path,
         help="Run a trusted KLAN CLI for replay diagnostics only.",
     )
+    ap.add_argument("--aflow", type=Path, default=default_aflow_path())
+    ap.add_argument(
+        "--aflow-backend", choices=("upstream", "reference"), default="upstream"
+    )
     args = ap.parse_args()
+    if args.aflow_backend == "upstream" and args.selection != "code":
+        ap.error("The upstream backend requires --selection code")
+    upstream = load_aflow(args.aflow) if args.aflow_backend == "upstream" else None
     folder = rehearse(
         args.data,
         args.out,
@@ -282,6 +307,7 @@ def main():
         seed=args.seed,
         selection=args.selection,
         klan_cli=args.inspect_klan,
+        upstream=upstream,
     )
     print(folder)
     print(json.dumps(read(folder / "summary.json"), indent=2))

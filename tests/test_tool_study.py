@@ -28,8 +28,12 @@ from languageagent.tool_study import (
 )
 from languageagent.workflow import WorkflowGraph, load_workflow
 
-CACHE = Path(os.environ.get("LOCALAPPDATA", "")) / "LanguageAgent"
-OURO = Path(os.environ.get("LANGUAGEAGENT_OUROBOROS", CACHE / "ouroboros"))
+OURO = Path(
+    os.environ.get(
+        "LANGUAGEAGENT_OUROBOROS",
+        Path(__file__).resolve().parents[1] / "modules" / "ouroboros",
+    )
+)
 DOC = {
     "id": "d",
     "tokens": ["Санкт-Петербург", "и", "Москва"],

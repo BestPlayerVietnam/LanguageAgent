@@ -426,13 +426,12 @@ def main(argv=None):
         "tokenizer": "tiktoken o200k_base (proxy)",
         "message_overhead": args.message_overhead,
         "ouroboros_overhead": extra,
-        "tariff_date": None,
         "tasks": {},
     }
     routes = []
     if args.rates_file:
         tariffs = json.loads(args.rates_file.read_text(encoding="utf-8"))
-        result["tariff_date"], routes = tariffs.get("date"), tariffs["routes"]
+        routes = tariffs["routes"]
     elif args.rates:
         routes = [
             dict(

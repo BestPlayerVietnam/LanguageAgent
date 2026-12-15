@@ -23,3 +23,7 @@ Problem.tex
 results/hint-policy.json
 .idea/
 .vscode/
+configs/local.toml
+.deploy/
+.build/
+.local/

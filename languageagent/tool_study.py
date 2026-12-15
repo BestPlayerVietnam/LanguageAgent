@@ -1,6 +1,7 @@
 """Paired observation ablations on development documents, never on the test split."""
 
 import argparse
+import os
 from collections import Counter
 from pathlib import Path
 from statistics import fmean
@@ -12,6 +13,7 @@ from .corpus import digest, read, save, split
 from .engine import UPSTREAM, log
 from .evidence import SOURCES, Examples, Toolbox, fingerprint
 from .fixture import Fixture
+from .klan import morphology_sources
 from .optimize import base
 from .rehearsal import compile_workflow
 from .task import document_f1, gold, micro, public, score
@@ -324,6 +326,12 @@ def main():
         "--n", type=int, default=1, help="0 = whole development partition"
     )
     parser.add_argument("--offset", type=int, default=0)
+    parser.add_argument(
+        "--pool-size",
+        type=int,
+        default=0,
+        help="Optional ALLabel diversity pool on train",
+    )
     parser.add_argument("--k", type=int, default=3)
     parser.add_argument("--frozen-run", type=Path)
     parser.add_argument("--arm")
@@ -348,6 +356,12 @@ def main():
     if any(not d.get("ner_ok", True) for d in docs):
         raise ValueError("Incomplete projection")
     menu = tuple(a.menu or [a.source])
+    if (
+        a.paid
+        and "klan_phrases" in menu
+        and os.getenv("LANGUAGEAGENT_LEMMATIZER") == "builtin"
+    ):
+        raise ValueError("KLAN phrases require pymorphy2 or Dialing")
     if "klan_phrases" in menu and not (a.klan and a.klan.is_file()):
         raise ValueError("Specify --klan")
     if any(k.startswith("russian_") for k in menu) and not (
@@ -355,7 +369,9 @@ def main():
     ):
         raise ValueError("Specify --python with local NLP tools")
     examples = (
-        Examples(a.data, a.task, a.k, exclude=docs) if "examples" in menu else None
+        Examples(a.data, a.task, a.k, exclude=docs, pool_size=a.pool_size)
+        if "examples" in menu
+        else None
     )
     if examples:
         for d in docs:
@@ -387,11 +403,18 @@ def main():
             "fixture": api.fixture,
             "task": a.task,
             "upstream": UPSTREAM,
+            "sources": read(
+                Path(__file__).resolve().parents[1] / "configs/upstream.json"
+            ),
+            "main_lock_sha256": digest(
+                (Path(__file__).resolve().parents[1] / "requirements.lock").read_bytes()
+            ),
             "code": {
                 f.name: digest(f.read_bytes())
                 for f in Path(__file__).parent.glob("*.py")
             },
             "tool_versions": {
+                **(morphology_sources() if "klan_phrases" in menu else {}),
                 "klan_sha256": digest(a.klan.read_bytes())
                 if "klan_phrases" in menu
                 else None,
@@ -401,6 +424,10 @@ def main():
                     ).read_bytes()
                 )
                 if any(k.startswith("russian_") for k in menu)
+                or (
+                    "klan_phrases" in menu
+                    and os.getenv("LANGUAGEAGENT_LEMMATIZER") == "pymorphy2"
+                )
                 else None,
             },
             "source": a.source,
@@ -415,6 +442,10 @@ def main():
             "plan": plan,
             "graphs": {k: g.as_dict() for k, g in graphs.items()},
             "k": a.k,
+            "pool_size": a.pool_size,
+            "lemmatizer": os.environ.get("LANGUAGEAGENT_LEMMATIZER", "dialing")
+            if "klan_phrases" in menu
+            else None,
             "cap": str(cap) if budget else None,
             "limits": budget.as_dict() if budget else None,
         },

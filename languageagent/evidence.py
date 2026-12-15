@@ -1,18 +1,17 @@
 """Allowlisted observations. Retrieval uses Lucene BM25 ranks over training data only."""
 
 import json
-import math
 import os
 import subprocess
-from collections import Counter
 from pathlib import Path
 
 from .corpus import digest, split
 from .klan import klan_batch
+from .retrieval import bm25, diverse_pool
 from .task import gold, public
 
 SOURCES = {
-    "klan_phrases": "Границы словосочетаний KLAN с морфологией Dialing.",
+    "klan_phrases": "Границы словосочетаний KLAN.",
     "russian_entities": "Имена людей, организации и географические названия по Slovnet.",
     "russian_dates": "Даты и компоненты календарных дат по грамматике Yargy.",
     "russian_dependencies": "Синтаксические связи слов по Slovnet.",
@@ -69,40 +68,12 @@ def parse_route(raw, sources):
     return "none", False
 
 
-def terms(tokens):
-    return Counter(t.casefold() for t in tokens)
-
-
-def bm25(tokens, documents, k1=1.2, b=0.75):
-    """Lucene IDF with exact lengths. Preserve query term multiplicities and ties."""
-    query = terms(tokens)
-    freqs = [terms(d["tokens"]) for d in documents]
-    size = len(freqs)
-    mean = sum(row.total() for row in freqs) / size
-    df = Counter(t for row in freqs for t in row)
-
-    def rank(row):
-        norm = k1 * (1 - b + b * row.total() / mean)
-        return sum(
-            n
-            * math.log1p((size - df[t] + 0.5) / (df[t] + 0.5))
-            * row[t]
-            * (k1 + 1)
-            / (row[t] + norm)
-            for t, n in query.items()
-            if row[t]
-        )
-
-    return sorted(
-        zip(documents, map(rank, freqs), strict=True), key=lambda x: (-x[1], x[0]["id"])
-    )
-
-
 class Examples:
-    def __init__(self, folder, task, k, *, exclude=()):
+    def __init__(self, folder, task, k, *, exclude=(), pool_size=0):
         if type(k) is not int or k < 1:
             raise ValueError("Specify a positive example count")
         self.task, self.k = task, k
+        self.pool_size = pool_size
         self.training = split(Path(folder), "train", task)
         self.by_id = {d["id"]: d.get("source_doc_id", d["id"]) for d in self.training}
 
@@ -119,6 +90,8 @@ class Examples:
             and tuple(d["tokens"]) not in self.texts
             and list(d["tokens"]) != list(view["tokens"])
         ]
+        if self.pool_size:
+            docs = diverse_pool(docs, self.pool_size)
         if len(docs) < self.k:
             raise ValueError(
                 "Insufficient independent training examples after exclusions"

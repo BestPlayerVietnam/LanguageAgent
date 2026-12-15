@@ -1,0 +1,3 @@
+[tools]
+corpus = "inscriptor"
+menu = ["klan_phrases", "russian_dependencies", "russian_entities", "russian_dates"]

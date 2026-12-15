@@ -1,0 +1,4 @@
+[tools]
+corpus = "factrueval"
+source = "russian_entities"
+method = "consensus"

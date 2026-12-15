@@ -23,7 +23,7 @@ from languageagent.workflow import load_workflow
 REPO = Path(
     os.environ.get(
         "LANGUAGEAGENT_OUROBOROS",
-        Path(os.environ.get("LOCALAPPDATA", "")) / "LanguageAgent" / "ouroboros",
+        Path(__file__).resolve().parents[1] / "modules" / "ouroboros",
     )
 )
 EXAMPLE = Path(__file__).resolve().parents[1] / "configs" / "budget.example.json"

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KLAN — Linguistic Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">K</div>
+                <div class="logo-text">
+                    <span class="logo-title">KLAN</span>
+                    <span class="logo-version" id="version">v2.0.0</span>
+                </div>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-tab="analyze" onclick="switchTab('analyze')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    Analysis
+                </button>
+                <button class="nav-btn" data-tab="vocabulary" onclick="switchTab('vocabulary')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    Vocabulary
+                </button>
+                <button class="nav-btn" data-tab="themes" onclick="switchTab('themes')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    Themes
+                </button>
+                <button class="nav-btn" data-tab="synonyms" onclick="switchTab('synonyms')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                    Synonyms
+                </button>
+                <button class="nav-btn" data-tab="filters" onclick="switchTab('filters')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                    Filters
+                </button>
+            </nav>
+            <div class="status-panel" id="statusPanel">
+                <div class="status-row"><span>Status</span><span class="status-dot online"></span></div>
+                <div class="status-row"><span>Words</span><span id="st-words">0</span></div>
+                <div class="status-row"><span>Phrases</span><span id="st-phrases">0</span></div>
+                <div class="status-row"><span>Themes</span><span id="st-themes">0</span></div>
+                <div class="status-row"><span>Stop</span><span id="st-stop">0</span></div>
+                <div class="status-row"><span>Deleted</span><span id="st-del">0</span></div>
+                <div class="status-row"><span>Threads</span><span id="st-threads">-</span></div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Analysis Tab -->
+            <section class="tab-content active" id="tab-analyze">
+                <div class="page-header">
+                    <h1>Text Analysis</h1>
+                    <div class="header-actions">
+                        <button class="btn-secondary" onclick="saveVocab()">💾 Save</button>
+                        <button class="btn-secondary" onclick="loadVocab()">📂 Load</button>
+                        <button class="btn-secondary" onclick="showBatchDialog()">📁 Batch</button>
+                        <button class="btn-secondary" onclick="exportResults()">📊 Export CSV</button>
+                    </div>
+                </div>
+                <div class="analysis-area">
+                    <div class="input-group">
+                        <textarea id="inputText" placeholder="Введите или вставьте текст для анализа..." rows="6"></textarea>
+                        <div class="input-actions">
+                            <select id="analysisMode">
+                                <option value="full">Full Analysis</option>
+                                <option value="learning">Learning (auto-add words)</option>
+                                <option value="morphological">Morphological</option>
+                                <option value="words">Word Search</option>
+                                <option value="phrases">Phrase Search</option>
+                            </select>
+                            <button class="btn-primary" onclick="runAnalysis()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                Analyze
+                            </button>
+                        </div>
+                    </div>
+                    <div id="analysisResult" class="result-panel hidden">
+                        <div class="result-header">
+                            <h3>Results</h3>
+                            <div class="result-meta">
+                                <span id="res-tokens" class="badge">0 tokens</span>
+                                <span id="res-unique" class="badge">0 unique</span>
+                                <span id="res-phrases" class="badge">0 phrases</span>
+                                <span id="res-stop" class="badge muted">0 stop</span>
+                                <span id="res-new" class="badge accent" style="display:none">+0 new</span>
+                                <span id="res-time" class="badge accent">0ms</span>
+                            </div>
+                        </div>
+                        <div class="result-tabs">
+                            <button class="rtab active" onclick="showResultTab('words-tab')">Words</button>
+                            <button class="rtab" onclick="showResultTab('phrases-tab')">Phrases</button>
+                            <button class="rtab" onclick="showResultTab('themes-tab')">Themes</button>
+                        </div>
+                        <div id="words-tab" class="rtab-content active">
+                            <table class="data-table">
+                                <thead><tr><th>Norm</th><th>Form</th><th>POS</th><th>Count</th><th>Flags</th></tr></thead>
+                                <tbody id="wordsTableBody"></tbody>
+                            </table>
+                        </div>
+                        <div id="phrases-tab" class="rtab-content">
+                            <table class="data-table">
+                                <thead><tr><th>Phrase</th><th>Rule</th><th>Count</th><th>Components</th></tr></thead>
+                                <tbody id="phrasesTableBody"></tbody>
+                            </table>
+                        </div>
+                        <div id="themes-tab" class="rtab-content">
+                            <table class="data-table">
+                                <thead><tr><th>Theme</th><th>Proximity</th><th>Relevance</th><th>Result</th></tr></thead>
+                                <tbody id="themesTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vocabulary Tab -->
+            <section class="tab-content" id="tab-vocabulary">
+                <div class="page-header">
+                    <h1>Vocabulary</h1>
+                    <div class="header-actions">
+                        <button class="btn-secondary" onclick="loadVocabulary()">Refresh</button>
+                        <button class="btn-primary" onclick="showAddWord()">+ Add Word</button>
+                    </div>
+                </div>
+                <div id="addWordForm" class="form-inline hidden">
+                    <input id="newWordNorm" placeholder="Normalized form" />
+                    <select id="newWordType">
+                        <option value="1">Noun</option>
+                        <option value="2">Verb</option>
+                        <option value="4">Adjective</option>
+                    </select>
+                    <button class="btn-primary" onclick="addWord()">Add</button>
+                    <button class="btn-ghost" onclick="hideAddWord()">Cancel</button>
+                </div>
+                <div id="vocabList" class="card-grid"></div>
+            </section>
+
+            <!-- Themes Tab -->
+            <section class="tab-content" id="tab-themes">
+                <div class="page-header">
+                    <h1>Theme Hierarchy</h1>
+                    <div class="header-actions">
+                        <button class="btn-secondary" onclick="loadThemes()">Refresh</button>
+                        <button class="btn-primary" onclick="showAddTheme()">+ Add Theme</button>
+                    </div>
+                </div>
+                <div id="addThemeForm" class="form-inline hidden">
+                    <input id="newThemeName" placeholder="Theme name" />
+                    <button class="btn-primary" onclick="addTheme()">Create</button>
+                    <button class="btn-ghost" onclick="hideAddTheme()">Cancel</button>
+                </div>
+                <div id="themeTree" class="theme-tree"></div>
+            </section>
+
+            <!-- Synonyms Tab -->
+            <section class="tab-content" id="tab-synonyms">
+                <div class="page-header">
+                    <h1>Synonym Groups</h1>
+                    <button class="btn-secondary" onclick="loadSynonyms()">Refresh</button>
+                </div>
+                <div id="synsetList" class="synset-grid"></div>
+            </section>
+
+            <!-- Filters Tab (Stop & Del words) -->
+            <section class="tab-content" id="tab-filters">
+                <div class="page-header">
+                    <h1>Word Filters</h1>
+                    <div class="header-actions">
+                        <button class="btn-secondary" onclick="loadFilters()">Refresh</button>
+                    </div>
+                </div>
+
+                <div class="filter-columns">
+                    <div class="filter-section">
+                        <h3>🚫 Stop Words <small>Excluded from analysis results</small></h3>
+                        <div class="form-inline" style="margin-bottom:12px">
+                            <input id="newStopWord" placeholder="Word to exclude..." />
+                            <button class="btn-primary btn-sm" onclick="addStopWord()">+ Add</button>
+                        </div>
+                        <div id="stopWordList"></div>
+                    </div>
+                    <div class="filter-section">
+                        <h3>🗑️ Deleted Words <small>Never auto-added in Learning mode</small></h3>
+                        <div class="form-inline" style="margin-bottom:12px">
+                            <input id="newDelWord" placeholder="Word to blacklist..." />
+                            <button class="btn-primary btn-sm" onclick="addDelWord()">+ Add</button>
+                        </div>
+                        <div id="delWordList"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

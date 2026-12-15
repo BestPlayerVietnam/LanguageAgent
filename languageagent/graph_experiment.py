@@ -2,13 +2,12 @@
 
 import argparse
 import json
-import os
 from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 
 from . import router
-from .aflow import AFlowConfig
+from .aflow import AFlowConfig, default_aflow_path, load_aflow
 from .budget import GRAPH_ARMS, load_plan
 from .corpus import split
 from .graph_pilot import pilot
@@ -81,9 +80,18 @@ def main(argv=None):
     p.add_argument("--provider")
     p.add_argument("--data", type=Path, default=Path("data"))
     p.add_argument("--out", type=Path, default=Path("runs"))
-    cache = Path(os.getenv("LOCALAPPDATA", Path.home() / ".cache")) / "LanguageAgent"
-    p.add_argument("--ouroboros", type=Path, default=cache / "ouroboros")
+    p.add_argument(
+        "--ouroboros",
+        type=Path,
+        default=Path(__file__).resolve().parents[1] / "modules" / "ouroboros",
+    )
+    p.add_argument("--aflow", type=Path, default=default_aflow_path())
+    p.add_argument(
+        "--aflow-backend", choices=("upstream", "reference"), default="upstream"
+    )
     a = p.parse_args(argv)
+    if a.aflow_backend == "upstream" and a.selection != "code":
+        p.error("The upstream backend requires --selection code")
     plan = load_plan(a.budget_plan, GRAPH_ARMS, a.max_calls, float(a.usd))
     config = AFlowConfig(
         max_rounds=a.rounds,
@@ -114,6 +122,7 @@ def main(argv=None):
         "data_source": "train",
         "test_loaded": False,
         "config": asdict(config),
+        "aflow_backend": a.aflow_backend,
         "train": ids[: a.train],
         "validation": ids[a.train : a.train + a.val],
         "application": ids[-a.application :],
@@ -130,6 +139,7 @@ def main(argv=None):
         p.error("Specify an explicit --model and --provider for the paid pilot")
     if not cases[0]["can_start_each_arm"]:
         p.error("Cannot afford the initial programs, a proposal and the application")
+    upstream = load_aflow(a.aflow) if a.aflow_backend == "upstream" else None
     router.require_key()
     route = router.check(a.model, a.provider)
     runtime = load_workflow(a.ouroboros)
@@ -149,6 +159,7 @@ def main(argv=None):
         val=a.val,
         application=a.application,
         trace_diagnosis=a.trace_diagnosis,
+        upstream=upstream,
     )
 
 

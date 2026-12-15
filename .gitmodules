@@ -1,0 +1,12 @@
+[submodule "modules/aflow"]
+	path = modules/aflow
+	url = https://github.com/FoundationAgents/AFlow.git
+[submodule "modules/ner-sc"]
+	path = modules/ner-sc
+	url = https://github.com/Emma1066/Zero-Shot-NER-with-ChatGPT.git
+[submodule "modules/ouroboros"]
+	path = modules/ouroboros
+	url = https://github.com/razzant/ouroboros.git
+[submodule "modules/allabel"]
+	path = modules/allabel
+	url = https://github.com/Thanksyagaj/ALLabel_coding.git

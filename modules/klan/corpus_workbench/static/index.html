@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="klan-token" content="__CSRF__">
+  <title>KLAN · Корпус</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="identity">
+        <div class="brand" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <div><strong>KLAN</strong><div>Корпусная лаборатория</div></div>
+      </div>
+      <nav aria-label="Рабочие разделы">
+        <button type="button" data-view="search" aria-current="page"><span aria-hidden="true">⌕</span>Конкорданс</button>
+        <button type="button" data-view="terms"><span aria-hidden="true">≡</span>Термины</button>
+        <button type="button" data-view="documents"><span aria-hidden="true">▤</span>Документы<b id="doc-nav-count">0</b></button>
+        <button type="button" data-view="saved"><span aria-hidden="true">◇</span>Сохранённые</button>
+      </nav>
+      <div class="sidebar-foot"><span aria-hidden="true"></span>Локальный корпус<a id="index-badge" title="Версия корпуса"></a></div>
+    </aside>
+
+    <main class="workspace">
+      <div class="workspace-top">
+        <div class="breadcrumbs">Корпус <span aria-hidden="true">/</span> <strong id="crumb">Конкорданс</strong></div>
+        <button id="show-import" type="button" class="button secondary"><span aria-hidden="true">＋</span> Импорт</button>
+      </div>
+      <div class="content">
+        <div class="page-head">
+          <div><h1 id="page-title">Конкорданс</h1><p id="page-description"></p></div>
+          <div class="metrics" aria-label="Объём коллекции">
+            <div><strong id="doc-count">0</strong><span>Документы</span></div>
+            <div><strong id="word-count">0</strong><span>Токены</span></div>
+            <div><strong id="phrase-count">0</strong><span>Фразы</span></div>
+          </div>
+        </div>
+        <p id="notice" class="notice" role="status" hidden></p>
+
+        <section id="search-view" class="view" aria-labelledby="page-title">
+          <form id="search-form" class="card query-card">
+            <div class="mode-switch" role="group" aria-label="Режим поиска">
+              <label><input type="radio" value="lemma" name="mode" checked><span>Лемма</span></label>
+              <label><input type="radio" value="form" name="mode"><span>Форма</span></label>
+              <label><input type="radio" value="phrase" name="mode"><span>Словосочетание</span></label>
+            </div>
+            <div class="query-line">
+              <label class="query-field"><span aria-hidden="true">⌕</span>
+                <input id="query" name="query" type="text" maxlength="160" required aria-label="Поисковый запрос" placeholder="Введите слово, например «сеть»" autocomplete="off">
+              </label>
+              <button type="submit" class="button primary">Найти</button>
+            </div>
+            <div class="filters">
+              <label>Группа<select class="label-select" name="label"><option value="">Все группы</option></select></label>
+              <label>Документ<select class="doc-select" name="doc"><option value="0">Все документы</option></select></label>
+              <label>Окно<select name="window">
+                <option value="0">Без контекста</option><option value="3">3 токена</option>
+                <option value="5" selected>5 токенов</option><option value="8">8 токенов</option>
+                <option value="12">12 токенов</option><option value="20">20 токенов</option>
+                <option value="30">30 токенов</option>
+              </select></label>
+              <label>Порядок<select name="sort"><option value="source">По источнику</option><option value="left">По слову слева</option><option value="right">По слову справа</option></select></label>
+              <label data-mode="lemma">Часть речи<select name="pos">
+                <option value="">Любая</option><option value="СУЩ">Существительное</option><option value="ПРИЛ">Прилагательное</option>
+                <option value="ГЛ">Глагол</option><option value="НАР">Наречие · НАР</option><option value="МС">Местоимение</option>
+                <option value="ЧИСЛ">Числительное</option><option value="ПРЕДЛ">Предлог</option><option value="СОЮЗ">Союз</option>
+              </select></label>
+              <label data-mode="phrase" hidden>Правило<input name="rule" type="number" min="-1" max="100000" placeholder="Любое"></label>
+              <label data-mode="form" class="checkbox" hidden><input name="case" type="checkbox">Учитывать регистр</label>
+              <label data-mode="lemma phrase" class="checkbox"><input name="exact" type="checkbox">Точный ключ индекса</label>
+            </div>
+          </form>
+          <div id="search-results"></div>
+        </section>
+
+        <section id="terms-view" class="view" aria-labelledby="page-title" hidden>
+          <form id="terms-form" class="card query-card">
+            <div class="mode-switch" role="group" aria-label="Тип единицы">
+              <label><input type="radio" value="phrase" name="kind" checked><span>Словосочетания</span></label>
+              <label><input type="radio" value="word" name="kind"><span>Слова</span></label>
+              <label><input type="radio" value="all" name="kind"><span>Все термины</span></label>
+            </div>
+            <div class="filters term-filters">
+              <label>Начало термина<input name="prefix" maxlength="160" placeholder="Например, «нейрон»"></label>
+              <label>Ранжирование<select name="sort"><option value="tf">Частота · TF</option><option value="df">Документы · DF</option><option value="score">Сумма TF-IDF</option></select></label>
+              <label>Группа<select class="label-select" name="label"><option value="">Все группы</option></select></label>
+              <label>Документ<select class="doc-select" name="doc"><option value="0">Все документы</option></select></label>
+              <label>Минимум TF<input name="min_tf" type="number" min="1" max="1000000000" value="1" required></label>
+              <label>Минимум DF<input name="min_df" type="number" min="1" max="1000000000" value="1" required></label>
+              <label class="checkbox"><input name="stop" type="checkbox">Включать стоп-слова</label>
+            </div>
+            <button type="submit" class="button primary">Рассчитать</button>
+          </form>
+          <div id="terms-results"></div>
+        </section>
+
+        <section id="documents-view" class="view" aria-labelledby="page-title" hidden>
+          <div class="card">
+            <div class="section-bar"><h2>Коллекция</h2><button id="backup" type="button" class="button secondary">Снимок SQLite</button></div>
+            <div class="collection-filters">
+              <label>Имя документа<input id="doc-filter" type="search" placeholder="Фильтр по имени"></label>
+              <label>Группа<select id="doc-label-search" class="label-select"><option value="">Все группы</option></select></label>
+            </div>
+            <div id="documents-list"></div>
+          </div>
+        </section>
+        <section id="saved-view" class="view" aria-labelledby="page-title" hidden>
+          <div id="saved-list" class="card"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <div class="modal-head"><h2 id="import-title">Импорт документов</h2><button type="button" class="close" data-close="import-dialog" aria-label="Закрыть">×</button></div>
+    <form id="import-form" class="modal-body">
+      <label class="upload"><strong>Выберите или перетащите файлы</strong><span>Текстовые документы, до 1 МиБ каждый</span>
+        <input type="file" id="files" multiple accept=".txt,.md,.csv,.tsv,.log,.text,text/plain" required>
+        <span id="file-description"></span>
+      </label>
+      <div class="filters">
+        <label>Кодировка<select id="encoding"><option value="utf-8">UTF-8</option><option value="windows-1251">Windows-1251</option></select></label>
+        <label>Группа<input id="import-label" maxlength="80" placeholder="Например, статьи 2026"></label>
+      </div>
+      <p id="import-status" role="status" hidden></p>
+      <ul id="import-errors" class="error-list" hidden></ul>
+      <div class="modal-actions"><button id="load-sample" type="button" class="button secondary">Загрузить пример</button><button type="submit" class="button primary">Импортировать</button></div>
+    </form>
+  </dialog>
+  <dialog id="preview-dialog" class="wide-dialog" aria-labelledby="preview-title">
+    <div class="modal-head"><h2 id="preview-title">Документ</h2><button type="button" class="close" data-close="preview-dialog" aria-label="Закрыть">×</button></div>
+    <div id="preview-body" class="modal-body"></div>
+  </dialog>
+  <dialog id="save-dialog" aria-labelledby="save-title">
+    <div class="modal-head"><h2 id="save-title">Сохранить запрос</h2><button type="button" class="close" data-close="save-dialog" aria-label="Закрыть">×</button></div>
+    <form id="save-form" class="modal-body">
+      <label>Название<input name="title" required maxlength="100"></label>
+      <p id="save-status" class="muted" role="status"></p>
+      <div class="modal-actions"><button type="submit" class="button primary">Сохранить</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

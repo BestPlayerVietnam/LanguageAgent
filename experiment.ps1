@@ -8,8 +8,12 @@ param(
 )
 $ErrorActionPreference="Stop"
 if (([bool]$Model) -xor ([bool]$Provider)) {throw "Specify Model and Provider together"}
-$python=Join-Path $env:LOCALAPPDATA 'LanguageAgent\venv\Scripts\python.exe'
+$python=Join-Path $env:LOCALAPPDATA 'LanguageAgent\station\main\Scripts\python.exe'
 if (-not (Test-Path -LiteralPath $python)) {throw "See README.md for setup"}
+if ($Mode -eq 'klan') {
+    & (Join-Path $PSScriptRoot 'start.ps1') diagnostics
+    return
+}
 $oldKey=$env:OPENROUTER_API_KEY
 $oldEncoding=$env:PYTHONUTF8
 Push-Location -LiteralPath $PSScriptRoot

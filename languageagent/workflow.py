@@ -15,6 +15,12 @@ from .evidence import SOURCES, augment, fingerprint, parse_route, route_question
 from .klan import klan_batch
 from .revision import SAMPLE_KINDS, SAMPLES, consensus, correction, critique, review
 from .task import parse, prompt
+from .upstream_revision import (
+    CRITIC_COMMIT,
+    SC_COMMIT,
+    CriticSession,
+    require_sc_source,
+)
 from .verification import decision, question
 
 
@@ -255,7 +261,9 @@ class _State:
         return shown
 
     def generated(self, request, kind):
-        raw = self.invoke(request, kind)
+        return self.parsed(self.invoke(request, kind))
+
+    def parsed(self, raw):
         candidates, bad = parse(raw, self.view, self.task, self.plan["format"])
         return {
             "raw": raw,
@@ -298,23 +306,26 @@ class _State:
             )
             self.row["draft"] = detail
         elif name == "la_critique":
-            request = critique(
-                self.view, self.task, self.plan, self.row["draft"]["raw"], self.shown()
+            self.critic_session = CriticSession(
+                prompt(self.view, self.task, self.plan),
+                self.row["draft"]["raw"],
+                self.shown(),
             )
+            request = critique(self.critic_session)
             self.row["critique_sha256"] = fingerprint(request)
             detail = review(self.invoke(request, "critique"))
             self.row["critique"] = detail
-            if detail["correct"]:
-                self.finish(self.row["draft"])
+            self.row["revision_source"] = {
+                "commit": CRITIC_COMMIT,
+                "function": "critic_iter",
+            }
+            accepted = self.critic_session.assess(detail)
+            if accepted is not None:
+                self.finish(self.parsed(accepted))
         elif name == "la_correct":
-            request = correction(
-                self.view,
-                self.task,
-                self.plan,
-                self.row["draft"]["raw"],
-                self.row["critique"],
-            )
-            detail = self.generated(request, "correct")
+            request = correction(self.view, self.task, self.plan, self.critic_session)
+            raw = self.critic_session.revise(self.invoke(request, "correct"))
+            detail = self.parsed(raw)
             self.finish(detail)
         elif name in ("la_sample", "la_extract"):
             request = augment(prompt(self.view, self.task, self.plan), self.shown())
@@ -328,6 +339,10 @@ class _State:
                 self.finish(detail)
         elif name == "la_consensus":
             items = consensus(self.row["samples"])
+            self.row["revision_source"] = {
+                "commit": SC_COMMIT,
+                "function": "two_stage_majority_voting",
+            }
             detail = {"raw": json.dumps({"items": items}), "items": items, "invalid": 0}
             self.finish(detail)
         elif name == "la_verify_candidate":
@@ -439,8 +454,10 @@ class WorkflowRuntime:
     def predict(self, graph, task, plan, view, send, klan_cli=None, *, observe=None):
         if not isinstance(graph, WorkflowGraph):
             raise TypeError("Expected WorkflowGraph")
-        if graph.method == "consensus" and (task != "ner" or plan["format"] != "span"):
-            raise ValueError("Consensus requires untyped span NER")
+        if graph.method == "consensus":
+            if task != "ner" or plan["format"] != "span":
+                raise ValueError("Consensus requires untyped span NER")
+            require_sc_source()
         if graph.inspect_klan != (klan_cli is not None):
             raise ValueError(
                 "The KLAN diagnostic requires an explicit executable and graph node"

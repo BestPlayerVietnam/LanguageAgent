@@ -7,20 +7,13 @@ from pathlib import Path
 from languageagent.optimize import base
 from languageagent.workflow import WorkflowGraph, graph_for, load_workflow
 
-CACHE = Path(os.environ.get("LOCALAPPDATA", "")) / "LanguageAgent"
-OUROBOROS = Path(os.environ.get("LANGUAGEAGENT_OUROBOROS", CACHE / "ouroboros"))
-KLAN = Path(
+OUROBOROS = Path(
     os.environ.get(
-        "LANGUAGEAGENT_KLAN",
-        Path.home()
-        / "OneDrive"
-        / "Рабочий стол"
-        / "KLAN"
-        / "out"
-        / "research"
-        / "klan_cli.exe",
+        "LANGUAGEAGENT_OUROBOROS",
+        Path(__file__).resolve().parents[1] / "modules" / "ouroboros",
     )
 )
+KLAN = Path(os.environ.get("LANGUAGEAGENT_KLAN", ""))
 VIEW = {"id": "synthetic", "tokens": ["Нейронная", "сеть", "и", "алгоритм"]}
 
 
@@ -181,8 +174,10 @@ class NativeWorkflow(unittest.TestCase):
         self.assertEqual(len(row["usage"]), 2)
         step = row["operations"][-1]
         self.assertEqual(step["tool"], "la_inspect_klan")
-        self.assertEqual(step["result"]["source"]["lemmatizer"], "dialing")
-        self.assertIn([0, 2], step["result"]["spans"]["phrase"])
+        mode = os.getenv("LANGUAGEAGENT_LEMMATIZER", "dialing")
+        self.assertEqual(step["result"]["source"]["lemmatizer"], mode)
+        if mode != "builtin":
+            self.assertIn([0, 2], step["result"]["spans"]["phrase"])
         self.assertEqual(row["native_tool_calls"][-1]["tool"], "la_inspect_klan")
 
 

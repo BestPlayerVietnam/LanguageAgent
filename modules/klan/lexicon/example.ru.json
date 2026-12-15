@@ -1,0 +1,51 @@
+{
+  "schema": "klan-lexicon/1",
+  "metadata": {"label": "Демонстрационный словарь научных терминов"},
+  "attributes": [
+    {"id": "carrier", "type": "enum", "label": "Форма представления", "choices": ["abstract", "digital", "physical"]},
+    {"id": "bits", "type": "integer", "label": "Длина в битах"},
+    {"id": "uses", "type": "string", "label": "Назначение", "multiple": true},
+    {"id": "related_topic", "type": "class", "label": "Тематический класс"}
+  ],
+  "classes": [
+    {"id": "science", "label": "Научная область"},
+    {"id": "cybersecurity", "label": "Информационная безопасность", "parents": ["science"]},
+    {"id": "cryptography", "label": "Криптография", "parents": ["cybersecurity"]},
+    {"id": "hydrology", "label": "Гидрология", "parents": ["science"]},
+    {"id": "abstract-object", "label": "Абстрактный объект", "attributes": {"carrier": "abstract"}},
+    {"id": "digital-artifact", "label": "Цифровой артефакт", "attributes": {"carrier": "digital"}},
+    {"id": "natural-object", "label": "Природный объект", "attributes": {"carrier": "physical"}},
+    {"id": "crypto-key", "label": "Криптографический ключ", "parents": ["abstract-object", "digital-artifact"]}
+  ],
+  "senses": [
+    {
+      "id": "key-crypto",
+      "forms": ["ключ", "криптографический ключ", "криптографический ключ шифрование"],
+      "label": "Криптографический ключ",
+      "definition": "Параметр, управляющий выполнением криптографической операции.",
+      "classes": ["crypto-key"],
+      "attributes": {"carrier": "digital", "uses": ["шифрование", "электронная подпись"], "related_topic": "cryptography"},
+      "context": {"default": false, "include": ["cybersecurity"]}
+    },
+    {
+      "id": "key-spring",
+      "forms": ["ключ", "родник"],
+      "label": "Родник",
+      "definition": "Естественный выход подземной воды на поверхность.",
+      "classes": ["natural-object"],
+      "attributes": {"related_topic": "hydrology"},
+      "context": {"default": false, "include": ["hydrology"]}
+    },
+    {
+      "id": "key-aes-256",
+      "forms": ["ключ AES-256", "ключ AES"],
+      "label": "Ключ AES-256",
+      "classes": ["crypto-key"],
+      "attributes": {"carrier": "digital", "bits": 256},
+      "context": {"default": false, "include": ["cryptography"]}
+    }
+  ],
+  "relations": [
+    {"id": "aes-instance-of-key", "source": "key-aes-256", "type": "example_of", "target": "key-crypto"}
+  ]
+}

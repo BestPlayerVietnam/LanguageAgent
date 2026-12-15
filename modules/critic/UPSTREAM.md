@@ -1,0 +1,7 @@
+# Microsoft CRITIC QA kernel
+
+`qa_step.py` adapts `critic_iter`, lines 42–118 of the pinned source file. The original MIT license is reproduced verbatim in [LICENSE](LICENSE). The upstream raw file SHA-256 is `e0745486a6975f951cec5f4aa4851226f21faf6be8250447bef71a8bfbcca76e`. The raw license SHA-256 is `9906940f61b1f0b533fa7d99baf55178b2808fbe113ea51dfbfad8572ccd5f2b`. [Pinned Microsoft source](https://github.com/microsoft/ProphetNet/blob/5cf70eb41cdaa1d8faa3e1265d95ee5792d49a53/CRITIC/src/qa/critic.py#L42-L118), [pinned Microsoft license](https://github.com/microsoft/ProphetNet/blob/5cf70eb41cdaa1d8faa3e1265d95ee5792d49a53/LICENSE).
+
+The retained loop appends a proposed answer and verification prompt, consumes the search or final-answer marker, checks for previously seen query and evidence, appends tool evidence, and builds the continuation prompt for a revision. The adaptation exposes completions through a generator, injects a local evidence lookup, and parameterizes the initial prompt. The bridge requests exactly one fixed evidence identifier already selected by the host graph. The current graph has one critique iteration and includes the complete evidence supplied to it.
+
+The source's global `arg.max_interaction` reference is corrected to the local parameter. Search and answer marker parsing split once, and the shared graph accepts the transport's response as text without an OpenAI completions envelope. The original logging, QA benchmark driver, built-in network transport, and unrelated program/toxicity drivers are outside this extracted kernel.

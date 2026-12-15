@@ -7,6 +7,31 @@ from pathlib import Path
 
 from .corpus import digest
 
+BRIDGE = Path(__file__).resolve().parents[1] / "modules/klan/tools/pymorphy2_cli.py"
+
+
+def morphology_sources():
+    mode = os.getenv("LANGUAGEAGENT_LEMMATIZER", "dialing")
+    if mode == "pymorphy2":
+        return {
+            "bridge_sha256": digest(BRIDGE.read_bytes()),
+            "nlp_lock_sha256": digest(
+                (BRIDGE.parents[3] / "requirements-tools.lock").read_bytes()
+            ),
+        }
+    directory = os.getenv("LANGUAGEAGENT_DICTIONARY")
+    if mode == "dialing" and directory:
+        root = Path(directory)
+        files = {
+            f.relative_to(root).as_posix(): digest(f.read_bytes())
+            for f in sorted(root.rglob("*"))
+            if f.is_file()
+        }
+        if not files:
+            raise ValueError("Empty Dialing dictionary")
+        return {"dictionary_sha256": digest(json.dumps(files, sort_keys=True).encode())}
+    return {}
+
 
 def klan_batch(cli, docs):
     if not docs:
@@ -25,18 +50,29 @@ def klan_batch(cli, docs):
             start[len(buf)] = (uid, i)
             buf.extend(tok.encode("utf8"))
             end[len(buf)] = (uid, i + 1)
+    mode = os.getenv("LANGUAGEAGENT_LEMMATIZER", "dialing")
+    if mode not in ("dialing", "builtin", "pymorphy2"):
+        raise ValueError("Unknown morphology profile")
+    directory = os.getenv("LANGUAGEAGENT_DICTIONARY")
+    args = [str(cli), "analyze", "--mode", "full"]
+    if directory and mode == "dialing":
+        args.extend(["--dictionary", str(Path(directory).resolve())])
+    if mode == "pymorphy2":
+        args = [os.environ["LA_NLP"], "-B", str(BRIDGE), str(cli)]
     result = subprocess.run(
-        [str(cli), "analyze", "--mode", "full"],
+        args,
         input=bytes(buf),
-        env={k: v for k, v in os.environ.items() if k.upper() != "OPENROUTER_API_KEY"},
-        cwd=cli.parents[2],
+        env={k: v for k, v in os.environ.items() if not k.upper().endswith("_API_KEY")},
+        cwd=cli.parent if directory or mode != "dialing" else cli.parents[2],
         capture_output=True,
         timeout=240,
         check=True,
     )
     response = json.loads(result.stdout)
-    if response["lemmatizer"] != "dialing" or response.get("cancelled"):
-        raise ValueError("Dialing required for this experiment")
+    if response["lemmatizer"] != mode or response.get("cancelled"):
+        raise ValueError(
+            f"Expected {mode} morphology. Check the KLAN module and dictionary."
+        )
     groups = {doc["id"]: {"word": set(), "phrase": set()} for doc in docs}
     unmatched = 0
     for m in response["mentions"]:
@@ -57,7 +93,8 @@ def klan_batch(cli, docs):
         groups[uid][m["kind"]].add((i, j))
     return groups, {
         "mode": "full",
-        "lemmatizer": "dialing",
+        "lemmatizer": mode,
+        **morphology_sources(),
         "cli_sha256": digest(cli.read_bytes()),
         "input_sha256": digest(buf),
         "unaligned": unmatched,

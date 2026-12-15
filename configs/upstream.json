@@ -1,0 +1,18 @@
+{
+  "ouroboros": {
+    "url": "https://github.com/razzant/ouroboros.git",
+    "commit": "37ee1f9d18b22e3f33eb8d21a028c3eb828c512a"
+  },
+  "aflow": {
+    "url": "https://github.com/FoundationAgents/AFlow.git",
+    "commit": "3f457218fc716093fe53f6df8a5d5e6379d66346"
+  },
+  "ner-sc": {
+    "url": "https://github.com/Emma1066/Zero-Shot-NER-with-ChatGPT.git",
+    "commit": "f004ba863fe787fb1a61971d5bcb65dc71eba8ba"
+  },
+  "allabel": {
+    "url": "https://github.com/Thanksyagaj/ALLabel_coding.git",
+    "commit": "77891ef522a77b9e3294f1371d633fc4a97c9afe"
+  }
+}

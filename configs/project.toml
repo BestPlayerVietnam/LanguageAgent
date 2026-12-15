@@ -1,0 +1,40 @@
+# Experiment defaults. Override individual fields in the ignored configs/local.toml.
+# Credentials are accepted only through the environment or a hidden interactive prompt.
+[route]
+model = "qwen/qwen3.5-9b"
+provider = "deepinfra/bf16"
+key_env = "OPENROUTER_API_KEY"
+[limits]
+calls = 150
+usd = "0.25"
+baseline = "configs/pilot.json"
+graph = "configs/aflow-calibration.json"
+tools = "configs/tool-pilot.json"
+[experiment]
+task = "ner"
+seed = 42
+train = 2
+validation = 2
+application = 2
+steps = 1
+data = "data"
+output = "runs"
+[graph]
+rounds = 1
+repeats = 1
+diagnose = true
+[tools]
+corpus = "ruserrc"
+source = "klan_phrases"
+menu = ["klan_phrases","russian_dependencies","russian_entities","russian_dates","examples"]
+method = "critic"
+count = 2
+offset = 0
+examples = 3
+diversity_pool = 0
+frozen_run = ""
+arm = ""
+[klan]
+morphology = "pymorphy2"
+executable = ""
+dictionary = ""

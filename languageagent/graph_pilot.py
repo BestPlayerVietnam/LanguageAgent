@@ -86,7 +86,17 @@ def decode(raw):
 
 
 def pilot(
-    api, runtime, data, task, config, *, train, val, application, trace_diagnosis=False
+    api,
+    runtime,
+    data,
+    task,
+    config,
+    *,
+    train,
+    val,
+    application,
+    trace_diagnosis=False,
+    upstream=None,
 ):
     """Use one client and two budget accounts, then apply both frozen programs."""
     folder = Path(api.folder)
@@ -122,6 +132,9 @@ def pilot(
             "validation_objective": "mean_document_f1_empty_agreement_1",
             "limits": api.budget.plan.as_dict(),
             "ouroboros": UPSTREAM,
+            "aflow": upstream.provenance()
+            if upstream is not None
+            else {"backend": "reference"},
             "code": {
                 f.name: digest(f.read_bytes())
                 for f in Path(__file__).parent.glob("*.py")
@@ -181,6 +194,7 @@ def pilot(
                 transport,
                 config,
                 fixed_graph=arm == "aflow_fixed",
+                upstream=upstream,
             )
             save(folder / f"{arm}-history.json", result.to_dict())
             chosen[arm] = result.best.workflow.to_dict()
