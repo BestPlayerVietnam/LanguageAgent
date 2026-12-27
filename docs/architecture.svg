@@ -8,7 +8,7 @@
 <text x="295" y="108" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#265AAF">Поиск программы</text>
 <text x="295" y="143" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="500" fill="#455F72">GEPA · инструкции     AFlow · структура</text>
 <text x="885" y="108" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#265AAF">Выбор программы</text>
-<text x="885" y="143" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="500" fill="#455F72">Качество при заданном бюджете</text>
+<text x="885" y="143" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="500" fill="#455F72">Среднее F1 на валидации</text>
 <path d="M564 118 h52" stroke="#265AAF" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
 <path d="M608 112 l8 6 -8 6" stroke="#265AAF" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
 <path d="M885 169 V214 H590" stroke="#265AAF" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7"/>

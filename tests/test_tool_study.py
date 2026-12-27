@@ -122,17 +122,16 @@ class TestControls(unittest.TestCase):
         with self.assertRaises(ValueError):
             contrast([a], [dict(b, id="z")])
 
-    def test_pareto(self):
+    def test_quality_only_including_ties(self):
         a, b = scored([]), scored([(0, 1)])
         rows = {"a": [a], "b": [b], "c": [b], "d": [b]}
-        costs = {"a": "0.01", "b": "0.02", "c": "0.02", "d": "0.03"}
-        result = portfolio(rows, costs, "0.02")
-        self.assertEqual(result["frontier"], ["a", "b", "c"])
-        self.assertEqual(result["selected"], ["b", "c"])
-        self.assertEqual(portfolio(rows, costs, "0.01")["selected"], ["a"])
-        self.assertEqual(portfolio(rows, costs, 0)["selected"], [])
+        result = portfolio(rows)
+        self.assertEqual(result["selected"], ["b", "c", "d"])
+        for i, row in enumerate(rows.values()):
+            row[0]["usage"] = [{"cost": i + 1}] * i
+        self.assertEqual(portfolio(rows), result)
         with self.assertRaises(ValueError):
-            portfolio({**rows, "b": []}, costs, 0)
+            portfolio({**rows, "b": []})
 
     def test_budget(self):
         plan = load_plan(Path("configs/tool-pilot.json"), TOOL_ARMS, 150, "0.25")
@@ -236,19 +235,11 @@ class Native(unittest.TestCase):
         self.assertEqual(rows[HIDDEN][0]["output"], rows[DIRECT][0]["output"])
         self.assertEqual(rows[ROUTED][0]["output"], rows[VISIBLE][0]["output"])
         self.assertEqual(stats["observations"][HIDDEN]["delivered"], {})
-        budget = {
-            "arms": {
-                k: {"search": {"reported": {"usd": 0}, "unconfirmed": {"calls": 0}}}
-                for k in TOOL_ARMS
-            }
-        }
-        development = summary(rows, False, "val", budget, 0)
+        development = summary(rows, False, "val")
         self.assertEqual(development["selection"]["selected"], [VISIBLE, ROUTED])
         self.assertEqual(development["effects"]["visible_minus_hidden"]["added_tp"], 1)
         self.assertEqual(development["routed_subgroups"][SOURCE]["added_tp"], 1)
-        self.assertNotIn("selection", summary(rows, False, "train", budget, 0))
-        budget["arms"][DIRECT]["search"]["unconfirmed"]["calls"] = 1
-        self.assertNotIn("selection", summary(rows, False, "val", budget, 0))
+        self.assertNotIn("selection", summary(rows, False, "train"))
         rows[ROUTED][0]["delivered"][SOURCE] = "bad"
         with self.assertRaises(ValueError):
             receipts(rows[ROUTED][0])
@@ -338,11 +329,13 @@ class Native(unittest.TestCase):
             self.assertIn("gold", messages[2][1]["content"])
             self.assertEqual(messages[2], messages[4])
             result = read(folder / "work/summary.json")
-            self.assertEqual(result["budget"]["total"]["charged"]["calls"], 5)
-            self.assertEqual(result["selection"]["selected"], [DIRECT, VISIBLE])
+            self.assertEqual(
+                read(folder / "work/transport.json")["total"]["charged"]["calls"], 5
+            )
+            self.assertEqual(result["selection"]["selected"], [DIRECT, VISIBLE, ROUTED])
             self.assertEqual(result["routes"], {"examples": 1})
             self.assertEqual(
-                set(read(folder / "work/selected.json")), {DIRECT, VISIBLE}
+                set(read(folder / "work/selected.json")), {DIRECT, VISIBLE, ROUTED}
             )
 
     def test_recovery(self):

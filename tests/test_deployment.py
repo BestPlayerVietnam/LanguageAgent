@@ -37,6 +37,15 @@ class Deployment(unittest.TestCase):
         self.assertNotIn("--paid", args)
         self.assertEqual(cfg["klan"]["morphology"], "pymorphy2")
 
+    def test_terms_do_not_depend_on_legacy_limits(self):
+        with patch("languageagent.project.load_plan", side_effect=AssertionError):
+            cfg = settings(terms=True)
+            for action in ("terms", "terms-pilot"):
+                _, args = experiment(cfg, action, "cli", "python", Path("runs"))
+                self.assertFalse(
+                    {"--usd", "--max-calls", "--budget-plan"}.intersection(args)
+                )
+
     def test_pilot_requires_consent(self):
         for name, paid in [("pilot", False), ("smoke", True), ("preflight", True)]:
             with self.assertRaises(ValueError):

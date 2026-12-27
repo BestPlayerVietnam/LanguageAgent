@@ -180,7 +180,8 @@ class PairedStudy(unittest.TestCase):
             self.assertNotIn("применение", prompt)
             self.assertNotIn("usage", prompt)
         for arm, calls in zip(GRAPH_ARMS, (5, 7), strict=True):
-            billed = result["budget"]["arms"][arm]
+            self.assertNotIn("budget", result)
+            billed = read(self.folder / "transport.json")["arms"][arm]
             self.assertEqual(billed["search"]["charged"]["calls"], calls)
             self.assertEqual(billed["application"]["charged"]["calls"], 1)
             history = read(self.folder / f"{arm}-history.json")
@@ -255,11 +256,15 @@ class PairedStudy(unittest.TestCase):
 
     def test_diagnosed_search_is_train_only_and_billed(self):
         result = self.simulate("ner", diagnostic=True)
+        self.assertNotIn("budget", result)
         self.assertEqual(len(self.prompts), 2)
         for text in self.prompts:
             self.assertEqual(json.loads(text)["diagnoses"][0]["evidence"], [[0, 0]])
         self.assertTrue((self.folder / "diagnoses.jsonl").is_file())
         for arm, calls in zip(GRAPH_ARMS, (6, 8), strict=True):
             self.assertEqual(
-                result["budget"]["arms"][arm]["search"]["charged"]["calls"], calls
+                read(self.folder / "transport.json")["arms"][arm]["search"]["charged"][
+                    "calls"
+                ],
+                calls,
             )

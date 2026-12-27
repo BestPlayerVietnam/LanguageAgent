@@ -44,7 +44,7 @@ def load_loop(repo):
 
         execute_result = execute
 
-    def run(messages, send, model):
+    def run(messages, send, model, *, task_id=None):
         class Transport:
             failure = None
             sent = False
@@ -98,7 +98,7 @@ def load_loop(repo):
                 drive_logs=root,
                 emit_progress=lambda *args, **kwargs: None,
                 incoming_messages=queue.Queue(),
-                task_id=root.name,
+                task_id=task_id or root.name,
                 drive_root=root,
             )
             if transport.failure:

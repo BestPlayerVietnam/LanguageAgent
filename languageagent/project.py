@@ -23,10 +23,11 @@ from .optimize import ARMS
 from .task import public
 
 ROOT = Path(__file__).resolve().parents[1]
-PAID = {"pilot", "tools", "graph"}
+TERM_RUNS = {"terms", "terms-pilot"}
+PAID = {"pilot", "tools", "graph", *TERM_RUNS}
 
 
-def settings(path=None):
+def settings(path=None, *, terms=False):
     with (ROOT / "configs/project.toml").open("rb") as f:
         config = tomllib.load(f)
     if path and (Path(path).is_file() or Path(path) != Path("configs/local.toml")):
@@ -94,6 +95,8 @@ def settings(path=None):
         )
     if bool(tools["arm"]) != bool(tools["frozen_run"]):
         raise ValueError("Set both arm and frozen_run")
+    if terms:
+        return config
     limits = config["limits"]
     for key, arms in (("baseline", ARMS), ("graph", GRAPH_ARMS), ("tools", TOOL_ARMS)):
         load_plan(limits[key], arms, limits["calls"], limits["usd"])
@@ -129,7 +132,11 @@ def command(module, args, *, key=None, quiet=False):
     env = {k: v for k, v in os.environ.items() if not k.upper().endswith("_API_KEY")}
     env.pop("OPENROUTER_API_KEY", None)
     if key:
-        env["OPENROUTER_API_KEY"] = key
+        env[
+            "ROUTERAI_API_KEY"
+            if module == "languageagent.term_experiment"
+            else "OPENROUTER_API_KEY"
+        ] = key
     return subprocess.run(
         [sys.executable, "-B", "-m", module, *map(str, args)],
         env=env,
@@ -223,12 +230,27 @@ def doctor(data, cli, nlp):
     print("Upstream checks passed. Training data and tools available.")
 
 
-def experiment(cfg, action, cli, nlp, out, *, paid=False):
+def experiment(cfg, action, cli, nlp, out, *, paid=False, resume=None):
     """Compile the same CLI invocations for a clean checkout and a local workspace."""
     exp, route, limits, graph, tools = (
         cfg[k] for k in ("experiment", "route", "limits", "graph", "tools")
     )
     data = Path(exp["data"])
+    if action in TERM_RUNS:
+        target = resume if resume else out / (action + "-" + uuid4().hex[:12])
+        return "languageagent.term_experiment", [
+            "--settings",
+            cfg["terms"]["settings"],
+            "--data",
+            data,
+            "--klan",
+            cli,
+            "--out",
+            target,
+            *(["--pilot"] if action == "terms-pilot" else []),
+            *(["--paid"] if paid else []),
+            *(["--resume"] if resume else []),
+        ]
     shared = [
         "--task",
         exp["task"],
@@ -343,23 +365,39 @@ def main():
             "graph",
             "preflight",
             "test",
+            "terms-check",
+            *sorted(TERM_RUNS),
         ),
     )
     parser.add_argument("--config", type=Path, default=Path("configs/local.toml"))
     parser.add_argument("--paid", action="store_true")
     parser.add_argument("--refresh", action="store_true")
+    parser.add_argument("--resume", type=Path)
+    parser.add_argument("--local", action="store_true")
     a = parser.parse_args()
+    if a.local and (a.action not in TERM_RUNS or a.paid):
+        parser.error("Local inference requires terms or terms-pilot without -Paid")
+    if a.resume and a.action not in TERM_RUNS:
+        parser.error("Resume is only supported for term experiments")
     if a.paid and a.action not in PAID or (a.action == "pilot" and not a.paid):
         parser.error("Pilot billing requires explicit selection")
-    cfg = settings(a.config)
+    cfg = settings(a.config, terms=a.action in TERM_RUNS or a.action == "terms-check")
     route, exp = cfg["route"], cfg["experiment"]
     data, out = Path(exp["data"]), Path(exp["output"])
-    key = os.environ.pop(route["key_env"], None)
+    key = os.environ.pop(
+        "ROUTERAI_API_KEY" if a.action in TERM_RUNS else route["key_env"], None
+    )
     if not a.paid:
         key = None
     for k in list(os.environ):
         if k.upper().endswith("_API_KEY"):
             os.environ.pop(k)
+    if a.action == "terms-check":
+        command(
+            "languageagent.term_experiment",
+            ["--check", "--settings", cfg["terms"]["settings"]],
+        )
+        return
     if a.action == "check":
         command(
             "languageagent",
@@ -444,26 +482,45 @@ def main():
             quiet=True,
         )
         print(
-            "Setup verified. No model API calls. Use start.ps1 check to check the public route."
+            "Setup verified. No model API calls. Use start.ps1 terms-check to check the public routes."
         )
         return
-    module, args = experiment(cfg, a.action, cli, nlp, out, paid=a.paid)
+    module, args = experiment(
+        cfg, a.action, cli, nlp, out, paid=a.paid, resume=a.resume
+    )
+    if a.local:
+        args.append("--local")
     if a.paid:
-        print(
-            "Explicit paid development pilot:",
-            route["model"],
-            route["provider"],
-            cfg["limits"]["usd"],
-            "USD ceiling",
-            cfg["limits"]["calls"],
-            "call ceiling",
-        )
+        if a.action in TERM_RUNS:
+            from .term_experiment import config_plan
+
+            study = corpus.read(Path(cfg["terms"]["settings"]))
+            config_plan(study, a.action == "terms-pilot")
+            print("RouterAI", a.action, study["models"], flush=True)
+            print("Paired search: self and teacher", study["teacher"], flush=True)
+            print(
+                "This sends documents to RouterAI. Manage account safeguards on the provider side.",
+                flush=True,
+            )
+        else:
+            print(
+                "Explicit paid development pilot:",
+                route["model"],
+                route["provider"],
+                cfg["limits"]["usd"],
+                "USD ceiling",
+                cfg["limits"]["calls"],
+                "call ceiling",
+            )
         if not key:
             if not sys.stdin.isatty():
                 raise RuntimeError(
                     "Set the configured API key environment variable for a non-interactive pilot"
                 )
-            key = getpass.getpass("OpenRouter API key (hidden): ")
+            key = getpass.getpass(
+                ("RouterAI" if a.action in TERM_RUNS else "OpenRouter")
+                + " API key (hidden): "
+            )
         if not key or not key.strip():
             raise ValueError("Missing key")
     command(module, args, key=key)

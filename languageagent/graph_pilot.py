@@ -130,7 +130,6 @@ def pilot(
             "route": api.route,
             "fixture": api.fixture,
             "validation_objective": "mean_document_f1_empty_agreement_1",
-            "limits": api.budget.plan.as_dict(),
             "ouroboros": UPSTREAM,
             "aflow": upstream.provenance()
             if upstream is not None
@@ -220,8 +219,8 @@ def pilot(
         summary = {
             "status": status,
             "ids": ids[boundary:],
-            "budget": api.budget_snapshot(),
         }
+        save(folder / "transport.json", api.budget_snapshot())
         if not api.fixture:
             summary["train_application"] = {
                 arm: micro(group) for arm, group in rows.items()

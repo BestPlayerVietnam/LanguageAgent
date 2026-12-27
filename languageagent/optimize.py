@@ -51,7 +51,7 @@ def one_edit(engine, train):
     return dict(initial, instruction=revised)
 
 
-def gepa_search(engine, train, val, seed, steps, arm="gepa"):
+def gepa_search(engine, train, val, seed, steps, arm="gepa", *, trace_builder=feedback):
     import gepa
     from gepa.core.adapter import EvaluationBatch
 
@@ -59,7 +59,8 @@ def gepa_search(engine, train, val, seed, steps, arm="gepa"):
         raise ValueError("Unsupported GEPA condition")
     task = engine.task
     val_ids = {d["id"] for d in val}
-    if val_ids & {d["id"] for d in train}:
+    train_ids = {d["id"] for d in train}
+    if val_ids & train_ids:
         raise ValueError("Overlapping training and validation")
     initial = base(task, verified=arm in VERIFIED_ARMS)
     seed_candidate = {"instruction": BASE[task]}
@@ -67,19 +68,39 @@ def gepa_search(engine, train, val, seed, steps, arm="gepa"):
         seed_candidate["verifier"] = VERIFY[task]
     proposals = []
     modules = []
+    reflection_error = None
 
     class Adapter:
         propose_new_texts = None
+
+        def batch_evaluate(self, items):
+            # GEPA 0.1.4 batches both training rollouts and validation of an
+            # accepted child. Its default batch adapter requests traces for both.
+            return [
+                self.evaluate(
+                    batch,
+                    candidate,
+                    capture_traces=all(d["id"] in train_ids for d in batch),
+                )
+                for candidate, batch in items
+            ]
 
         def evaluate(self, batch, candidate, capture_traces=False):
             roles = {"val" if d["id"] in val_ids else "train" for d in batch}
             if len(roles) != 1:
                 raise ValueError("Mixed data sources")
             phase = roles.pop()
+            if (capture_traces and phase != "train") or any(
+                d["id"] not in train_ids | val_ids for d in batch
+            ):
+                raise ValueError("GEPA may only reflect on declared training documents")
             rows = engine.evaluate(arm, phase, dict(initial, **candidate), batch)
             scores = [document_f1(r) for r in rows]
             traces = (
-                [feedback(task, d, r) for d, r in zip(batch, rows)]
+                [
+                    {"doc": d["id"], "feedback": trace_builder(task, d, r)}
+                    for d, r in zip(batch, rows, strict=True)
+                ]
                 if capture_traces
                 else None
             )
@@ -88,24 +109,45 @@ def gepa_search(engine, train, val, seed, steps, arm="gepa"):
             )
 
         def make_reflective_dataset(self, candidate, eval_batch, components_to_update):
+            if not eval_batch.trajectories or any(
+                t["doc"] not in train_ids for t in eval_batch.trajectories
+            ):
+                raise ValueError("Missing or non-training GEPA feedback")
             modules.append(list(components_to_update))
             return {
                 name: [
-                    {"module": name, "trace": trace}
+                    {"module": name, "trace": trace["feedback"]}
                     for trace in eval_batch.trajectories
                 ]
                 for name in components_to_update
             }
 
     def reflect(request):
+        nonlocal reflection_error
+        # GEPA retries a failed batch per task even with raise_on_exception.
+        # Do not send another request following an ambiguous provider failure.
+        if reflection_error is not None:
+            raise reflection_error
         msgs = (
             [{"role": "user", "content": request}]
             if isinstance(request, str)
             else request
         )
-        raw, _ = engine.api.call(msgs, arm, "train", "edit", "reflect")
+        try:
+            raw, _ = engine.api.call(msgs, arm, "train", "edit", "reflect")
+        except Exception as exc:
+            reflection_error = exc
+            raise
         proposals.append(raw)
         return raw
+
+    def stop(state):
+        if reflection_error is not None:
+            raise reflection_error
+        # The pinned adapter proposes one component per iteration (i starts at -1).
+        if state.i + 1 != len(proposals):
+            raise RuntimeError("GEPA iteration did not produce exactly one proposal")
+        return len(proposals) >= steps
 
     result = gepa.optimize(
         seed_candidate=seed_candidate,
@@ -116,7 +158,7 @@ def gepa_search(engine, train, val, seed, steps, arm="gepa"):
         seed=seed,
         candidate_selection_strategy="pareto",
         module_selector="round_robin",
-        stop_callbacks=lambda state: len(proposals) >= steps,
+        stop_callbacks=stop,
         skip_perfect_score=False,
         raise_on_exception=True,
         display_progress_bar=False,

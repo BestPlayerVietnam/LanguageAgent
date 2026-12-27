@@ -6,19 +6,27 @@ $ProgressPreference = 'SilentlyContinue'
 $request = [Console]::In.ReadToEnd() | ConvertFrom-Json
 $path = $request.path
 if ($path -notmatch '^(key|chat/completions|models/[a-zA-Z0-9._-]+/[a-zA-Z0-9._:-]+/endpoints)$') {throw 'Unexpected API path'}
+if ($request.service -eq 'routerai') {
+    $root = 'https://routerai.ru/api/v1'
+    $secret = $env:ROUTERAI_API_KEY
+} elseif ($request.service -eq 'openrouter') {
+    $root = 'https://openrouter.ai/api/v1'
+    $secret = $env:OPENROUTER_API_KEY
+} else {throw 'Unknown gateway'}
 $headers = @{Accept = 'application/json'}
 if ($path -in 'key','chat/completions') {
-    if (-not $env:OPENROUTER_API_KEY) {throw 'No OpenRouter key'}
-    $headers.Authorization = "Bearer $env:OPENROUTER_API_KEY"
+    if (-not $secret) {throw 'No provider key'}
+    $headers.Authorization = "Bearer $secret"
 }
 $params = @{
-    Uri = "https://openrouter.ai/api/v1/$path"
+    Uri = "$root/$path"
     Headers = $headers
     UseBasicParsing = $true
     MaximumRedirection = 0
     TimeoutSec = 100
 }
 if ($path -eq 'chat/completions') {
+    if ($request.service -eq 'routerai') { $params.TimeoutSec = 480 }
     $params.Method = 'POST'
     $params.ContentType = 'application/json; charset=utf-8'
     $params.Body = [System.Text.Encoding]::UTF8.GetBytes($request.payload)

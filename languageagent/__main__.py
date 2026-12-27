@@ -161,12 +161,8 @@ def run(args):
         "test_size": n,
         "application_source": "train" if reserved is not None else "test",
         "application_from_train": [d["id"] for d in reserved] if reserved else None,
-        "budget_plan": plan.as_dict() if plan else None,
         "pilot": args.pilot,
-        "budgets_enforced": plan is not None and not fixture,
         "manifest": manifest,
-        "max_calls": args.max_calls,
-        "usd": args.usd,
         "python": sys.version,
         "code": {
             f.name: corpus.digest(f.read_bytes())
@@ -201,14 +197,19 @@ def run(args):
             j = i % len(arms)
             for arm in arms[j:] + arms[:j]:
                 rows[arm].extend(engine.evaluate(arm, "test", plans[arm], [d]))
+        save(
+            folder / "transport.json",
+            {
+                "budget": None if fixture else api.budget_snapshot(),
+                "calls": api.calls,
+                "search_calls": search,
+                "usd": api.cost,
+            },
+        )
         res = {
             "status": "fixture_only"
             if fixture
             else ("pilot_only" if args.pilot else "complete"),
-            "budget": None if fixture else api.budget_snapshot(),
-            "calls": api.calls,
-            "search_calls": search,
-            "usd": api.cost,
             "ids": [d["id"] for d in test],
         }
         if not fixture:

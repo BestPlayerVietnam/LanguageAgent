@@ -129,8 +129,13 @@ class Study(unittest.TestCase):
         self.assertEqual(protocol["application_source"], "train")
         self.assertEqual(result["ids"], ["6", "7"])
         self.assertEqual(len(result["scores"]), 8)
-        self.assertEqual(self.requests, result["calls"])
-        self.assertEqual(result["budget"]["total"]["charged"]["calls"], self.requests)
+        self.assertTrue({"budget", "calls", "usd", "search_calls"}.isdisjoint(result))
+        self.assertTrue({"budget_plan", "max_calls", "usd"}.isdisjoint(protocol))
+        transport = read(folder / "transport.json")
+        self.assertEqual(self.requests, transport["calls"])
+        self.assertEqual(
+            transport["budget"]["total"]["charged"]["calls"], self.requests
+        )
         self.assertEqual(self.requests, 79)
         self.assertIn(
             "Калибровка на train", (folder / "results.md").read_text(encoding="utf8")
@@ -174,7 +179,7 @@ class Study(unittest.TestCase):
         result = analyze_runs([run], "ours", "extract_only", replicates=20)
         self.assertEqual(result["runs"][0]["delta_micro_f1"], 0)
         self.assertEqual(result["runs"][0]["percentile_interval"], [0, 0])
-        self.assertIsNotNone(result["context"]["budget_plan"])
+        self.assertNotIn("budget_plan", result["context"])
 
     def test_reject_illegal_graph_before_execution(self):
         with self.assertRaises(ValueError):

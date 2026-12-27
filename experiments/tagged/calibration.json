@@ -1,0 +1,9 @@
+{
+  "name": "indexed-iob-calibration-v1",
+  "arms": ["llm", "ouroboros", "masked", "klan"],
+  "targets": ["gemma4", "qwen9", "gemma12", "llama70", "qwen72"],
+  "seed": 42,
+  "split": "train",
+  "offset": 14,
+  "documents": 8
+}

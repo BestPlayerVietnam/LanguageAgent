@@ -6,11 +6,9 @@ from collections import Counter
 from pathlib import Path
 from statistics import fmean
 
-from modules.autosaddler.pareto import pareto_front
-
 from . import router
 from .aflow import Workflow
-from .budget import GRAPH_ARMS, TOOL_ARMS, load_plan, money
+from .budget import GRAPH_ARMS, TOOL_ARMS, load_plan
 from .corpus import digest, read, save, split
 from .engine import UPSTREAM, log
 from .evidence import SOURCES, Examples, Toolbox, fingerprint
@@ -108,10 +106,10 @@ def contrast(left, right):
     return {**counts, "delta_micro_f1": None if x is None or y is None else y - x}
 
 
-def portfolio(rows, charges, limit):
-    """Non-dominance on common validation inputs. Keep every maximizer on ties."""
-    if not rows or set(charges) != set(rows):
-        raise ValueError("Incomplete portfolio")
+def portfolio(rows):
+    """Maximize validation mean F1 alone. Keep every exact tie."""
+    if not rows:
+        raise ValueError("Empty portfolio")
     ids = [r["id"] for r in next(iter(rows.values()))]
     if (
         not ids
@@ -119,20 +117,11 @@ def portfolio(rows, charges, limit):
         or any([r["id"] for r in group] != ids for group in rows.values())
     ):
         raise ValueError("Compare identical validation sets only")
-    costs = {k: money(c) for k, c in charges.items()}
     objectives = {k: fmean(map(document_f1, group)) for k, group in rows.items()}
-
-    frontier = pareto_front({k: (objectives[k], costs[k]) for k in rows})
-    cap = money(limit)
-    eligible = [k for k in frontier if costs[k] <= cap]
+    best = max(objectives.values())
     return {
         "mean_document_f1": objectives,
-        "usd": {k: str(v) for k, v in costs.items()},
-        "frontier": frontier,
-        "cap_usd": str(cap),
-        "selected": [
-            k for k in eligible if objectives[k] == max(objectives[j] for j in eligible)
-        ],
+        "selected": [k for k, value in objectives.items() if value == best],
     }
 
 
@@ -194,7 +183,7 @@ def evaluate(api, runtime, docs, task, plan, graphs, box, phase, folder):
     return records
 
 
-def summary(records, fixture, phase, budget=None, cap=None):
+def summary(records, fixture, phase):
     stats = {}
     for arm, group in records.items():
         stats[arm] = {
@@ -226,7 +215,6 @@ def summary(records, fixture, phase, budget=None, cap=None):
     }
     if fixture:
         return result
-    result["budget"] = budget
     method = records[DIRECT][0]["workflow"].get("method", "single")
     if method != "single":
         effects = {}
@@ -285,12 +273,9 @@ def summary(records, fixture, phase, budget=None, cap=None):
                 [records[ROUTED][i] for i in indices],
             ),
         }
-    costs = {k: budget["arms"][k]["search"] for k in TOOL_ARMS}
-    if phase == "val" and all(not c["unconfirmed"]["calls"] for c in costs.values()):
-        # Hidden observations are an experimental control, never a deployment candidate.
-        candidates = {k: v for k, v in records.items() if k != HIDDEN}
+    if phase == "val":
         result["selection"] = portfolio(
-            candidates, {k: costs[k]["reported"]["usd"] for k in candidates}, cap
+            {k: group for k, group in records.items() if k != HIDDEN}
         )
     return result
 
@@ -339,9 +324,6 @@ def main():
     parser.add_argument("--budget-plan", type=Path)
     parser.add_argument("--max-calls", type=int, default=150)
     parser.add_argument("--usd", default="0.25")
-    parser.add_argument(
-        "--cap", help="max validation cost in USD for any selected program"
-    )
     parser.add_argument("--model", default=router.MODEL)
     parser.add_argument("--provider", default=router.TAG)
     parser.add_argument("--seed", type=int, default=42)
@@ -379,10 +361,9 @@ def main():
         if not a.budget_plan:
             raise ValueError("Specify explicit common ceilings")
         budget = load_plan(a.budget_plan, TOOL_ARMS, a.max_calls, a.usd)
-        cap = money(a.cap) if a.cap is not None else budget.search.usd
         route = router.check(a.model, a.provider)
     else:
-        budget = cap = None
+        budget = None
         route = {"model": "offline/fixture", "provider": "offline"}
     plan = program(manifest, a.task, docs, not a.paid, route, a.frozen_run, a.arm)
     graphs = configurations(plan, a.source, menu, a.method)
@@ -417,7 +398,7 @@ def main():
                         Path(__file__).resolve().parents[1] / "modules" / module
                     ).read_bytes()
                 )
-                for module in ("critic/qa_step.py", "autosaddler/pareto.py")
+                for module in ("critic/qa_step.py",)
             },
             "tool_versions": {
                 **(morphology_sources() if "klan_phrases" in menu else {}),
@@ -452,15 +433,13 @@ def main():
             "lemmatizer": os.environ.get("LANGUAGEAGENT_LEMMATIZER", "dialing")
             if "klan_phrases" in menu
             else None,
-            "cap": str(cap) if budget else None,
-            "limits": budget.as_dict() if budget else None,
         },
     )
     try:
         rows = evaluate(api, runtime, docs, a.task, plan, graphs, box, a.phase, a.out)
-        result = summary(
-            rows, api.fixture, a.phase, api.budget_snapshot() if budget else None, cap
-        )
+        result = summary(rows, api.fixture, a.phase)
+        if budget:
+            save(a.out / "transport.json", api.budget_snapshot())
         if "selection" in result:
             save(
                 a.out / "selected.json",

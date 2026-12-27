@@ -39,3 +39,5 @@ arm = ""
 morphology = "pymorphy2"
 executable = ""
 dictionary = ""
+[terms]
+settings = "configs/terms.json"

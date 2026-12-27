@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/MrHoux/SSDA-NER",
+  "revision": "5c93de3032e3e593fb746ed2becd03c6c4d0f30a",
+  "sha256": {
+    "LICENSE": "38b3b27afc8c92893bc06099353d0152704fb09bd2dd13987a62a9ce2e49157d",
+    "src/maner/agents/adjudicator_agent.py": "0b076eb84b0239610033d9cc54d0f889ac993ad39f80a17670819a1f01847cb2",
+    "src/maner/agents/verifier.py": "fd6b43f5e842e9bd26e5cf8cf4361e6460c9c7157e778f78dcec40f1767471e6",
+    "src/maner/core/schema.py": "d2fa774ea40d440be153cbb6b57acc6e401f7891b0f5b24a80dc5f1eea2b93f8",
+    "src/maner/core/types.py": "665f116e9a51dcd4b8c6afb35e8aae577198d03e4da831d2787b41cb894a95e8",
+    "src/maner/orchestrator/conflict.py": "9139ff62fe0cdb0b74f32a3cc2350b035d08df7b535733f7ba9666071f0d9cc1",
+    "src/maner/orchestrator/pipeline.py": "c5307a14a6ccfb0c4d08fe0abf0840240154289fbd9f44651127c3163a725e2b"
+  }
+}

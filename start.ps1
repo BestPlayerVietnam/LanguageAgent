@@ -1,7 +1,8 @@
 [CmdletBinding()]
-param([ValidateSet('setup','diagnostics','doctor','check','smoke','pilot','tools','graph','prepare','preflight','test','build')][string]$Action='setup',
+param([ValidateSet('setup','diagnostics','doctor','check','smoke','pilot','tools','graph','prepare','preflight','test','build','terms','terms-pilot','terms-check','roles-pilot','roles-audit','tagged-probe','tagged-study','tagged-audit')][string]$Action='setup',
     [string]$Config='configs/local.toml',[string]$HomeDir,
-    [switch]$Paid,[switch]$Portable,[switch]$Refresh)
+    [string]$Resume,
+    [switch]$Local,[switch]$Paid,[switch]$Portable,[switch]$Refresh)
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
 if(-not $HomeDir){
@@ -137,6 +138,8 @@ function Install-Klan {
         throw
     } finally {$env:Path=$oldPath}
 }
+$routerAiKey=$env:ROUTERAI_API_KEY
+$env:ROUTERAI_API_KEY=$null
 $oldKey=$env:OPENROUTER_API_KEY
 $env:OPENROUTER_API_KEY=$null
 $sha256=[Security.Cryptography.SHA256]::Create()
@@ -152,7 +155,8 @@ $env:LANGUAGEAGENT_AFLOW=Join-Path $root 'modules/aflow'
 $env:LANGUAGEAGENT_NER_SC=Join-Path $root 'modules/ner-sc'
 Push-Location -LiteralPath $root
 try {
-    if($Paid -and ($Action -notin @('pilot','tools','graph'))){throw 'Paid mode requires an explicit pilot, graph or tools action.'}
+    if($Paid -and ($Action -notin @('pilot','tools','graph','terms','terms-pilot','roles-pilot','tagged-probe','tagged-study'))){throw 'Choose an explicit experiment for paid mode.'}
+    if($Resume -and ($Action -notin @('terms','terms-pilot','roles-pilot','roles-audit','tagged-probe','tagged-study','tagged-audit'))){throw 'Resume is only available for term extraction.'}
     if(($Action -eq 'pilot') -and !$Paid){throw 'Use preflight for a free check or explicitly select -Paid.'}
     if($Action -in @('setup','build')){
         Get-Command git -CommandType Application -ErrorAction Stop | Out-Null
@@ -165,8 +169,33 @@ try {
     }
     if(!(Test-Path -LiteralPath $python)){throw 'Launch Start.cmd to install the runtime.'}
     $params=@('-B','-m','languageagent.project',$Action,'--config',$Config)
+    if($Action -eq 'roles-pilot'){
+        if($Refresh){throw 'This protocol does not allow refresh.'}
+        $params=@('-B','-m','experiments.roles.run')
+    }
+    if($Action -in @('tagged-probe','tagged-study')){
+        if($Refresh){throw 'Create a separate protocol for a new dataset.'}
+        $entry=if($Action -eq 'tagged-probe'){'experiments.tagged.sequence'}else{'experiments.tagged.study'}
+        $params=@('-B','-m',$entry)
+    }
+    if($Action -eq 'tagged-audit'){
+        if(!$Resume -or $Local -or $Refresh){throw 'Use tagged-audit -Resume <run directory>.'}
+        $protocol=Get-Content -LiteralPath (Join-Path $Resume 'protocol.json') -Raw -Encoding utf8 | ConvertFrom-Json
+        $entry=switch($protocol.settings.name){
+            'indexed-iob-calibration-v1' {'experiments.tagged.probe'}
+            'indexed-iob-string-v2' {'experiments.tagged.sequence'}
+            'indexed-three-turn-v2' {'experiments.tagged.study'}
+            default {throw 'Unknown tagging protocol.'}
+        }
+        $params=@('-B','-m',$entry,'--verify',$Resume)
+    } elseif($Action -eq 'roles-audit'){
+        if(!$Resume -or $Local -or $Refresh){throw 'Use roles-audit -Resume <run directory>.'}
+        $params=@('-B','-m','experiments.roles.audit',$Resume)
+    } elseif($Resume){$params+=@('--resume',$Resume)}
+    if($Local){$params+='--local'}
     if($Paid){
-        $env:OPENROUTER_API_KEY=$oldKey
+        if($Action -in @('terms','terms-pilot','roles-pilot','tagged-probe','tagged-study')){$env:ROUTERAI_API_KEY=$routerAiKey}
+        else{$env:OPENROUTER_API_KEY=$oldKey}
         $params+='--paid'
     }
     if($Refresh){$params+='--refresh'}
@@ -174,5 +203,6 @@ try {
     Assert-Program $Action
 } finally {
     $env:OPENROUTER_API_KEY=$oldKey
+    $env:ROUTERAI_API_KEY=$routerAiKey
     Pop-Location
 }

@@ -1,0 +1,18 @@
+{
+  "protocol": "delegated-terms-v1",
+  "models": [
+    "gemma4",
+    "qwen9",
+    "gemma12",
+    "llama70",
+    "qwen72"
+  ],
+  "seed": 42,
+  "skip_previous": 8,
+  "feedback": 3,
+  "inner": 1,
+  "validation": 2,
+  "application": 8,
+  "gepa_edits": 1,
+  "aflow_edits": 2
+}

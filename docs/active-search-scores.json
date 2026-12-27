@@ -1,0 +1,3091 @@
+{
+  "audit": {
+    "Qwen3.5-27B": {
+      "invalid": 0,
+      "logical": {
+        "blind": {
+          "calls": 384,
+          "inputs": 112149,
+          "outputs": 3558
+        },
+        "concat": {
+          "calls": 192,
+          "inputs": 82355,
+          "outputs": 1322
+        },
+        "delayed": {
+          "calls": 384,
+          "inputs": 135066,
+          "outputs": 3804
+        },
+        "early": {
+          "calls": 384,
+          "inputs": 140812,
+          "outputs": 3310
+        },
+        "shuffled": {
+          "calls": 384,
+          "inputs": 139487,
+          "outputs": 3412
+        },
+        "single": {
+          "calls": 192,
+          "inputs": 88931,
+          "outputs": 1253
+        },
+        "surface": {
+          "calls": 384,
+          "inputs": 127939,
+          "outputs": 3348
+        }
+      },
+      "matched": 192,
+      "max_gap": 476,
+      "min_gap": 37,
+      "model": "Qwen3.5-27B",
+      "physical": 1564
+    },
+    "Qwen3.5-2B": {
+      "invalid": 0,
+      "logical": {
+        "blind": {
+          "calls": 384,
+          "inputs": 104818,
+          "outputs": 5306
+        },
+        "concat": {
+          "calls": 192,
+          "inputs": 82355,
+          "outputs": 2338
+        },
+        "delayed": {
+          "calls": 384,
+          "inputs": 130554,
+          "outputs": 4902
+        },
+        "early": {
+          "calls": 384,
+          "inputs": 137653,
+          "outputs": 4946
+        },
+        "shuffled": {
+          "calls": 384,
+          "inputs": 133555,
+          "outputs": 5221
+        },
+        "single": {
+          "calls": 192,
+          "inputs": 88931,
+          "outputs": 1965
+        },
+        "surface": {
+          "calls": 384,
+          "inputs": 133339,
+          "outputs": 4889
+        }
+      },
+      "matched": 192,
+      "max_gap": 476,
+      "min_gap": 37,
+      "model": "Qwen3.5-2B",
+      "physical": 1536
+    },
+    "Qwen3.5-4B": {
+      "invalid": 8,
+      "logical": {
+        "blind": {
+          "calls": 379,
+          "inputs": 107222,
+          "outputs": 4528
+        },
+        "concat": {
+          "calls": 192,
+          "inputs": 82355,
+          "outputs": 1921
+        },
+        "delayed": {
+          "calls": 384,
+          "inputs": 135325,
+          "outputs": 4004
+        },
+        "early": {
+          "calls": 384,
+          "inputs": 138208,
+          "outputs": 4189
+        },
+        "shuffled": {
+          "calls": 384,
+          "inputs": 136954,
+          "outputs": 4341
+        },
+        "single": {
+          "calls": 192,
+          "inputs": 88931,
+          "outputs": 1570
+        },
+        "surface": {
+          "calls": 384,
+          "inputs": 131410,
+          "outputs": 4262
+        }
+      },
+      "matched": 192,
+      "max_gap": 476,
+      "min_gap": 37,
+      "model": "Qwen3.5-4B",
+      "physical": 1550
+    },
+    "Qwen3.5-9B": {
+      "invalid": 6,
+      "logical": {
+        "blind": {
+          "calls": 384,
+          "inputs": 109374,
+          "outputs": 4253
+        },
+        "concat": {
+          "calls": 192,
+          "inputs": 82355,
+          "outputs": 1457
+        },
+        "delayed": {
+          "calls": 381,
+          "inputs": 134758,
+          "outputs": 4629
+        },
+        "early": {
+          "calls": 384,
+          "inputs": 138876,
+          "outputs": 3506
+        },
+        "shuffled": {
+          "calls": 384,
+          "inputs": 134810,
+          "outputs": 3738
+        },
+        "single": {
+          "calls": 192,
+          "inputs": 88931,
+          "outputs": 1232
+        },
+        "surface": {
+          "calls": 384,
+          "inputs": 129370,
+          "outputs": 3685
+        }
+      },
+      "matched": 192,
+      "max_gap": 476,
+      "min_gap": 37,
+      "model": "Qwen3.5-9B",
+      "physical": 1557
+    },
+    "gemma-4-E4B-it": {
+      "invalid": 1,
+      "logical": {
+        "blind": {
+          "calls": 384,
+          "inputs": 104897,
+          "outputs": 4035
+        },
+        "concat": {
+          "calls": 192,
+          "inputs": 79762,
+          "outputs": 1183
+        },
+        "delayed": {
+          "calls": 384,
+          "inputs": 126887,
+          "outputs": 3551
+        },
+        "early": {
+          "calls": 384,
+          "inputs": 135643,
+          "outputs": 3437
+        },
+        "shuffled": {
+          "calls": 384,
+          "inputs": 133995,
+          "outputs": 3411
+        },
+        "single": {
+          "calls": 192,
+          "inputs": 86355,
+          "outputs": 1486
+        },
+        "surface": {
+          "calls": 384,
+          "inputs": 125463,
+          "outputs": 3183
+        }
+      },
+      "matched": 192,
+      "max_gap": 453,
+      "min_gap": 36,
+      "model": "gemma-4-E4B-it",
+      "physical": 1569
+    }
+  },
+  "diagnostics": {
+    "answer_vs_large": {
+      "Qwen3.5-2B": {
+        "change_of_gap": [
+          -10.416666666666668,
+          -18.07909604519774,
+          -3.097231092053638
+        ],
+        "concat": [
+          -10.9375,
+          -16.666666666666664,
+          -5.741626794258373
+        ],
+        "delayed": [
+          -5.729166666666666,
+          -10.382513661202186,
+          -1.4923525934682913
+        ],
+        "early": [
+          -17.708333333333336,
+          -24.861878453038674,
+          -11.16751269035533
+        ],
+        "single": [
+          -5.208333333333334,
+          -9.793814432989691,
+          -1.0204081632653061
+        ]
+      },
+      "Qwen3.5-4B": {
+        "change_of_gap": [
+          -5.208333333333334,
+          -11.34020618556701,
+          0.5376344086021506
+        ],
+        "concat": [
+          -5.729166666666666,
+          -11.11111111111111,
+          -0.5319148936170213
+        ],
+        "delayed": [
+          -0.5208333333333333,
+          -5.911330049261084,
+          4.81283422459893
+        ],
+        "early": [
+          -12.5,
+          -18.681318681318682,
+          -6.878306878306878
+        ],
+        "single": [
+          0.0,
+          -5.084745762711865,
+          5.0
+        ]
+      },
+      "Qwen3.5-9B": {
+        "change_of_gap": [
+          2.604166666666667,
+          -2.5,
+          7.6923076923076925
+        ],
+        "concat": [
+          2.604166666666667,
+          -2.6881720430107525,
+          8.0
+        ],
+        "delayed": [
+          7.8125,
+          1.6042780748663104,
+          14.054054054054054
+        ],
+        "early": [
+          -4.166666666666666,
+          -9.18918918918919,
+          0.5235602094240838
+        ],
+        "single": [
+          8.333333333333332,
+          2.3920596946912753,
+          14.507772020725387
+        ]
+      },
+      "gemma-4-E4B-it": {
+        "change_of_gap": [
+          -5.729166666666666,
+          -11.979166666666668,
+          0.0
+        ],
+        "concat": [
+          -7.8125,
+          -13.88888888888889,
+          -2.0
+        ],
+        "delayed": [
+          -2.604166666666667,
+          -8.152173913043478,
+          2.7472527472527473
+        ],
+        "early": [
+          -14.583333333333334,
+          -20.76502732240437,
+          -8.968451222607655
+        ],
+        "single": [
+          -2.083333333333333,
+          -7.69323671497584,
+          3.448702628883603
+        ]
+      }
+    },
+    "extractability": {
+      "bridges_sha256": "13a57de2602e862b21d3b5717074d092e4fe6ebb0e576e87d2afdda0dc8246b4",
+      "models": {
+        "Qwen3.5-27B": {
+          "blind": {
+            "absent": 167,
+            "absent_bridge": 42,
+            "absent_correct": 3,
+            "all": 192,
+            "all_bridge": 43,
+            "all_correct": 18,
+            "available": 25,
+            "available_bridge": 1,
+            "available_correct": 15,
+            "reference_pair": 16,
+            "reference_pair_bridge": 1,
+            "reference_pair_correct": 11
+          },
+          "concat": {
+            "absent": 153,
+            "absent_bridge": 44,
+            "absent_correct": 5,
+            "all": 192,
+            "all_bridge": 44,
+            "all_correct": 28,
+            "available": 39,
+            "available_bridge": 0,
+            "available_correct": 23,
+            "reference_pair": 38,
+            "reference_pair_bridge": 0,
+            "reference_pair_correct": 23
+          },
+          "delayed": {
+            "absent": 170,
+            "absent_bridge": 51,
+            "absent_correct": 5,
+            "all": 192,
+            "all_bridge": 51,
+            "all_correct": 18,
+            "available": 22,
+            "available_bridge": 0,
+            "available_correct": 13,
+            "reference_pair": 14,
+            "reference_pair_bridge": 0,
+            "reference_pair_correct": 9
+          },
+          "early": {
+            "absent": 118,
+            "absent_bridge": 17,
+            "absent_correct": 1,
+            "all": 192,
+            "all_bridge": 19,
+            "all_correct": 41,
+            "available": 74,
+            "available_bridge": 2,
+            "available_correct": 40,
+            "reference_pair": 67,
+            "reference_pair_bridge": 4,
+            "reference_pair_correct": 33
+          },
+          "shuffled": {
+            "absent": 132,
+            "absent_bridge": 25,
+            "absent_correct": 1,
+            "all": 192,
+            "all_bridge": 27,
+            "all_correct": 37,
+            "available": 60,
+            "available_bridge": 2,
+            "available_correct": 36,
+            "reference_pair": 52,
+            "reference_pair_bridge": 3,
+            "reference_pair_correct": 27
+          },
+          "single": {
+            "absent": 169,
+            "absent_bridge": 35,
+            "absent_correct": 6,
+            "all": 192,
+            "all_bridge": 36,
+            "all_correct": 17,
+            "available": 23,
+            "available_bridge": 1,
+            "available_correct": 11,
+            "reference_pair": 16,
+            "reference_pair_bridge": 0,
+            "reference_pair_correct": 10
+          },
+          "surface": {
+            "absent": 131,
+            "absent_bridge": 21,
+            "absent_correct": 2,
+            "all": 192,
+            "all_bridge": 23,
+            "all_correct": 30,
+            "available": 61,
+            "available_bridge": 2,
+            "available_correct": 28,
+            "reference_pair": 55,
+            "reference_pair_bridge": 3,
+            "reference_pair_correct": 24
+          }
+        },
+        "Qwen3.5-2B": {
+          "blind": {
+            "absent": 171,
+            "absent_bridge": 16,
+            "absent_correct": 1,
+            "all": 192,
+            "all_bridge": 19,
+            "all_correct": 2,
+            "available": 21,
+            "available_bridge": 3,
+            "available_correct": 1,
+            "reference_pair": 14,
+            "reference_pair_bridge": 3,
+            "reference_pair_correct": 0
+          },
+          "concat": {
+            "absent": 153,
+            "absent_bridge": 9,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 20,
+            "all_correct": 5,
+            "available": 39,
+            "available_bridge": 11,
+            "available_correct": 5,
+            "reference_pair": 38,
+            "reference_pair_bridge": 10,
+            "reference_pair_correct": 5
+          },
+          "delayed": {
+            "absent": 168,
+            "absent_bridge": 17,
+            "absent_correct": 1,
+            "all": 192,
+            "all_bridge": 20,
+            "all_correct": 4,
+            "available": 24,
+            "available_bridge": 3,
+            "available_correct": 3,
+            "reference_pair": 15,
+            "reference_pair_bridge": 3,
+            "reference_pair_correct": 2
+          },
+          "early": {
+            "absent": 145,
+            "absent_bridge": 13,
+            "absent_correct": 2,
+            "all": 192,
+            "all_bridge": 21,
+            "all_correct": 7,
+            "available": 47,
+            "available_bridge": 8,
+            "available_correct": 5,
+            "reference_pair": 29,
+            "reference_pair_bridge": 8,
+            "reference_pair_correct": 2
+          },
+          "shuffled": {
+            "absent": 162,
+            "absent_bridge": 15,
+            "absent_correct": 2,
+            "all": 192,
+            "all_bridge": 19,
+            "all_correct": 3,
+            "available": 30,
+            "available_bridge": 4,
+            "available_correct": 1,
+            "reference_pair": 18,
+            "reference_pair_bridge": 3,
+            "reference_pair_correct": 1
+          },
+          "single": {
+            "absent": 169,
+            "absent_bridge": 4,
+            "absent_correct": 1,
+            "all": 192,
+            "all_bridge": 8,
+            "all_correct": 3,
+            "available": 23,
+            "available_bridge": 4,
+            "available_correct": 2,
+            "reference_pair": 16,
+            "reference_pair_bridge": 4,
+            "reference_pair_correct": 2
+          },
+          "surface": {
+            "absent": 159,
+            "absent_bridge": 13,
+            "absent_correct": 1,
+            "all": 192,
+            "all_bridge": 19,
+            "all_correct": 7,
+            "available": 33,
+            "available_bridge": 6,
+            "available_correct": 6,
+            "reference_pair": 25,
+            "reference_pair_bridge": 5,
+            "reference_pair_correct": 4
+          }
+        },
+        "Qwen3.5-4B": {
+          "blind": {
+            "absent": 173,
+            "absent_bridge": 40,
+            "absent_correct": 1,
+            "all": 192,
+            "all_bridge": 46,
+            "all_correct": 4,
+            "available": 19,
+            "available_bridge": 6,
+            "available_correct": 3,
+            "reference_pair": 15,
+            "reference_pair_bridge": 4,
+            "reference_pair_correct": 3
+          },
+          "concat": {
+            "absent": 153,
+            "absent_bridge": 30,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 41,
+            "all_correct": 11,
+            "available": 39,
+            "available_bridge": 11,
+            "available_correct": 11,
+            "reference_pair": 38,
+            "reference_pair_bridge": 11,
+            "reference_pair_correct": 11
+          },
+          "delayed": {
+            "absent": 172,
+            "absent_bridge": 43,
+            "absent_correct": 1,
+            "all": 192,
+            "all_bridge": 50,
+            "all_correct": 4,
+            "available": 20,
+            "available_bridge": 7,
+            "available_correct": 3,
+            "reference_pair": 16,
+            "reference_pair_bridge": 5,
+            "reference_pair_correct": 3
+          },
+          "early": {
+            "absent": 133,
+            "absent_bridge": 25,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 44,
+            "all_correct": 17,
+            "available": 59,
+            "available_bridge": 19,
+            "available_correct": 17,
+            "reference_pair": 49,
+            "reference_pair_bridge": 19,
+            "reference_pair_correct": 13
+          },
+          "shuffled": {
+            "absent": 162,
+            "absent_bridge": 39,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 50,
+            "all_correct": 5,
+            "available": 30,
+            "available_bridge": 11,
+            "available_correct": 5,
+            "reference_pair": 25,
+            "reference_pair_bridge": 10,
+            "reference_pair_correct": 4
+          },
+          "single": {
+            "absent": 169,
+            "absent_bridge": 38,
+            "absent_correct": 1,
+            "all": 192,
+            "all_bridge": 45,
+            "all_correct": 6,
+            "available": 23,
+            "available_bridge": 7,
+            "available_correct": 5,
+            "reference_pair": 16,
+            "reference_pair_bridge": 4,
+            "reference_pair_correct": 5
+          },
+          "surface": {
+            "absent": 134,
+            "absent_bridge": 27,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 45,
+            "all_correct": 15,
+            "available": 58,
+            "available_bridge": 18,
+            "available_correct": 15,
+            "reference_pair": 48,
+            "reference_pair_bridge": 17,
+            "reference_pair_correct": 12
+          }
+        },
+        "Qwen3.5-9B": {
+          "blind": {
+            "absent": 174,
+            "absent_bridge": 62,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 70,
+            "all_correct": 5,
+            "available": 18,
+            "available_bridge": 8,
+            "available_correct": 5,
+            "reference_pair": 13,
+            "reference_pair_bridge": 4,
+            "reference_pair_correct": 5
+          },
+          "concat": {
+            "absent": 153,
+            "absent_bridge": 56,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 61,
+            "all_correct": 18,
+            "available": 39,
+            "available_bridge": 5,
+            "available_correct": 18,
+            "reference_pair": 38,
+            "reference_pair_bridge": 4,
+            "reference_pair_correct": 18
+          },
+          "delayed": {
+            "absent": 172,
+            "absent_bridge": 57,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 65,
+            "all_correct": 5,
+            "available": 20,
+            "available_bridge": 8,
+            "available_correct": 5,
+            "reference_pair": 14,
+            "reference_pair_bridge": 4,
+            "reference_pair_correct": 5
+          },
+          "early": {
+            "absent": 125,
+            "absent_bridge": 31,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 43,
+            "all_correct": 33,
+            "available": 67,
+            "available_bridge": 12,
+            "available_correct": 33,
+            "reference_pair": 59,
+            "reference_pair_bridge": 14,
+            "reference_pair_correct": 26
+          },
+          "shuffled": {
+            "absent": 157,
+            "absent_bridge": 48,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 58,
+            "all_correct": 14,
+            "available": 35,
+            "available_bridge": 10,
+            "available_correct": 14,
+            "reference_pair": 31,
+            "reference_pair_bridge": 8,
+            "reference_pair_correct": 12
+          },
+          "single": {
+            "absent": 169,
+            "absent_bridge": 58,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 64,
+            "all_correct": 7,
+            "available": 23,
+            "available_bridge": 6,
+            "available_correct": 7,
+            "reference_pair": 16,
+            "reference_pair_bridge": 3,
+            "reference_pair_correct": 7
+          },
+          "surface": {
+            "absent": 140,
+            "absent_bridge": 46,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 59,
+            "all_correct": 24,
+            "available": 52,
+            "available_bridge": 13,
+            "available_correct": 24,
+            "reference_pair": 46,
+            "reference_pair_bridge": 13,
+            "reference_pair_correct": 20
+          }
+        },
+        "gemma-4-E4B-it": {
+          "blind": {
+            "absent": 171,
+            "absent_bridge": 52,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 59,
+            "all_correct": 2,
+            "available": 21,
+            "available_bridge": 7,
+            "available_correct": 2,
+            "reference_pair": 16,
+            "reference_pair_bridge": 7,
+            "reference_pair_correct": 1
+          },
+          "concat": {
+            "absent": 153,
+            "absent_bridge": 40,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 56,
+            "all_correct": 4,
+            "available": 39,
+            "available_bridge": 16,
+            "available_correct": 4,
+            "reference_pair": 38,
+            "reference_pair_bridge": 16,
+            "reference_pair_correct": 4
+          },
+          "delayed": {
+            "absent": 171,
+            "absent_bridge": 60,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 68,
+            "all_correct": 1,
+            "available": 21,
+            "available_bridge": 8,
+            "available_correct": 1,
+            "reference_pair": 17,
+            "reference_pair_bridge": 7,
+            "reference_pair_correct": 1
+          },
+          "early": {
+            "absent": 129,
+            "absent_bridge": 32,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 54,
+            "all_correct": 13,
+            "available": 63,
+            "available_bridge": 22,
+            "available_correct": 13,
+            "reference_pair": 50,
+            "reference_pair_bridge": 24,
+            "reference_pair_correct": 6
+          },
+          "shuffled": {
+            "absent": 157,
+            "absent_bridge": 48,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 55,
+            "all_correct": 12,
+            "available": 35,
+            "available_bridge": 7,
+            "available_correct": 12,
+            "reference_pair": 23,
+            "reference_pair_bridge": 7,
+            "reference_pair_correct": 5
+          },
+          "single": {
+            "absent": 169,
+            "absent_bridge": 40,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 46,
+            "all_correct": 1,
+            "available": 23,
+            "available_bridge": 6,
+            "available_correct": 1,
+            "reference_pair": 16,
+            "reference_pair_bridge": 6,
+            "reference_pair_correct": 1
+          },
+          "surface": {
+            "absent": 140,
+            "absent_bridge": 42,
+            "absent_correct": 0,
+            "all": 192,
+            "all_bridge": 62,
+            "all_correct": 8,
+            "available": 52,
+            "available_bridge": 20,
+            "available_correct": 8,
+            "reference_pair": 42,
+            "reference_pair_bridge": 21,
+            "reference_pair_correct": 4
+          }
+        }
+      },
+      "n": 192,
+      "reference_available": 176,
+      "sensitivity": {
+        "Qwen3.5-27B": {
+          "blind": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 23,
+            "net": 23
+          },
+          "concat": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 13,
+            "net": 13
+          },
+          "delayed": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 23,
+            "net": 23
+          },
+          "early": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 0,
+            "net": 0
+          },
+          "shuffled": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 4,
+            "net": 4
+          },
+          "single": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 24,
+            "net": 24
+          },
+          "surface": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 11,
+            "net": 11
+          }
+        },
+        "Qwen3.5-2B": {
+          "blind": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 5,
+            "net": 5
+          },
+          "concat": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 2,
+            "net": 2
+          },
+          "delayed": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 3,
+            "net": 3
+          },
+          "early": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 0,
+            "net": 0
+          },
+          "shuffled": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 4,
+            "net": 4
+          },
+          "single": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 4,
+            "net": 4
+          },
+          "surface": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 0,
+            "net": 0
+          }
+        },
+        "Qwen3.5-4B": {
+          "blind": {
+            "empty": 5,
+            "lower_even_if_all_missing_controls_correct": 8,
+            "net": 13
+          },
+          "concat": {
+            "empty": 1,
+            "lower_even_if_all_missing_controls_correct": 5,
+            "net": 6
+          },
+          "delayed": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 13,
+            "net": 13
+          },
+          "early": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 0,
+            "net": 0
+          },
+          "shuffled": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 12,
+            "net": 12
+          },
+          "single": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 11,
+            "net": 11
+          },
+          "surface": {
+            "empty": 2,
+            "lower_even_if_all_missing_controls_correct": 0,
+            "net": 2
+          }
+        },
+        "Qwen3.5-9B": {
+          "blind": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 28,
+            "net": 28
+          },
+          "concat": {
+            "empty": 1,
+            "lower_even_if_all_missing_controls_correct": 14,
+            "net": 15
+          },
+          "delayed": {
+            "empty": 4,
+            "lower_even_if_all_missing_controls_correct": 24,
+            "net": 28
+          },
+          "early": {
+            "empty": 1,
+            "lower_even_if_all_missing_controls_correct": -1,
+            "net": 0
+          },
+          "shuffled": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 19,
+            "net": 19
+          },
+          "single": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 26,
+            "net": 26
+          },
+          "surface": {
+            "empty": 2,
+            "lower_even_if_all_missing_controls_correct": 7,
+            "net": 9
+          }
+        },
+        "gemma-4-E4B-it": {
+          "blind": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 11,
+            "net": 11
+          },
+          "concat": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 9,
+            "net": 9
+          },
+          "delayed": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 12,
+            "net": 12
+          },
+          "early": {
+            "empty": 1,
+            "lower_even_if_all_missing_controls_correct": -1,
+            "net": 0
+          },
+          "shuffled": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 1,
+            "net": 1
+          },
+          "single": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 12,
+            "net": 12
+          },
+          "surface": {
+            "empty": 0,
+            "lower_even_if_all_missing_controls_correct": 5,
+            "net": 5
+          }
+        }
+      },
+      "source_blob": "5266c4818d16b11e1c9e64e72a6ab0e97a154cca"
+    },
+    "multiq": {
+      "concat": {
+        "Qwen3.5-27B": {
+          "all": {
+            "changed": 151,
+            "em": 13,
+            "n": 192,
+            "pair": 29
+          },
+          "both_incomplete": {
+            "actions": 112,
+            "lost": 4,
+            "net": 4,
+            "won": 8
+          },
+          "pair_gained": {
+            "actions": 34,
+            "lost": 0,
+            "net": 13,
+            "won": 13
+          },
+          "pair_lost": {
+            "actions": 5,
+            "lost": 4,
+            "net": -4,
+            "won": 0
+          }
+        },
+        "Qwen3.5-2B": {
+          "all": {
+            "changed": 161,
+            "em": 2,
+            "n": 192,
+            "pair": -9
+          },
+          "both_incomplete": {
+            "actions": 132,
+            "lost": 0,
+            "net": 4,
+            "won": 4
+          },
+          "pair_gained": {
+            "actions": 10,
+            "lost": 0,
+            "net": 1,
+            "won": 1
+          },
+          "pair_lost": {
+            "actions": 19,
+            "lost": 3,
+            "net": -3,
+            "won": 0
+          }
+        },
+        "Qwen3.5-4B": {
+          "all": {
+            "changed": 146,
+            "em": 6,
+            "n": 192,
+            "pair": 11
+          },
+          "both_incomplete": {
+            "actions": 125,
+            "lost": 0,
+            "net": 4,
+            "won": 4
+          },
+          "pair_gained": {
+            "actions": 16,
+            "lost": 0,
+            "net": 3,
+            "won": 3
+          },
+          "pair_lost": {
+            "actions": 5,
+            "lost": 1,
+            "net": -1,
+            "won": 0
+          }
+        },
+        "Qwen3.5-9B": {
+          "all": {
+            "changed": 149,
+            "em": 15,
+            "n": 192,
+            "pair": 21
+          },
+          "both_incomplete": {
+            "actions": 120,
+            "lost": 0,
+            "net": 6,
+            "won": 6
+          },
+          "pair_gained": {
+            "actions": 25,
+            "lost": 0,
+            "net": 11,
+            "won": 11
+          },
+          "pair_lost": {
+            "actions": 4,
+            "lost": 2,
+            "net": -2,
+            "won": 0
+          }
+        },
+        "gemma-4-E4B-it": {
+          "all": {
+            "changed": 156,
+            "em": 9,
+            "n": 192,
+            "pair": 12
+          },
+          "both_incomplete": {
+            "actions": 124,
+            "lost": 0,
+            "net": 7,
+            "won": 7
+          },
+          "pair_gained": {
+            "actions": 22,
+            "lost": 0,
+            "net": 3,
+            "won": 3
+          },
+          "pair_lost": {
+            "actions": 10,
+            "lost": 1,
+            "net": -1,
+            "won": 0
+          }
+        },
+        "small": {
+          "all": {
+            "changed": 612,
+            "em": 32,
+            "n": 768,
+            "pair": 35
+          },
+          "both_incomplete": {
+            "actions": 501,
+            "lost": 0,
+            "net": 21,
+            "won": 21
+          },
+          "pair_gained": {
+            "actions": 73,
+            "lost": 0,
+            "net": 18,
+            "won": 18
+          },
+          "pair_lost": {
+            "actions": 38,
+            "lost": 7,
+            "net": -7,
+            "won": 0
+          }
+        }
+      },
+      "delayed": {
+        "Qwen3.5-27B": {
+          "all": {
+            "changed": 153,
+            "em": 23,
+            "n": 192,
+            "pair": 53
+          },
+          "both_incomplete": {
+            "actions": 92,
+            "lost": 4,
+            "net": 1,
+            "won": 5
+          },
+          "pair_gained": {
+            "actions": 57,
+            "lost": 1,
+            "net": 25,
+            "won": 26
+          },
+          "pair_lost": {
+            "actions": 4,
+            "lost": 3,
+            "net": -3,
+            "won": 0
+          }
+        },
+        "Qwen3.5-2B": {
+          "all": {
+            "changed": 125,
+            "em": 3,
+            "n": 192,
+            "pair": 14
+          },
+          "both_incomplete": {
+            "actions": 109,
+            "lost": 1,
+            "net": 3,
+            "won": 4
+          },
+          "pair_gained": {
+            "actions": 15,
+            "lost": 0,
+            "net": 1,
+            "won": 1
+          },
+          "pair_lost": {
+            "actions": 1,
+            "lost": 1,
+            "net": -1,
+            "won": 0
+          }
+        },
+        "Qwen3.5-4B": {
+          "all": {
+            "changed": 131,
+            "em": 13,
+            "n": 192,
+            "pair": 33
+          },
+          "both_incomplete": {
+            "actions": 96,
+            "lost": 0,
+            "net": 4,
+            "won": 4
+          },
+          "pair_gained": {
+            "actions": 34,
+            "lost": 0,
+            "net": 9,
+            "won": 9
+          },
+          "pair_lost": {
+            "actions": 1,
+            "lost": 0,
+            "net": 0,
+            "won": 0
+          }
+        },
+        "Qwen3.5-9B": {
+          "all": {
+            "changed": 152,
+            "em": 28,
+            "n": 192,
+            "pair": 45
+          },
+          "both_incomplete": {
+            "actions": 105,
+            "lost": 0,
+            "net": 6,
+            "won": 6
+          },
+          "pair_gained": {
+            "actions": 46,
+            "lost": 0,
+            "net": 22,
+            "won": 22
+          },
+          "pair_lost": {
+            "actions": 1,
+            "lost": 0,
+            "net": 0,
+            "won": 0
+          }
+        },
+        "gemma-4-E4B-it": {
+          "all": {
+            "changed": 145,
+            "em": 12,
+            "n": 192,
+            "pair": 33
+          },
+          "both_incomplete": {
+            "actions": 108,
+            "lost": 0,
+            "net": 7,
+            "won": 7
+          },
+          "pair_gained": {
+            "actions": 35,
+            "lost": 0,
+            "net": 5,
+            "won": 5
+          },
+          "pair_lost": {
+            "actions": 2,
+            "lost": 0,
+            "net": 0,
+            "won": 0
+          }
+        },
+        "small": {
+          "all": {
+            "changed": 553,
+            "em": 56,
+            "n": 768,
+            "pair": 125
+          },
+          "both_incomplete": {
+            "actions": 418,
+            "lost": 1,
+            "net": 20,
+            "won": 21
+          },
+          "pair_gained": {
+            "actions": 130,
+            "lost": 0,
+            "net": 37,
+            "won": 37
+          },
+          "pair_lost": {
+            "actions": 5,
+            "lost": 1,
+            "net": -1,
+            "won": 0
+          }
+        }
+      },
+      "single": {
+        "Qwen3.5-27B": {
+          "all": {
+            "changed": 169,
+            "em": 24,
+            "n": 192,
+            "pair": 51
+          },
+          "both_incomplete": {
+            "actions": 110,
+            "lost": 2,
+            "net": 5,
+            "won": 7
+          },
+          "pair_gained": {
+            "actions": 55,
+            "lost": 1,
+            "net": 22,
+            "won": 23
+          },
+          "pair_lost": {
+            "actions": 4,
+            "lost": 3,
+            "net": -3,
+            "won": 0
+          }
+        },
+        "Qwen3.5-2B": {
+          "all": {
+            "changed": 129,
+            "em": 4,
+            "n": 192,
+            "pair": 13
+          },
+          "both_incomplete": {
+            "actions": 110,
+            "lost": 0,
+            "net": 4,
+            "won": 4
+          },
+          "pair_gained": {
+            "actions": 16,
+            "lost": 0,
+            "net": 1,
+            "won": 1
+          },
+          "pair_lost": {
+            "actions": 3,
+            "lost": 1,
+            "net": -1,
+            "won": 0
+          }
+        },
+        "Qwen3.5-4B": {
+          "all": {
+            "changed": 154,
+            "em": 11,
+            "n": 192,
+            "pair": 33
+          },
+          "both_incomplete": {
+            "actions": 121,
+            "lost": 0,
+            "net": 4,
+            "won": 4
+          },
+          "pair_gained": {
+            "actions": 33,
+            "lost": 0,
+            "net": 7,
+            "won": 7
+          },
+          "pair_lost": {
+            "actions": 0,
+            "lost": 0,
+            "net": 0,
+            "won": 0
+          }
+        },
+        "Qwen3.5-9B": {
+          "all": {
+            "changed": 163,
+            "em": 26,
+            "n": 192,
+            "pair": 43
+          },
+          "both_incomplete": {
+            "actions": 118,
+            "lost": 0,
+            "net": 6,
+            "won": 6
+          },
+          "pair_gained": {
+            "actions": 44,
+            "lost": 0,
+            "net": 20,
+            "won": 20
+          },
+          "pair_lost": {
+            "actions": 1,
+            "lost": 0,
+            "net": 0,
+            "won": 0
+          }
+        },
+        "gemma-4-E4B-it": {
+          "all": {
+            "changed": 163,
+            "em": 12,
+            "n": 192,
+            "pair": 34
+          },
+          "both_incomplete": {
+            "actions": 127,
+            "lost": 0,
+            "net": 7,
+            "won": 7
+          },
+          "pair_gained": {
+            "actions": 35,
+            "lost": 0,
+            "net": 5,
+            "won": 5
+          },
+          "pair_lost": {
+            "actions": 1,
+            "lost": 0,
+            "net": 0,
+            "won": 0
+          }
+        },
+        "small": {
+          "all": {
+            "changed": 609,
+            "em": 53,
+            "n": 768,
+            "pair": 123
+          },
+          "both_incomplete": {
+            "actions": 476,
+            "lost": 0,
+            "net": 21,
+            "won": 21
+          },
+          "pair_gained": {
+            "actions": 128,
+            "lost": 0,
+            "net": 33,
+            "won": 33
+          },
+          "pair_lost": {
+            "actions": 5,
+            "lost": 1,
+            "net": -1,
+            "won": 0
+          }
+        }
+      }
+    }
+  },
+  "results": {
+    "blocks": 165,
+    "counts": {
+      "Qwen3.5-27B": {
+        "blind": {
+          "changed": 122,
+          "em": [
+            29,
+            6
+          ],
+          "missing": 0,
+          "pair": [
+            54,
+            3
+          ]
+        },
+        "concat": {
+          "changed": 151,
+          "em": [
+            21,
+            8
+          ],
+          "missing": 0,
+          "pair": [
+            34,
+            5
+          ]
+        },
+        "delayed": {
+          "changed": 153,
+          "em": [
+            31,
+            8
+          ],
+          "missing": 0,
+          "pair": [
+            57,
+            4
+          ]
+        },
+        "early": {
+          "changed": 0,
+          "em": [
+            0,
+            0
+          ],
+          "missing": 0,
+          "pair": [
+            0,
+            0
+          ]
+        },
+        "shuffled": {
+          "changed": 51,
+          "em": [
+            8,
+            4
+          ],
+          "missing": 0,
+          "pair": [
+            17,
+            2
+          ]
+        },
+        "single": {
+          "changed": 169,
+          "em": [
+            30,
+            6
+          ],
+          "missing": 0,
+          "pair": [
+            55,
+            4
+          ]
+        },
+        "surface": {
+          "changed": 110,
+          "em": [
+            12,
+            1
+          ],
+          "missing": 0,
+          "pair": [
+            14,
+            2
+          ]
+        }
+      },
+      "Qwen3.5-2B": {
+        "blind": {
+          "changed": 119,
+          "em": [
+            5,
+            0
+          ],
+          "missing": 0,
+          "pair": [
+            16,
+            1
+          ]
+        },
+        "concat": {
+          "changed": 161,
+          "em": [
+            5,
+            3
+          ],
+          "missing": 0,
+          "pair": [
+            10,
+            19
+          ]
+        },
+        "delayed": {
+          "changed": 125,
+          "em": [
+            5,
+            2
+          ],
+          "missing": 0,
+          "pair": [
+            15,
+            1
+          ]
+        },
+        "early": {
+          "changed": 0,
+          "em": [
+            0,
+            0
+          ],
+          "missing": 0,
+          "pair": [
+            0,
+            0
+          ]
+        },
+        "shuffled": {
+          "changed": 109,
+          "em": [
+            4,
+            0
+          ],
+          "missing": 0,
+          "pair": [
+            12,
+            1
+          ]
+        },
+        "single": {
+          "changed": 129,
+          "em": [
+            5,
+            1
+          ],
+          "missing": 0,
+          "pair": [
+            16,
+            3
+          ]
+        },
+        "surface": {
+          "changed": 110,
+          "em": [
+            2,
+            2
+          ],
+          "missing": 0,
+          "pair": [
+            7,
+            3
+          ]
+        }
+      },
+      "Qwen3.5-4B": {
+        "blind": {
+          "changed": 132,
+          "em": [
+            13,
+            0
+          ],
+          "missing": 5,
+          "pair": [
+            35,
+            1
+          ]
+        },
+        "concat": {
+          "changed": 146,
+          "em": [
+            7,
+            1
+          ],
+          "missing": 0,
+          "pair": [
+            16,
+            5
+          ]
+        },
+        "delayed": {
+          "changed": 131,
+          "em": [
+            13,
+            0
+          ],
+          "missing": 0,
+          "pair": [
+            34,
+            1
+          ]
+        },
+        "early": {
+          "changed": 0,
+          "em": [
+            0,
+            0
+          ],
+          "missing": 0,
+          "pair": [
+            0,
+            0
+          ]
+        },
+        "shuffled": {
+          "changed": 106,
+          "em": [
+            12,
+            0
+          ],
+          "missing": 0,
+          "pair": [
+            26,
+            2
+          ]
+        },
+        "single": {
+          "changed": 154,
+          "em": [
+            11,
+            0
+          ],
+          "missing": 0,
+          "pair": [
+            33,
+            0
+          ]
+        },
+        "surface": {
+          "changed": 104,
+          "em": [
+            3,
+            1
+          ],
+          "missing": 0,
+          "pair": [
+            3,
+            2
+          ]
+        }
+      },
+      "Qwen3.5-9B": {
+        "blind": {
+          "changed": 152,
+          "em": [
+            28,
+            0
+          ],
+          "missing": 0,
+          "pair": [
+            47,
+            1
+          ]
+        },
+        "concat": {
+          "changed": 149,
+          "em": [
+            17,
+            2
+          ],
+          "missing": 0,
+          "pair": [
+            25,
+            4
+          ]
+        },
+        "delayed": {
+          "changed": 152,
+          "em": [
+            28,
+            0
+          ],
+          "missing": 3,
+          "pair": [
+            46,
+            1
+          ]
+        },
+        "early": {
+          "changed": 0,
+          "em": [
+            0,
+            0
+          ],
+          "missing": 0,
+          "pair": [
+            0,
+            0
+          ]
+        },
+        "shuffled": {
+          "changed": 99,
+          "em": [
+            20,
+            1
+          ],
+          "missing": 0,
+          "pair": [
+            30,
+            2
+          ]
+        },
+        "single": {
+          "changed": 163,
+          "em": [
+            26,
+            0
+          ],
+          "missing": 0,
+          "pair": [
+            44,
+            1
+          ]
+        },
+        "surface": {
+          "changed": 115,
+          "em": [
+            12,
+            3
+          ],
+          "missing": 0,
+          "pair": [
+            15,
+            2
+          ]
+        }
+      },
+      "gemma-4-E4B-it": {
+        "blind": {
+          "changed": 123,
+          "em": [
+            11,
+            0
+          ],
+          "missing": 0,
+          "pair": [
+            36,
+            2
+          ]
+        },
+        "concat": {
+          "changed": 156,
+          "em": [
+            10,
+            1
+          ],
+          "missing": 0,
+          "pair": [
+            22,
+            10
+          ]
+        },
+        "delayed": {
+          "changed": 145,
+          "em": [
+            12,
+            0
+          ],
+          "missing": 0,
+          "pair": [
+            35,
+            2
+          ]
+        },
+        "early": {
+          "changed": 0,
+          "em": [
+            0,
+            0
+          ],
+          "missing": 0,
+          "pair": [
+            0,
+            0
+          ]
+        },
+        "shuffled": {
+          "changed": 82,
+          "em": [
+            2,
+            1
+          ],
+          "missing": 0,
+          "pair": [
+            29,
+            2
+          ]
+        },
+        "single": {
+          "changed": 163,
+          "em": [
+            12,
+            0
+          ],
+          "missing": 0,
+          "pair": [
+            35,
+            1
+          ]
+        },
+        "surface": {
+          "changed": 119,
+          "em": [
+            5,
+            0
+          ],
+          "missing": 0,
+          "pair": [
+            9,
+            1
+          ]
+        }
+      }
+    },
+    "effects": {
+      "Qwen3.5-27B": {
+        "blind": {
+          "em": [
+            11.979166666666668,
+            6.451612903225806,
+            18.07909604519774
+          ],
+          "f1": [
+            12.953392094017094,
+            6.880313765182187,
+            19.444444444444446
+          ],
+          "pair": [
+            26.5625,
+            19.339622641509436,
+            34.44444444444444
+          ]
+        },
+        "concat": {
+          "em": [
+            6.770833333333333,
+            1.5625,
+            12.359550561797752
+          ],
+          "f1": [
+            6.3825454059829045,
+            0.923086633883484,
+            12.242456937691744
+          ],
+          "pair": [
+            15.104166666666666,
+            8.91089108910891,
+            21.910112359550563
+          ]
+        },
+        "delayed": {
+          "em": [
+            11.979166666666668,
+            5.82010582010582,
+            18.617021276595743
+          ],
+          "f1": [
+            13.297063179875678,
+            6.794800049197034,
+            20.199154523144173
+          ],
+          "pair": [
+            27.604166666666668,
+            20.098039215686274,
+            35.67567567567568
+          ]
+        },
+        "shuffled": {
+          "em": [
+            2.083333333333333,
+            -1.4563106796116505,
+            5.729166666666666
+          ],
+          "f1": [
+            1.764181998556999,
+            -1.680417687349993,
+            5.367276639210657
+          ],
+          "pair": [
+            7.8125,
+            3.5175879396984926,
+            12.698412698412698
+          ]
+        },
+        "single": {
+          "em": [
+            12.5,
+            6.666666666666667,
+            18.88888888888889
+          ],
+          "f1": [
+            13.756343482905983,
+            7.658936049095623,
+            20.425838946000237
+          ],
+          "pair": [
+            26.5625,
+            19.19631583694084,
+            34.48275862068966
+          ]
+        },
+        "surface": {
+          "em": [
+            5.729166666666666,
+            2.6178010471204187,
+            9.405940594059405
+          ],
+          "f1": [
+            4.595257173382173,
+            1.1419660261765525,
+            8.485423605384337
+          ],
+          "pair": [
+            6.25,
+            2.4154589371980677,
+            10.526315789473683
+          ]
+        }
+      },
+      "Qwen3.5-2B": {
+        "blind": {
+          "em": [
+            2.604166666666667,
+            0.5405405405405406,
+            5.0
+          ],
+          "f1": [
+            3.51243894993895,
+            1.1910157749838657,
+            6.122589626685372
+          ],
+          "pair": [
+            7.8125,
+            3.9408866995073892,
+            12.041884816753926
+          ]
+        },
+        "concat": {
+          "em": [
+            1.0416666666666665,
+            -1.7241379310344827,
+            3.932584269662921
+          ],
+          "f1": [
+            1.334273705732216,
+            -1.9344824687947542,
+            4.583778522742383
+          ],
+          "pair": [
+            -4.6875,
+            -10.471204188481675,
+            0.5405405405405406
+          ]
+        },
+        "delayed": {
+          "em": [
+            1.5625,
+            -1.06951871657754,
+            4.324324324324325
+          ],
+          "f1": [
+            2.0188492063492065,
+            -0.849974398361495,
+            4.96995079161318
+          ],
+          "pair": [
+            7.291666666666667,
+            3.5532994923857872,
+            11.398963730569948
+          ]
+        },
+        "shuffled": {
+          "em": [
+            2.083333333333333,
+            0.4975124378109453,
+            4.232804232804233
+          ],
+          "f1": [
+            1.9829210607940444,
+            -0.02983242788220132,
+            4.292017502881299
+          ],
+          "pair": [
+            5.729166666666666,
+            2.2346368715083798,
+            9.523809523809524
+          ]
+        },
+        "single": {
+          "em": [
+            2.083333333333333,
+            0.0,
+            4.6875
+          ],
+          "f1": [
+            3.3437881562881557,
+            0.736613490041481,
+            6.143675529996774
+          ],
+          "pair": [
+            6.770833333333333,
+            2.5906735751295336,
+            11.219512195121952
+          ]
+        },
+        "surface": {
+          "em": [
+            0.0,
+            -2.094240837696335,
+            2.1164021164021163
+          ],
+          "f1": [
+            -0.11752136752136748,
+            -2.6400229193525284,
+            2.3447244495354473
+          ],
+          "pair": [
+            2.083333333333333,
+            -1.06951871657754,
+            5.3661159192237236
+          ]
+        }
+      },
+      "Qwen3.5-4B": {
+        "blind": {
+          "em": [
+            6.770833333333333,
+            3.4653465346534658,
+            10.714285714285714
+          ],
+          "f1": [
+            7.385912698412699,
+            3.6951054842116298,
+            11.629639804639808
+          ],
+          "pair": [
+            17.708333333333336,
+            12.037037037037036,
+            24.083769633507853
+          ]
+        },
+        "concat": {
+          "em": [
+            3.125,
+            0.5102040816326531,
+            6.25
+          ],
+          "f1": [
+            4.380350930694859,
+            1.2391885840766252,
+            7.920868159663776
+          ],
+          "pair": [
+            5.729166666666666,
+            1.0752688172043012,
+            10.614525139664805
+          ]
+        },
+        "delayed": {
+          "em": [
+            6.770833333333333,
+            3.4653465346534658,
+            10.714285714285714
+          ],
+          "f1": [
+            7.743055555555555,
+            4.064585660134701,
+            11.996240878060265
+          ],
+          "pair": [
+            17.1875,
+            11.578947368421053,
+            23.463687150837988
+          ]
+        },
+        "shuffled": {
+          "em": [
+            6.25,
+            3.061224489795918,
+            10.05586592178771
+          ],
+          "f1": [
+            7.447916666666667,
+            3.9850872634359704,
+            11.530080790650251
+          ],
+          "pair": [
+            12.5,
+            7.462686567164178,
+            18.181818181818183
+          ]
+        },
+        "single": {
+          "em": [
+            5.729166666666666,
+            2.6595744680851063,
+            9.340659340659341
+          ],
+          "f1": [
+            7.118055555555555,
+            3.647454339674805,
+            11.128754906980712
+          ],
+          "pair": [
+            17.1875,
+            11.76470588235294,
+            23.243243243243246
+          ]
+        },
+        "surface": {
+          "em": [
+            1.0416666666666665,
+            -1.0050251256281406,
+            3.225806451612903
+          ],
+          "f1": [
+            0.2083333333333333,
+            -2.5904811250925235,
+            3.074495892457061
+          ],
+          "pair": [
+            0.5208333333333333,
+            -1.639344262295082,
+            2.8735632183908044
+          ]
+        }
+      },
+      "Qwen3.5-9B": {
+        "blind": {
+          "em": [
+            14.583333333333334,
+            9.787118408880668,
+            20.0
+          ],
+          "f1": [
+            15.01068376068376,
+            9.814178928090897,
+            20.79088687633495
+          ],
+          "pair": [
+            23.958333333333336,
+            17.67676767676768,
+            30.89005235602094
+          ]
+        },
+        "concat": {
+          "em": [
+            7.8125,
+            3.723404255319149,
+            12.290502793296088
+          ],
+          "f1": [
+            6.970009157509156,
+            2.472620318591077,
+            11.764249276029386
+          ],
+          "pair": [
+            10.9375,
+            5.825242718446602,
+            16.417910447761194
+          ]
+        },
+        "delayed": {
+          "em": [
+            14.583333333333334,
+            9.787118408880668,
+            20.0
+          ],
+          "f1": [
+            15.097489316239315,
+            9.858086123314548,
+            20.873465938987344
+          ],
+          "pair": [
+            23.4375,
+            17.22488038277512,
+            30.270270270270274
+          ]
+        },
+        "shuffled": {
+          "em": [
+            9.895833333333332,
+            5.58659217877095,
+            14.606741573033707
+          ],
+          "f1": [
+            10.63816391941392,
+            6.265636104517082,
+            15.425066027934403
+          ],
+          "pair": [
+            14.583333333333334,
+            9.333160621761659,
+            20.408163265306122
+          ]
+        },
+        "single": {
+          "em": [
+            13.541666666666666,
+            8.919955375819272,
+            18.75
+          ],
+          "f1": [
+            14.288194444444443,
+            9.361079407201874,
+            19.78144652218881
+          ],
+          "pair": [
+            22.395833333333336,
+            16.326262083780883,
+            29.120879120879124
+          ]
+        },
+        "surface": {
+          "em": [
+            4.6875,
+            1.0,
+            8.791208791208792
+          ],
+          "f1": [
+            3.3547528860028852,
+            -1.1350799160275884,
+            8.029551503679588
+          ],
+          "pair": [
+            6.770833333333333,
+            2.7472527472527473,
+            11.170212765957446
+          ]
+        }
+      },
+      "gemma-4-E4B-it": {
+        "blind": {
+          "em": [
+            5.729166666666666,
+            2.659222672520547,
+            9.340659340659341
+          ],
+          "f1": [
+            6.701388888888888,
+            3.317230273752013,
+            10.64240056818182
+          ],
+          "pair": [
+            17.708333333333336,
+            11.891891891891893,
+            24.210526315789473
+          ]
+        },
+        "concat": {
+          "em": [
+            4.6875,
+            1.5625,
+            8.24742268041237
+          ],
+          "f1": [
+            5.564236111111112,
+            2.0199143566444295,
+            9.499133172450142
+          ],
+          "pair": [
+            6.25,
+            0.5262468999724446,
+            12.18274111675127
+          ]
+        },
+        "delayed": {
+          "em": [
+            6.25,
+            3.076923076923077,
+            10.052910052910052
+          ],
+          "f1": [
+            7.222222222222223,
+            3.7894736842105265,
+            11.215277777777777
+          ],
+          "pair": [
+            17.1875,
+            11.428571428571429,
+            23.618090452261306
+          ]
+        },
+        "shuffled": {
+          "em": [
+            0.5208333333333333,
+            -1.098901098901099,
+            2.380952380952381
+          ],
+          "f1": [
+            1.2847222222222223,
+            -0.7446808510638298,
+            3.5555555555555554
+          ],
+          "pair": [
+            14.0625,
+            8.737864077669903,
+            20.0
+          ]
+        },
+        "single": {
+          "em": [
+            6.25,
+            3.076923076923077,
+            10.052910052910052
+          ],
+          "f1": [
+            7.239583333333334,
+            3.7820340501792113,
+            11.243250245063717
+          ],
+          "pair": [
+            17.708333333333336,
+            12.093023255813954,
+            24.06417112299465
+          ]
+        },
+        "surface": {
+          "em": [
+            2.604166666666667,
+            0.5291005291005291,
+            5.1020408163265305
+          ],
+          "f1": [
+            2.067550505050505,
+            -0.6187580382188824,
+            5.059848484848486
+          ],
+          "pair": [
+            4.166666666666666,
+            1.0752688172043012,
+            7.608695652173914
+          ]
+        }
+      },
+      "small": {
+        "blind": {
+          "em": [
+            7.421875,
+            5.1767676767676765,
+            9.972677595628415
+          ],
+          "f1": [
+            8.152606074481074,
+            5.723120538751889,
+            10.891317700156986
+          ],
+          "pair": [
+            16.796875,
+            12.427686202686209,
+            21.683708704476267
+          ]
+        },
+        "concat": {
+          "em": [
+            4.166666666666666,
+            2.0053475935828877,
+            6.532663316582915
+          ],
+          "f1": [
+            4.562217476261835,
+            2.2133577143353933,
+            7.126645881870726
+          ],
+          "pair": [
+            4.557291666666666,
+            0.3712414036970202,
+            8.891752577319588
+          ]
+        },
+        "delayed": {
+          "em": [
+            7.291666666666667,
+            5.078125,
+            9.811827956989246
+          ],
+          "f1": [
+            8.020404075091575,
+            5.641367548477503,
+            10.703710042234633
+          ],
+          "pair": [
+            16.276041666666664,
+            11.934673366834172,
+            21.089385474860336
+          ]
+        },
+        "shuffled": {
+          "em": [
+            4.6875,
+            2.8795811518324608,
+            6.701030927835052
+          ],
+          "f1": [
+            5.338430967274213,
+            3.3735221892997145,
+            7.53190725506309
+          ],
+          "pair": [
+            11.71875,
+            8.068783068783068,
+            15.81081081081081
+          ]
+        },
+        "single": {
+          "em": [
+            6.901041666666667,
+            4.671717171717172,
+            9.444444444444445
+          ],
+          "f1": [
+            7.997405372405372,
+            5.611127011533359,
+            10.711114970541791
+          ],
+          "pair": [
+            16.015625,
+            11.616161616161616,
+            20.8994708994709
+          ]
+        },
+        "surface": {
+          "em": [
+            2.083333333333333,
+            0.5291005291005291,
+            3.826530612244898
+          ],
+          "f1": [
+            1.3782788392163394,
+            -0.6976822910195037,
+            3.4472470223229563
+          ],
+          "pair": [
+            3.3854166666666665,
+            1.3089005235602094,
+            5.612244897959184
+          ]
+        }
+      },
+      "small_vs_large": {
+        "blind": {
+          "em": [
+            -0.26041666666666663,
+            -4.568527918781726,
+            3.8860823258491695
+          ],
+          "f1": [
+            -0.9013451662289421,
+            -5.537940081274926,
+            3.547838833605879
+          ],
+          "pair": [
+            16.015625,
+            11.353197159065727,
+            21.102150537634408
+          ]
+        },
+        "concat": {
+          "em": [
+            -5.46875,
+            -10.175879396984925,
+            -1.0752688172043012
+          ],
+          "f1": [
+            -7.47219185426313,
+            -12.492967600012193,
+            -2.7817226068609835
+          ],
+          "pair": [
+            4.557291666666666,
+            0.3712414036970202,
+            8.891752577319588
+          ]
+        },
+        "delayed": {
+          "em": [
+            -0.26041666666666663,
+            -4.817708333333334,
+            4.0
+          ],
+          "f1": [
+            -0.5576740803703565,
+            -5.4161179067002765,
+            4.031435306615688
+          ],
+          "pair": [
+            17.057291666666664,
+            12.331761778979052,
+            22.20744680851064
+          ]
+        },
+        "early": {
+          "em": [
+            -12.239583333333332,
+            -17.5531914893617,
+            -7.5
+          ],
+          "f1": [
+            -13.854737260246036,
+            -19.455918447389102,
+            -8.817432900254108
+          ],
+          "pair": [
+            -10.546875,
+            -15.657894736842104,
+            -5.958534090358819
+          ]
+        },
+        "shuffled": {
+          "em": [
+            -10.15625,
+            -15.159574468085108,
+            -5.670103092783505
+          ],
+          "f1": [
+            -12.090555261689039,
+            -17.375870682067383,
+            -7.292516934154625
+          ],
+          "pair": [
+            -2.734375,
+            -7.323341170323928,
+            1.7413658451926457
+          ]
+        },
+        "single": {
+          "em": [
+            0.26041666666666663,
+            -4.166666666666666,
+            4.425837320574163
+          ],
+          "f1": [
+            -0.09839377734005376,
+            -4.58928109758129,
+            4.242743656835994
+          ],
+          "pair": [
+            16.015625,
+            11.616161616161616,
+            20.8994708994709
+          ]
+        },
+        "surface": {
+          "em": [
+            -6.510416666666667,
+            -11.363636363636363,
+            -2.072538860103627
+          ],
+          "f1": [
+            -9.259480086863862,
+            -14.469994494624997,
+            -4.458273909352589
+          ],
+          "pair": [
+            -4.296875,
+            -9.735576923076923,
+            0.8064516129032258
+          ]
+        }
+      }
+    },
+    "first": 176,
+    "n": 192,
+    "registration": "56645e991229c4fbc5bafcd9d954e691f78edcca64906caa6495ae8b29c424c1",
+    "scorer": "0cdc929c43f884b38f52340988ac13a89795f1be7e33ffdbe6f08ac853b30fea",
+    "scores": {
+      "Qwen3.5-27B": {
+        "blind": {
+          "em": 9.375,
+          "f1": 12.978670634920633,
+          "pair": 8.333333333333332
+        },
+        "concat": {
+          "em": 14.583333333333334,
+          "f1": 19.549517322954824,
+          "pair": 19.791666666666664
+        },
+        "delayed": {
+          "em": 9.375,
+          "f1": 12.634999549062051,
+          "pair": 7.291666666666667
+        },
+        "early": {
+          "em": 21.354166666666664,
+          "f1": 25.932062728937733,
+          "pair": 34.89583333333333
+        },
+        "shuffled": {
+          "em": 19.270833333333336,
+          "f1": 24.16788073038073,
+          "pair": 27.083333333333332
+        },
+        "single": {
+          "em": 8.854166666666668,
+          "f1": 12.175719246031747,
+          "pair": 8.333333333333332
+        },
+        "surface": {
+          "em": 15.625,
+          "f1": 21.336805555555554,
+          "pair": 28.645833333333332
+        }
+      },
+      "Qwen3.5-2B": {
+        "blind": {
+          "em": 1.0416666666666665,
+          "f1": 2.309230051165535,
+          "pair": 7.291666666666667
+        },
+        "concat": {
+          "em": 2.604166666666667,
+          "f1": 4.487395295372268,
+          "pair": 19.791666666666664
+        },
+        "delayed": {
+          "em": 2.083333333333333,
+          "f1": 3.8028197947552784,
+          "pair": 7.8125
+        },
+        "early": {
+          "em": 3.6458333333333335,
+          "f1": 5.8216690011044845,
+          "pair": 15.104166666666666
+        },
+        "shuffled": {
+          "em": 1.5625,
+          "f1": 3.8387479403104408,
+          "pair": 9.375
+        },
+        "single": {
+          "em": 1.5625,
+          "f1": 2.4778808448163288,
+          "pair": 8.333333333333332
+        },
+        "surface": {
+          "em": 3.6458333333333335,
+          "f1": 5.9391903686258525,
+          "pair": 13.020833333333334
+        }
+      },
+      "Qwen3.5-4B": {
+        "blind": {
+          "em": 2.083333333333333,
+          "f1": 5.071195144724556,
+          "pair": 7.8125
+        },
+        "concat": {
+          "em": 5.729166666666666,
+          "f1": 8.076756912442397,
+          "pair": 19.791666666666664
+        },
+        "delayed": {
+          "em": 2.083333333333333,
+          "f1": 4.7140522875816995,
+          "pair": 8.333333333333332
+        },
+        "early": {
+          "em": 8.854166666666668,
+          "f1": 12.457107843137255,
+          "pair": 25.520833333333332
+        },
+        "shuffled": {
+          "em": 2.604166666666667,
+          "f1": 5.009191176470588,
+          "pair": 13.020833333333334
+        },
+        "single": {
+          "em": 3.125,
+          "f1": 5.3390522875816995,
+          "pair": 8.333333333333332
+        },
+        "surface": {
+          "em": 7.8125,
+          "f1": 12.248774509803921,
+          "pair": 25.0
+        }
+      },
+      "Qwen3.5-9B": {
+        "blind": {
+          "em": 2.604166666666667,
+          "f1": 5.4538690476190474,
+          "pair": 6.770833333333333
+        },
+        "concat": {
+          "em": 9.375,
+          "f1": 13.494543650793652,
+          "pair": 19.791666666666664
+        },
+        "delayed": {
+          "em": 2.604166666666667,
+          "f1": 5.367063492063492,
+          "pair": 7.291666666666667
+        },
+        "early": {
+          "em": 17.1875,
+          "f1": 20.46455280830281,
+          "pair": 30.729166666666668
+        },
+        "shuffled": {
+          "em": 7.291666666666667,
+          "f1": 9.82638888888889,
+          "pair": 16.145833333333336
+        },
+        "single": {
+          "em": 3.6458333333333335,
+          "f1": 6.176358363858364,
+          "pair": 8.333333333333332
+        },
+        "surface": {
+          "em": 12.5,
+          "f1": 17.10979992229992,
+          "pair": 23.958333333333336
+        }
+      },
+      "gemma-4-E4B-it": {
+        "blind": {
+          "em": 1.0416666666666665,
+          "f1": 2.864583333333333,
+          "pair": 8.333333333333332
+        },
+        "concat": {
+          "em": 2.083333333333333,
+          "f1": 4.001736111111111,
+          "pair": 19.791666666666664
+        },
+        "delayed": {
+          "em": 0.5208333333333333,
+          "f1": 2.34375,
+          "pair": 8.854166666666668
+        },
+        "early": {
+          "em": 6.770833333333333,
+          "f1": 9.565972222222223,
+          "pair": 26.041666666666668
+        },
+        "shuffled": {
+          "em": 6.25,
+          "f1": 8.28125,
+          "pair": 11.979166666666668
+        },
+        "single": {
+          "em": 0.5208333333333333,
+          "f1": 2.326388888888889,
+          "pair": 8.333333333333332
+        },
+        "surface": {
+          "em": 4.166666666666666,
+          "f1": 7.498421717171717,
+          "pair": 21.875
+        }
+      },
+      "small": {
+        "blind": {
+          "em": 1.6927083333333333,
+          "f1": 3.9247193942106176,
+          "pair": 7.552083333333333
+        },
+        "concat": {
+          "em": 4.947916666666666,
+          "f1": 7.515107992429858,
+          "pair": 19.791666666666664
+        },
+        "delayed": {
+          "em": 1.8229166666666667,
+          "f1": 4.056921393600118,
+          "pair": 8.072916666666668
+        },
+        "early": {
+          "em": 9.114583333333332,
+          "f1": 12.077325468691692,
+          "pair": 24.348958333333336
+        },
+        "shuffled": {
+          "em": 4.427083333333334,
+          "f1": 6.738894501417479,
+          "pair": 12.630208333333334
+        },
+        "single": {
+          "em": 2.213541666666667,
+          "f1": 4.07992009628632,
+          "pair": 8.333333333333332
+        },
+        "surface": {
+          "em": 7.03125,
+          "f1": 10.699046629475355,
+          "pair": 20.963541666666664
+        }
+      }
+    },
+    "sources": {
+      "Qwen3.5-27B": "63b5fa1e49c9c543b41acc3ba067d80e0e97ebef5fbff1ad0a2689311214565e",
+      "Qwen3.5-2B": "4b573b41e3b2fe28a5660518ba2c0883d794fb39a091529aa9f8257ae13dde31",
+      "Qwen3.5-4B": "2bc0c9f99f9af54f0b75b8bb61f099f67baed1659e97548f7f0e7d13bfaea1d6",
+      "Qwen3.5-9B": "ce979a6603ede33f04a0b7850e5f1ca946bb43e6d01a6a21fa8e35fe81962036",
+      "gemma-4-E4B-it": "525b0760746defb0b5189e66bf2cc348fd19b45394cd094690521e6f0a9b902a"
+    },
+    "usage": {
+      "Qwen3.5-27B": {
+        "blind": {
+          "generated": 2254,
+          "input": 28941,
+          "invalid": 0,
+          "logical": 192
+        },
+        "delayed": {
+          "generated": 2546,
+          "input": 56120,
+          "invalid": 0,
+          "logical": 192
+        },
+        "early": {
+          "generated": 2030,
+          "input": 56120,
+          "invalid": 0,
+          "logical": 192
+        },
+        "pairs": {
+          "generated": 5502,
+          "input": 341774,
+          "invalid": 0,
+          "logical": 796
+        },
+        "shuffled": {
+          "generated": 2068,
+          "input": 56120,
+          "invalid": 0,
+          "logical": 192
+        }
+      },
+      "Qwen3.5-2B": {
+        "blind": {
+          "generated": 2818,
+          "input": 28941,
+          "invalid": 0,
+          "logical": 192
+        },
+        "delayed": {
+          "generated": 2456,
+          "input": 56120,
+          "invalid": 0,
+          "logical": 192
+        },
+        "early": {
+          "generated": 2616,
+          "input": 56120,
+          "invalid": 0,
+          "logical": 192
+        },
+        "pairs": {
+          "generated": 9253,
+          "input": 327474,
+          "invalid": 0,
+          "logical": 768
+        },
+        "shuffled": {
+          "generated": 2714,
+          "input": 56120,
+          "invalid": 0,
+          "logical": 192
+        }
+      },
+      "Qwen3.5-4B": {
+        "blind": {
+          "generated": 2945,
+          "input": 28941,
+          "invalid": 5,
+          "logical": 192
+        },
+        "delayed": {
+          "generated": 2425,
+          "input": 56120,
+          "invalid": 0,
+          "logical": 192
+        },
+        "early": {
+          "generated": 2406,
+          "input": 56120,
+          "invalid": 0,
+          "logical": 192
+        },
+        "pairs": {
+          "generated": 7440,
+          "input": 336657,
+          "invalid": 3,
+          "logical": 782
+        },
+        "shuffled": {
+          "generated": 2534,
+          "input": 56120,
+          "invalid": 0,
+          "logical": 192
+        }
+      },
+      "Qwen3.5-9B": {
+        "blind": {
+          "generated": 2970,
+          "input": 28941,
+          "invalid": 0,
+          "logical": 192
+        },
+        "delayed": {
+          "generated": 3231,
+          "input": 56120,
+          "invalid": 3,
+          "logical": 192
+        },
+        "early": {
+          "generated": 2141,
+          "input": 56120,
+          "invalid": 0,
+          "logical": 192
+        },
+        "pairs": {
+          "generated": 5706,
+          "input": 335968,
+          "invalid": 3,
+          "logical": 789
+        },
+        "shuffled": {
+          "generated": 2446,
+          "input": 56120,
+          "invalid": 0,
+          "logical": 192
+        }
+      },
+      "gemma-4-E4B-it": {
+        "blind": {
+          "generated": 2627,
+          "input": 28529,
+          "invalid": 0,
+          "logical": 192
+        },
+        "delayed": {
+          "generated": 2330,
+          "input": 55092,
+          "invalid": 0,
+          "logical": 192
+        },
+        "early": {
+          "generated": 2050,
+          "input": 55092,
+          "invalid": 0,
+          "logical": 192
+        },
+        "pairs": {
+          "generated": 5371,
+          "input": 331111,
+          "invalid": 1,
+          "logical": 801
+        },
+        "shuffled": {
+          "generated": 2079,
+          "input": 55092,
+          "invalid": 0,
+          "logical": 192
+        }
+      }
+    }
+  }
+}

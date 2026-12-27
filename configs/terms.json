@@ -1,0 +1,41 @@
+{
+  "models": {
+    "gemma4": "google/gemma-3-4b-it",
+    "qwen9": "qwen/qwen3.5-9b",
+    "gemma12": "google/gemma-3-12b-it",
+    "llama70": "meta-llama/llama-3.3-70b-instruct",
+    "qwen72": "qwen/qwen-2.5-72b-instruct"
+  },
+  "teacher": "deepseek/deepseek-v4.1-flash-1214",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "steps": 5,
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 42,
+    "confidence": "0.95"
+  },
+  "pilot": {
+    "train": 4,
+    "validation": 2,
+    "application": 2,
+    "steps": 1,
+    "inner_validation": 1,
+    "aflow_steps": 1
+  },
+  "small": [
+    "gemma4",
+    "qwen9",
+    "gemma12"
+  ],
+  "large": [
+    "llama70",
+    "qwen72"
+  ],
+  "primary": "gemma4",
+  "inner_validation": 16,
+  "aflow_steps": 3
+}

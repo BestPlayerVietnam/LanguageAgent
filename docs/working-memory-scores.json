@@ -1,0 +1,5249 @@
+{
+  "diagnostics": {
+    "models": {
+      "Qwen3.5-27B": {
+        "audit": {
+          "answers": "7601a47063caa885d1ddcf8eb2ea1ab727ce3eb5cda0ede8d4fd64441b8bbabe",
+          "budgets": {
+            "adaptive": {
+              "calls": 2900,
+              "output": 28759,
+              "prompt": 1441397
+            },
+            "direct": {
+              "calls": 1450,
+              "output": 12487,
+              "prompt": 538766
+            },
+            "fixed": {
+              "calls": 2900,
+              "output": 27699,
+              "prompt": 1441397
+            },
+            "full": {
+              "calls": 2175,
+              "output": 27620,
+              "prompt": 1003494
+            },
+            "goal": {
+              "calls": 2175,
+              "output": 27791,
+              "prompt": 1003494
+            },
+            "hidden": {
+              "calls": 2175,
+              "output": 25989,
+              "prompt": 1003494
+            },
+            "notes": {
+              "calls": 2175,
+              "invalid": 564,
+              "output": 80506,
+              "prompt": 980294
+            },
+            "object": {
+              "calls": 2175,
+              "output": 26119,
+              "prompt": 1003494
+            },
+            "retry": {
+              "calls": 2175,
+              "output": 17280,
+              "prompt": 981744
+            },
+            "silent": {
+              "calls": 2175,
+              "output": 25894,
+              "prompt": 1003494
+            },
+            "unlabelled": {
+              "calls": 2175,
+              "output": 27482,
+              "prompt": 1003494
+            }
+          },
+          "checkpoints": [
+            "8834f747742984c61df87ffedb8f9b35ec515e541c11e09f930d5efd5de3d167",
+            "a26efeeae2ab53e91541d8b14bb04be535fca6aacd1bf050e728cb2a0830bc50",
+            "2eb0fed867003e8ae98080f8b7c8a67f1f3070e985c5edb17249b2e5a8cb908b",
+            "459e4bfd68eef7ed6115b87c6135820fdad0e2300bccbfe26a094a5d4c579429",
+            "18704d6fb0e40fc0aa2b936751b252df3d8fb587f94e04088633b6cbabedf733",
+            "b2a328297e762663c02828fdb3cd53c44f9563777a1e0957ffca2b7826cf78cc",
+            "6b2bfee3435513ed89aacd7c57383bb6e16d69771abb0413ca20213ca3282f69",
+            "b17f4801a5fbc311cacda23745bc0ca83c10fb469ab112fe0f843d9ec5ea1b82",
+            "b11d4018063320bab42a3ededec5920a709ce1ad5b0bf793b0ad7fd87f23085f",
+            "69ce5de0426f0f3dc23d3f8230793a6c9dd31d31125a7af06e0223121bbf4082",
+            "92acdd425e1a470ca4986ce3338cd12c5287e90d18a2f79f0d0b1045d439164b"
+          ],
+          "code": "39d21f892c4ae9b476ca6b4d3d8d06285a51b3bf6a8a2e5618934581dce04389",
+          "totals": {
+            "active": 725,
+            "invalid": 564,
+            "matched": 725,
+            "notes_missing": 565,
+            "physical": 9585
+          }
+        },
+        "notes": {
+          "completed": {
+            "difference_pp": 0.625,
+            "full": 48,
+            "n": 160,
+            "notes": 47
+          },
+          "lower_if_missing_notes_succeed_pp": -58.34482758620689,
+          "missing_notes": {
+            "difference_pp": 0.5309734513274336,
+            "full": 141,
+            "n": 565,
+            "notes": 138
+          },
+          "other": {
+            "difference_pp": 0.5309734513274336,
+            "full": 141,
+            "n": 565,
+            "notes": 138
+          }
+        },
+        "overflow_lengths": [
+          99
+        ]
+      },
+      "Qwen3.5-2B": {
+        "audit": {
+          "answers": "226f4da2a616a5a58566bc40eabb875b11013a6adea45cfe338f9aebe7d5976e",
+          "budgets": {
+            "adaptive": {
+              "calls": 2897,
+              "invalid": 3,
+              "output": 39171,
+              "prompt": 1407857
+            },
+            "direct": {
+              "calls": 1449,
+              "invalid": 1,
+              "output": 18002,
+              "prompt": 527703
+            },
+            "fixed": {
+              "calls": 2897,
+              "invalid": 3,
+              "output": 39178,
+              "prompt": 1407857
+            },
+            "full": {
+              "calls": 2173,
+              "invalid": 3,
+              "output": 37556,
+              "prompt": 981174
+            },
+            "goal": {
+              "calls": 2173,
+              "invalid": 3,
+              "output": 37735,
+              "prompt": 981174
+            },
+            "hidden": {
+              "calls": 2173,
+              "invalid": 3,
+              "output": 37957,
+              "prompt": 981174
+            },
+            "notes": {
+              "calls": 2173,
+              "invalid": 185,
+              "output": 71291,
+              "prompt": 958006
+            },
+            "object": {
+              "calls": 2173,
+              "invalid": 3,
+              "output": 37934,
+              "prompt": 981174
+            },
+            "retry": {
+              "calls": 2173,
+              "invalid": 1,
+              "output": 24064,
+              "prompt": 959454
+            },
+            "silent": {
+              "calls": 2173,
+              "invalid": 3,
+              "output": 37930,
+              "prompt": 981174
+            },
+            "unlabelled": {
+              "calls": 2173,
+              "invalid": 3,
+              "output": 37662,
+              "prompt": 981174
+            }
+          },
+          "checkpoints": [
+            "922fc02990e7ebbfcb5854a0ec58f07335964d3a3b920bea1516ce156f9078a5",
+            "7f522b3060dbb4b0f54b3ab283ea91718861be81c16536277b4bfb53c7433f91",
+            "9066c9d66448206e4b8ce8926f4d6aa6fc45fd48cd12a527b361093af241ac3d",
+            "b14dddc59fca348346681194d35f881f6541a166d52b14dbad6e8c85351f6480",
+            "22aa59e99593c019a5e6cdfeb042ab4cab34ef764b97f592c35e83282e0a6374",
+            "92b07fd83084933c933942cde9680feda7e7bfef6237e7fe9a183867399f94e1",
+            "49ae633b7881df6811378fc7185c56c1400ab12168e52facca31e5af4ac982b6",
+            "2b3321d636e7dd310484f29609448ab46cf3c3a8bf8b55a07d27deac587b2207",
+            "7e54b17abccdccb6ca8ca2e9afd442dcf69a0a3e330660c680d7138df0eb53d4",
+            "accfc3d8e7169189aea2124f3c889dfe4d3d8d5285db9ebcccf48e6c7b21690c",
+            "9aab2c581f40773af125c3852ee4f3ed42b066bff863931cc2af596105a5272a"
+          ],
+          "code": "39d21f892c4ae9b476ca6b4d3d8d06285a51b3bf6a8a2e5618934581dce04389",
+          "totals": {
+            "active": 724,
+            "invalid": 187,
+            "matched": 722,
+            "notes_missing": 184,
+            "physical": 9943
+          }
+        },
+        "notes": {
+          "completed": {
+            "difference_pp": 1.1152416356877324,
+            "full": 25,
+            "n": 538,
+            "notes": 19
+          },
+          "lower_if_missing_notes_succeed_pp": -23.724137931034484,
+          "missing_notes": {
+            "difference_pp": 0.5434782608695652,
+            "full": 6,
+            "n": 184,
+            "notes": 5
+          },
+          "other": {
+            "difference_pp": 0.53475935828877,
+            "full": 6,
+            "n": 187,
+            "notes": 5
+          }
+        },
+        "overflow_lengths": []
+      },
+      "Qwen3.5-4B": {
+        "audit": {
+          "answers": "3e979ff6a34bc769e9d177b5665307bec74dee138c008b2315fd6a7e4dde9ec8",
+          "budgets": {
+            "adaptive": {
+              "calls": 2894,
+              "invalid": 5,
+              "output": 33269,
+              "prompt": 1405013
+            },
+            "direct": {
+              "calls": 1448,
+              "invalid": 2,
+              "output": 15011,
+              "prompt": 526872
+            },
+            "fixed": {
+              "calls": 2894,
+              "invalid": 3,
+              "output": 33066,
+              "prompt": 1405013
+            },
+            "full": {
+              "calls": 2171,
+              "invalid": 4,
+              "output": 31781,
+              "prompt": 979318
+            },
+            "goal": {
+              "calls": 2171,
+              "invalid": 5,
+              "output": 31844,
+              "prompt": 979318
+            },
+            "hidden": {
+              "calls": 2171,
+              "invalid": 2,
+              "output": 31723,
+              "prompt": 979318
+            },
+            "notes": {
+              "calls": 2171,
+              "invalid": 597,
+              "output": 82338,
+              "prompt": 956182
+            },
+            "object": {
+              "calls": 2171,
+              "invalid": 2,
+              "output": 31618,
+              "prompt": 979318
+            },
+            "retry": {
+              "calls": 2171,
+              "invalid": 2,
+              "output": 20374,
+              "prompt": 957628
+            },
+            "silent": {
+              "calls": 2171,
+              "invalid": 2,
+              "output": 31740,
+              "prompt": 979318
+            },
+            "unlabelled": {
+              "calls": 2171,
+              "invalid": 2,
+              "output": 31718,
+              "prompt": 979318
+            }
+          },
+          "checkpoints": [
+            "0cdb5473a9433f14c5a443f17cb52c11795d405731415c51e3c31d88f302152a",
+            "447c6239a6d9d0509ecb2d25d86cdb016fa5a339454c3f16aba93372b37eea68",
+            "7da8a5a1cddc8ee3afe2c96b2c5bfeda569739b9148b0e55e5c570e51faf7f9a",
+            "0b5a3843cceacc562fc8504261757697b3ae60ddcdfcfb277e82c6c3cd50aae6",
+            "874311182ae7cb82367b04fd66d0516bb2a08e977f01bb104d43d7da873a7103",
+            "d51b425f62739be8aa9e9119a10d0c8c4e98321e40e8a54a37ffc4631b5910aa",
+            "c1bd9a56a12c05727c427e1de16716b027f29af97a7e65fa735686b142efbe26",
+            "79bdadee2994e66140cea944b4c54bab2fa9f0b64bea056dc94dc3901db62adc",
+            "4be91523211272be17b45c77dbc4d30eab6297995365c212a8328e158a721d05",
+            "6aa360501a910da4b78e3337d77c139ade75b95543d9f6dba6ba6d8e928d37b7",
+            "f89fae18c0e5276c6744319b368dbb8eda23da866db5742c3b2be61acd9b01e5"
+          ],
+          "code": "39d21f892c4ae9b476ca6b4d3d8d06285a51b3bf6a8a2e5618934581dce04389",
+          "totals": {
+            "active": 723,
+            "invalid": 602,
+            "matched": 723,
+            "notes_missing": 595,
+            "physical": 9529
+          }
+        },
+        "notes": {
+          "completed": {
+            "difference_pp": 7.03125,
+            "full": 15,
+            "n": 128,
+            "notes": 6
+          },
+          "lower_if_missing_notes_succeed_pp": -69.93103448275862,
+          "missing_notes": {
+            "difference_pp": 2.1848739495798317,
+            "full": 79,
+            "n": 595,
+            "notes": 66
+          },
+          "other": {
+            "difference_pp": 2.1775544388609713,
+            "full": 79,
+            "n": 597,
+            "notes": 66
+          }
+        },
+        "overflow_lengths": []
+      },
+      "Qwen3.5-9B": {
+        "audit": {
+          "answers": "8462aa582ec868c7f5caeb4692a833b8bb9c89d44c23cd88be1b1b7bd3736679",
+          "budgets": {
+            "adaptive": {
+              "calls": 2900,
+              "invalid": 2,
+              "output": 32018,
+              "prompt": 1415396
+            },
+            "direct": {
+              "calls": 1450,
+              "output": 12601,
+              "prompt": 530099
+            },
+            "fixed": {
+              "calls": 2900,
+              "output": 30239,
+              "prompt": 1415396
+            },
+            "full": {
+              "calls": 2175,
+              "invalid": 2,
+              "output": 30951,
+              "prompt": 986160
+            },
+            "goal": {
+              "calls": 2175,
+              "invalid": 2,
+              "output": 30592,
+              "prompt": 986160
+            },
+            "hidden": {
+              "calls": 2175,
+              "output": 28306,
+              "prompt": 986160
+            },
+            "notes": {
+              "calls": 2175,
+              "invalid": 586,
+              "output": 81184,
+              "prompt": 962960
+            },
+            "object": {
+              "calls": 2175,
+              "output": 28694,
+              "prompt": 986160
+            },
+            "retry": {
+              "calls": 2175,
+              "output": 17634,
+              "prompt": 964410
+            },
+            "silent": {
+              "calls": 2175,
+              "output": 28431,
+              "prompt": 986160
+            },
+            "unlabelled": {
+              "calls": 2175,
+              "invalid": 2,
+              "output": 32094,
+              "prompt": 986160
+            }
+          },
+          "checkpoints": [
+            "0875440b928f20ae1bfa7d2281a546cdb102b29671383d67324219805f608ed4",
+            "6efd8bfab9c56da1a8d9c7d1b2d35c9a95d4083371e07b63b4319e2bc705a24b",
+            "7eefef3dc14e98c22003a1eeb03888d1df5967a68fe285e78bf13391c02b9f24",
+            "fb243cdf491344c6d9ae282f283e2c6b6346ed94715be10dfa1b2cab5f5436ab",
+            "ed38887e45639897ecbb34b8edaaa95f1ce144e62fd00b33e39191179a4bdd0e",
+            "693fc5921896894d06e56de160783ac1151498978fe40ca01be58121f53bf74e",
+            "ec78536fd249ab16630d6814a2d5a0264b2c3dbeaf9a7c554f24b699f44ca0b6",
+            "c79b6d5936a2ad364eabe40d05537f00ae8371a9e70ccc75f64b41cbfefa316d",
+            "76401d201087144ef99b0c6611b56c5b670738fde6623651073cc240be6973fd",
+            "8a994075777f05497be9e032ac8760bb96a1582fd8e3ae7f47498a620493640a",
+            "208df57f6d206f60b3d43c689655cc977c88154f7a3b713ff4ce475306dfeee5"
+          ],
+          "code": "39d21f892c4ae9b476ca6b4d3d8d06285a51b3bf6a8a2e5618934581dce04389",
+          "totals": {
+            "active": 725,
+            "invalid": 592,
+            "matched": 725,
+            "notes_missing": 587,
+            "physical": 9563
+          }
+        },
+        "notes": {
+          "completed": {
+            "difference_pp": 1.4492753623188406,
+            "full": 30,
+            "n": 138,
+            "notes": 28
+          },
+          "lower_if_missing_notes_succeed_pp": -65.93103448275862,
+          "missing_notes": {
+            "difference_pp": -2.555366269165247,
+            "full": 107,
+            "n": 587,
+            "notes": 122
+          },
+          "other": {
+            "difference_pp": -2.555366269165247,
+            "full": 107,
+            "n": 587,
+            "notes": 122
+          }
+        },
+        "overflow_lengths": [
+          97
+        ]
+      },
+      "gemma-4-E4B-it": {
+        "audit": {
+          "answers": "90db5d21acef1411cc04bdd729ed16e6f5474a98baeaf3e61d5adfacfab41c79",
+          "budgets": {
+            "adaptive": {
+              "calls": 2900,
+              "output": 30001,
+              "prompt": 1397355
+            },
+            "direct": {
+              "calls": 1450,
+              "output": 13184,
+              "prompt": 521924
+            },
+            "fixed": {
+              "calls": 2900,
+              "output": 29924,
+              "prompt": 1397355
+            },
+            "full": {
+              "calls": 2175,
+              "output": 28921,
+              "prompt": 975952
+            },
+            "goal": {
+              "calls": 2175,
+              "output": 28564,
+              "prompt": 975952
+            },
+            "hidden": {
+              "calls": 2175,
+              "output": 28654,
+              "prompt": 975952
+            },
+            "notes": {
+              "calls": 2175,
+              "invalid": 124,
+              "output": 64816,
+              "prompt": 953477
+            },
+            "object": {
+              "calls": 2175,
+              "output": 28349,
+              "prompt": 975952
+            },
+            "retry": {
+              "calls": 2175,
+              "output": 18503,
+              "prompt": 952752
+            },
+            "silent": {
+              "calls": 2175,
+              "invalid": 1,
+              "output": 29769,
+              "prompt": 975952
+            },
+            "unlabelled": {
+              "calls": 2175,
+              "output": 28861,
+              "prompt": 975952
+            }
+          },
+          "checkpoints": [
+            "75a330beee9514ab9e7b40b084f11d489e7306431657541aaa448d196955e8ac",
+            "d2859de6bfb77afd7020b5a90570894f62da1e0a27881597471aadc41189dd7f",
+            "d3e03f4a8286b21e1c6ffdd582998c22806b5568ba9f14ce4b0349a2d2d53ec7",
+            "b541970cfacd164931f1029e01c8e5fe503a92f44b7a0f70a9ade30bf58ce3e3",
+            "2eee7936c068c7f4210eeb710a8d68f8e6d05a40f83db0e1d2eba336393968f6",
+            "a0ebdfdc7a962945df90dafe4bc3e5a5ffe662f361efa6b752ca0eaa502c72e6",
+            "71e3d813c034fba496792248ffead94433e269b18fcb8ca89092d2898eae75ea",
+            "26e44feca1a133f8d3d8a04e1f2d146455054a1f812dc3e93a43e09ba7b2cdf3",
+            "d2c73592fa1d8ad8fe8fc1c4b0e9755bc5eea404ae563ebb228fef1f1dbf510e",
+            "00dfb231fc6d923c2d7c10d04e6cea7fbf369026596a189a2607e25aab74ad63",
+            "7c05d3d2d20c9904f85117a326f5cc73deec518ccb1b0ff60b22835063ba5907"
+          ],
+          "code": "39d21f892c4ae9b476ca6b4d3d8d06285a51b3bf6a8a2e5618934581dce04389",
+          "totals": {
+            "active": 725,
+            "invalid": 124,
+            "matched": 725,
+            "notes_missing": 122,
+            "physical": 10028
+          }
+        },
+        "notes": {
+          "completed": {
+            "difference_pp": 3.9800995024875623,
+            "full": 83,
+            "n": 603,
+            "notes": 59
+          },
+          "lower_if_missing_notes_succeed_pp": -12.0,
+          "missing_notes": {
+            "difference_pp": 0.0,
+            "full": 12,
+            "n": 122,
+            "notes": 12
+          },
+          "other": {
+            "difference_pp": 0.0,
+            "full": 12,
+            "n": 122,
+            "notes": 12
+          }
+        },
+        "overflow_lengths": []
+      }
+    },
+    "scores": "38a7111fdd430b6ff1b3872b4326f02b77894f6d057267d86154663977b7487c"
+  },
+  "evidence": {
+    "contrasts": {
+      "full-direct": {
+        "difference": [
+          7.442964013103297,
+          4.223094260358741,
+          10.66154499566129
+        ],
+        "other": [
+          -0.9510577009311136,
+          -1.7642728964262995,
+          -0.16856509239464146
+        ],
+        "pair": [
+          6.4919063121721825,
+          3.352673754372481,
+          9.626150079488582
+        ]
+      },
+      "full-retry": {
+        "difference": [
+          6.337175966326271,
+          3.2360379454205055,
+          9.460686388672006
+        ],
+        "other": [
+          -1.3120810124467261,
+          -2.1509296988108986,
+          -0.5227137529834137
+        ],
+        "pair": [
+          5.025094953879544,
+          2.0138977105289344,
+          8.065656975945329
+        ]
+      },
+      "full-unlabelled": {
+        "difference": [
+          0.49527789848082937,
+          -1.3500352194501162,
+          2.317914082019303
+        ],
+        "other": [
+          0.009108066431451388,
+          -0.36727524837579245,
+          0.3854014901324315
+        ],
+        "pair": [
+          0.5043859649122807,
+          -1.2910297539870699,
+          2.2819820085609277
+        ]
+      },
+      "goal-retry": {
+        "difference": [
+          4.114550314803437,
+          1.0922132507296984,
+          7.122235708137898
+        ],
+        "other": [
+          -0.9179957841468989,
+          -1.687659437684099,
+          -0.18912828621359287
+        ],
+        "pair": [
+          3.196554530656538,
+          0.2731087099684221,
+          6.102965292363259
+        ]
+      },
+      "unlabelled-retry": {
+        "difference": [
+          5.841898067845441,
+          2.893793411282332,
+          8.81132142302342
+        ],
+        "other": [
+          -1.3211890788781775,
+          -2.1659224341972334,
+          -0.5174311916132573
+        ],
+        "pair": [
+          4.520708988967264,
+          1.7007126709875173,
+          7.361072737418354
+        ]
+      }
+    },
+    "scores": "38a7111fdd430b6ff1b3872b4326f02b77894f6d057267d86154663977b7487c",
+    "transitions": {
+      "Qwen3.5-27B": {
+        "bridge-bridge": 19,
+        "bridge-correct": 6,
+        "bridge-other": 52,
+        "correct-bridge": 1,
+        "correct-correct": 158,
+        "correct-other": 7,
+        "other-correct": 25,
+        "other-other": 457
+      },
+      "Qwen3.5-2B": {
+        "bridge-bridge": 39,
+        "bridge-correct": 5,
+        "bridge-other": 18,
+        "correct-bridge": 3,
+        "correct-correct": 16,
+        "correct-other": 4,
+        "other-bridge": 70,
+        "other-correct": 10,
+        "other-other": 560
+      },
+      "Qwen3.5-4B": {
+        "bridge-bridge": 90,
+        "bridge-correct": 12,
+        "bridge-other": 63,
+        "correct-bridge": 7,
+        "correct-correct": 63,
+        "correct-other": 17,
+        "other-bridge": 37,
+        "other-correct": 19,
+        "other-other": 417
+      },
+      "Qwen3.5-9B": {
+        "bridge-bridge": 75,
+        "bridge-correct": 11,
+        "bridge-other": 62,
+        "correct-bridge": 2,
+        "correct-correct": 114,
+        "correct-other": 33,
+        "other-bridge": 11,
+        "other-correct": 12,
+        "other-other": 405
+      },
+      "gemma-4-E4B-it": {
+        "bridge-bridge": 101,
+        "bridge-correct": 20,
+        "bridge-other": 60,
+        "correct-correct": 61,
+        "correct-other": 15,
+        "other-bridge": 27,
+        "other-correct": 14,
+        "other-other": 427
+      }
+    }
+  },
+  "primary": {
+    "blocks": 604,
+    "counts": {
+      "Qwen3.5-27B": {
+        "changed": 408,
+        "goal": {
+          "adaptive": 461,
+          "fixed": 87
+        },
+        "retrieved": 725,
+        "subsets": {
+          "all": {
+            "arms": {
+              "adaptive": {
+                "bridge": 38,
+                "correct": 187,
+                "empty": 0
+              },
+              "direct": {
+                "bridge": 77,
+                "correct": 166,
+                "empty": 0
+              },
+              "fixed": {
+                "bridge": 38,
+                "correct": 186,
+                "empty": 0
+              },
+              "full": {
+                "bridge": 20,
+                "correct": 189,
+                "empty": 0
+              },
+              "goal": {
+                "bridge": 24,
+                "correct": 183,
+                "empty": 0
+              },
+              "hidden": {
+                "bridge": 63,
+                "correct": 182,
+                "empty": 0
+              },
+              "notes": {
+                "bridge": 49,
+                "correct": 185,
+                "empty": 0
+              },
+              "object": {
+                "bridge": 40,
+                "correct": 184,
+                "empty": 0
+              },
+              "retry": {
+                "bridge": 78,
+                "correct": 176,
+                "empty": 0
+              },
+              "silent": {
+                "bridge": 53,
+                "correct": 184,
+                "empty": 0
+              },
+              "unlabelled": {
+                "bridge": 52,
+                "correct": 185,
+                "empty": 0
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 8,
+                "wins": 9
+              },
+              "adaptive-goal": {
+                "losses": 4,
+                "wins": 8
+              },
+              "adaptive-object": {
+                "losses": 8,
+                "wins": 11
+              },
+              "full-direct": {
+                "losses": 8,
+                "wins": 31
+              },
+              "full-goal": {
+                "losses": 9,
+                "wins": 15
+              },
+              "full-hidden": {
+                "losses": 10,
+                "wins": 17
+              },
+              "full-notes": {
+                "losses": 12,
+                "wins": 16
+              },
+              "full-object": {
+                "losses": 10,
+                "wins": 15
+              },
+              "full-retry": {
+                "losses": 7,
+                "wins": 20
+              },
+              "full-silent": {
+                "losses": 10,
+                "wins": 15
+              },
+              "full-unlabelled": {
+                "losses": 6,
+                "wins": 10
+              },
+              "goal-hidden": {
+                "losses": 17,
+                "wins": 18
+              },
+              "notes-retry": {
+                "losses": 9,
+                "wins": 18
+              },
+              "object-hidden": {
+                "losses": 8,
+                "wins": 10
+              },
+              "retry-direct": {
+                "losses": 2,
+                "wins": 12
+              },
+              "silent-direct": {
+                "losses": 7,
+                "wins": 25
+              },
+              "unlabelled-silent": {
+                "losses": 13,
+                "wins": 14
+              }
+            },
+            "n": 725
+          },
+          "other": {
+            "arms": {
+              "adaptive": {
+                "bridge": 36,
+                "correct": 67,
+                "empty": 0
+              },
+              "direct": {
+                "bridge": 70,
+                "correct": 57,
+                "empty": 0
+              },
+              "fixed": {
+                "bridge": 36,
+                "correct": 66,
+                "empty": 0
+              },
+              "full": {
+                "bridge": 20,
+                "correct": 66,
+                "empty": 0
+              },
+              "goal": {
+                "bridge": 22,
+                "correct": 66,
+                "empty": 0
+              },
+              "hidden": {
+                "bridge": 61,
+                "correct": 65,
+                "empty": 0
+              },
+              "notes": {
+                "bridge": 47,
+                "correct": 67,
+                "empty": 0
+              },
+              "object": {
+                "bridge": 38,
+                "correct": 65,
+                "empty": 0
+              },
+              "retry": {
+                "bridge": 71,
+                "correct": 63,
+                "empty": 0
+              },
+              "silent": {
+                "bridge": 50,
+                "correct": 67,
+                "empty": 0
+              },
+              "unlabelled": {
+                "bridge": 49,
+                "correct": 64,
+                "empty": 0
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 4,
+                "wins": 5
+              },
+              "adaptive-goal": {
+                "losses": 1,
+                "wins": 2
+              },
+              "adaptive-object": {
+                "losses": 4,
+                "wins": 6
+              },
+              "full-direct": {
+                "losses": 5,
+                "wins": 14
+              },
+              "full-goal": {
+                "losses": 4,
+                "wins": 4
+              },
+              "full-hidden": {
+                "losses": 5,
+                "wins": 6
+              },
+              "full-notes": {
+                "losses": 7,
+                "wins": 6
+              },
+              "full-object": {
+                "losses": 6,
+                "wins": 7
+              },
+              "full-retry": {
+                "losses": 4,
+                "wins": 7
+              },
+              "full-silent": {
+                "losses": 6,
+                "wins": 5
+              },
+              "full-unlabelled": {
+                "losses": 2,
+                "wins": 4
+              },
+              "goal-hidden": {
+                "losses": 6,
+                "wins": 7
+              },
+              "notes-retry": {
+                "losses": 4,
+                "wins": 8
+              },
+              "object-hidden": {
+                "losses": 5,
+                "wins": 5
+              },
+              "retry-direct": {
+                "losses": 1,
+                "wins": 7
+              },
+              "silent-direct": {
+                "losses": 4,
+                "wins": 14
+              },
+              "unlabelled-silent": {
+                "losses": 7,
+                "wins": 4
+              }
+            },
+            "n": 484
+          },
+          "pair": {
+            "arms": {
+              "adaptive": {
+                "bridge": 2,
+                "correct": 120,
+                "empty": 0
+              },
+              "direct": {
+                "bridge": 7,
+                "correct": 109,
+                "empty": 0
+              },
+              "fixed": {
+                "bridge": 2,
+                "correct": 120,
+                "empty": 0
+              },
+              "full": {
+                "bridge": 0,
+                "correct": 123,
+                "empty": 0
+              },
+              "goal": {
+                "bridge": 2,
+                "correct": 117,
+                "empty": 0
+              },
+              "hidden": {
+                "bridge": 2,
+                "correct": 117,
+                "empty": 0
+              },
+              "notes": {
+                "bridge": 2,
+                "correct": 118,
+                "empty": 0
+              },
+              "object": {
+                "bridge": 2,
+                "correct": 119,
+                "empty": 0
+              },
+              "retry": {
+                "bridge": 7,
+                "correct": 113,
+                "empty": 0
+              },
+              "silent": {
+                "bridge": 3,
+                "correct": 117,
+                "empty": 0
+              },
+              "unlabelled": {
+                "bridge": 3,
+                "correct": 121,
+                "empty": 0
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 4,
+                "wins": 4
+              },
+              "adaptive-goal": {
+                "losses": 3,
+                "wins": 6
+              },
+              "adaptive-object": {
+                "losses": 4,
+                "wins": 5
+              },
+              "full-direct": {
+                "losses": 3,
+                "wins": 17
+              },
+              "full-goal": {
+                "losses": 5,
+                "wins": 11
+              },
+              "full-hidden": {
+                "losses": 5,
+                "wins": 11
+              },
+              "full-notes": {
+                "losses": 5,
+                "wins": 10
+              },
+              "full-object": {
+                "losses": 4,
+                "wins": 8
+              },
+              "full-retry": {
+                "losses": 3,
+                "wins": 13
+              },
+              "full-silent": {
+                "losses": 4,
+                "wins": 10
+              },
+              "full-unlabelled": {
+                "losses": 4,
+                "wins": 6
+              },
+              "goal-hidden": {
+                "losses": 11,
+                "wins": 11
+              },
+              "notes-retry": {
+                "losses": 5,
+                "wins": 10
+              },
+              "object-hidden": {
+                "losses": 3,
+                "wins": 5
+              },
+              "retry-direct": {
+                "losses": 1,
+                "wins": 5
+              },
+              "silent-direct": {
+                "losses": 3,
+                "wins": 11
+              },
+              "unlabelled-silent": {
+                "losses": 6,
+                "wins": 10
+              }
+            },
+            "n": 241
+          },
+          "valid": {
+            "arms": {
+              "adaptive": {
+                "bridge": 38,
+                "correct": 187,
+                "empty": 0
+              },
+              "direct": {
+                "bridge": 77,
+                "correct": 166,
+                "empty": 0
+              },
+              "fixed": {
+                "bridge": 38,
+                "correct": 186,
+                "empty": 0
+              },
+              "full": {
+                "bridge": 20,
+                "correct": 189,
+                "empty": 0
+              },
+              "goal": {
+                "bridge": 24,
+                "correct": 183,
+                "empty": 0
+              },
+              "hidden": {
+                "bridge": 63,
+                "correct": 182,
+                "empty": 0
+              },
+              "notes": {
+                "bridge": 49,
+                "correct": 185,
+                "empty": 0
+              },
+              "object": {
+                "bridge": 40,
+                "correct": 184,
+                "empty": 0
+              },
+              "retry": {
+                "bridge": 78,
+                "correct": 176,
+                "empty": 0
+              },
+              "silent": {
+                "bridge": 53,
+                "correct": 184,
+                "empty": 0
+              },
+              "unlabelled": {
+                "bridge": 52,
+                "correct": 185,
+                "empty": 0
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 8,
+                "wins": 9
+              },
+              "adaptive-goal": {
+                "losses": 4,
+                "wins": 8
+              },
+              "adaptive-object": {
+                "losses": 8,
+                "wins": 11
+              },
+              "full-direct": {
+                "losses": 8,
+                "wins": 31
+              },
+              "full-goal": {
+                "losses": 9,
+                "wins": 15
+              },
+              "full-hidden": {
+                "losses": 10,
+                "wins": 17
+              },
+              "full-notes": {
+                "losses": 12,
+                "wins": 16
+              },
+              "full-object": {
+                "losses": 10,
+                "wins": 15
+              },
+              "full-retry": {
+                "losses": 7,
+                "wins": 20
+              },
+              "full-silent": {
+                "losses": 10,
+                "wins": 15
+              },
+              "full-unlabelled": {
+                "losses": 6,
+                "wins": 10
+              },
+              "goal-hidden": {
+                "losses": 17,
+                "wins": 18
+              },
+              "notes-retry": {
+                "losses": 9,
+                "wins": 18
+              },
+              "object-hidden": {
+                "losses": 8,
+                "wins": 10
+              },
+              "retry-direct": {
+                "losses": 2,
+                "wins": 12
+              },
+              "silent-direct": {
+                "losses": 7,
+                "wins": 25
+              },
+              "unlabelled-silent": {
+                "losses": 13,
+                "wins": 14
+              }
+            },
+            "n": 725
+          }
+        }
+      },
+      "Qwen3.5-2B": {
+        "changed": 80,
+        "goal": {
+          "adaptive": 659,
+          "fixed": 695
+        },
+        "retrieved": 724,
+        "subsets": {
+          "all": {
+            "arms": {
+              "adaptive": {
+                "bridge": 111,
+                "correct": 27,
+                "empty": 1
+              },
+              "direct": {
+                "bridge": 62,
+                "correct": 23,
+                "empty": 1
+              },
+              "fixed": {
+                "bridge": 110,
+                "correct": 28,
+                "empty": 1
+              },
+              "full": {
+                "bridge": 112,
+                "correct": 31,
+                "empty": 1
+              },
+              "goal": {
+                "bridge": 109,
+                "correct": 28,
+                "empty": 1
+              },
+              "hidden": {
+                "bridge": 102,
+                "correct": 23,
+                "empty": 1
+              },
+              "notes": {
+                "bridge": 61,
+                "correct": 24,
+                "empty": 1
+              },
+              "object": {
+                "bridge": 96,
+                "correct": 26,
+                "empty": 1
+              },
+              "retry": {
+                "bridge": 77,
+                "correct": 28,
+                "empty": 1
+              },
+              "silent": {
+                "bridge": 91,
+                "correct": 24,
+                "empty": 1
+              },
+              "unlabelled": {
+                "bridge": 102,
+                "correct": 32,
+                "empty": 1
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 1,
+                "wins": 0
+              },
+              "adaptive-goal": {
+                "losses": 1,
+                "wins": 0
+              },
+              "adaptive-object": {
+                "losses": 8,
+                "wins": 9
+              },
+              "full-direct": {
+                "losses": 7,
+                "wins": 15
+              },
+              "full-goal": {
+                "losses": 4,
+                "wins": 7
+              },
+              "full-hidden": {
+                "losses": 3,
+                "wins": 11
+              },
+              "full-notes": {
+                "losses": 5,
+                "wins": 12
+              },
+              "full-object": {
+                "losses": 6,
+                "wins": 11
+              },
+              "full-retry": {
+                "losses": 9,
+                "wins": 12
+              },
+              "full-silent": {
+                "losses": 3,
+                "wins": 10
+              },
+              "full-unlabelled": {
+                "losses": 6,
+                "wins": 5
+              },
+              "goal-hidden": {
+                "losses": 4,
+                "wins": 9
+              },
+              "notes-retry": {
+                "losses": 11,
+                "wins": 7
+              },
+              "object-hidden": {
+                "losses": 1,
+                "wins": 4
+              },
+              "retry-direct": {
+                "losses": 2,
+                "wins": 7
+              },
+              "silent-direct": {
+                "losses": 4,
+                "wins": 5
+              },
+              "unlabelled-silent": {
+                "losses": 4,
+                "wins": 12
+              }
+            },
+            "n": 725
+          },
+          "other": {
+            "arms": {
+              "adaptive": {
+                "bridge": 67,
+                "correct": 5,
+                "empty": 1
+              },
+              "direct": {
+                "bridge": 37,
+                "correct": 7,
+                "empty": 1
+              },
+              "fixed": {
+                "bridge": 66,
+                "correct": 5,
+                "empty": 1
+              },
+              "full": {
+                "bridge": 75,
+                "correct": 4,
+                "empty": 1
+              },
+              "goal": {
+                "bridge": 65,
+                "correct": 5,
+                "empty": 1
+              },
+              "hidden": {
+                "bridge": 64,
+                "correct": 5,
+                "empty": 1
+              },
+              "notes": {
+                "bridge": 34,
+                "correct": 7,
+                "empty": 1
+              },
+              "object": {
+                "bridge": 60,
+                "correct": 7,
+                "empty": 1
+              },
+              "retry": {
+                "bridge": 49,
+                "correct": 10,
+                "empty": 1
+              },
+              "silent": {
+                "bridge": 55,
+                "correct": 5,
+                "empty": 1
+              },
+              "unlabelled": {
+                "bridge": 62,
+                "correct": 6,
+                "empty": 1
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 0,
+                "wins": 0
+              },
+              "adaptive-goal": {
+                "losses": 0,
+                "wins": 0
+              },
+              "adaptive-object": {
+                "losses": 2,
+                "wins": 0
+              },
+              "full-direct": {
+                "losses": 3,
+                "wins": 0
+              },
+              "full-goal": {
+                "losses": 1,
+                "wins": 0
+              },
+              "full-hidden": {
+                "losses": 1,
+                "wins": 0
+              },
+              "full-notes": {
+                "losses": 3,
+                "wins": 0
+              },
+              "full-object": {
+                "losses": 3,
+                "wins": 0
+              },
+              "full-retry": {
+                "losses": 6,
+                "wins": 0
+              },
+              "full-silent": {
+                "losses": 1,
+                "wins": 0
+              },
+              "full-unlabelled": {
+                "losses": 2,
+                "wins": 0
+              },
+              "goal-hidden": {
+                "losses": 0,
+                "wins": 0
+              },
+              "notes-retry": {
+                "losses": 6,
+                "wins": 3
+              },
+              "object-hidden": {
+                "losses": 0,
+                "wins": 2
+              },
+              "retry-direct": {
+                "losses": 0,
+                "wins": 3
+              },
+              "silent-direct": {
+                "losses": 2,
+                "wins": 0
+              },
+              "unlabelled-silent": {
+                "losses": 0,
+                "wins": 1
+              }
+            },
+            "n": 611
+          },
+          "pair": {
+            "arms": {
+              "adaptive": {
+                "bridge": 44,
+                "correct": 22,
+                "empty": 0
+              },
+              "direct": {
+                "bridge": 25,
+                "correct": 16,
+                "empty": 0
+              },
+              "fixed": {
+                "bridge": 44,
+                "correct": 23,
+                "empty": 0
+              },
+              "full": {
+                "bridge": 37,
+                "correct": 27,
+                "empty": 0
+              },
+              "goal": {
+                "bridge": 44,
+                "correct": 23,
+                "empty": 0
+              },
+              "hidden": {
+                "bridge": 38,
+                "correct": 18,
+                "empty": 0
+              },
+              "notes": {
+                "bridge": 27,
+                "correct": 17,
+                "empty": 0
+              },
+              "object": {
+                "bridge": 36,
+                "correct": 19,
+                "empty": 0
+              },
+              "retry": {
+                "bridge": 28,
+                "correct": 18,
+                "empty": 0
+              },
+              "silent": {
+                "bridge": 36,
+                "correct": 19,
+                "empty": 0
+              },
+              "unlabelled": {
+                "bridge": 40,
+                "correct": 26,
+                "empty": 0
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 1,
+                "wins": 0
+              },
+              "adaptive-goal": {
+                "losses": 1,
+                "wins": 0
+              },
+              "adaptive-object": {
+                "losses": 6,
+                "wins": 9
+              },
+              "full-direct": {
+                "losses": 4,
+                "wins": 15
+              },
+              "full-goal": {
+                "losses": 3,
+                "wins": 7
+              },
+              "full-hidden": {
+                "losses": 2,
+                "wins": 11
+              },
+              "full-notes": {
+                "losses": 2,
+                "wins": 12
+              },
+              "full-object": {
+                "losses": 3,
+                "wins": 11
+              },
+              "full-retry": {
+                "losses": 3,
+                "wins": 12
+              },
+              "full-silent": {
+                "losses": 2,
+                "wins": 10
+              },
+              "full-unlabelled": {
+                "losses": 4,
+                "wins": 5
+              },
+              "goal-hidden": {
+                "losses": 4,
+                "wins": 9
+              },
+              "notes-retry": {
+                "losses": 5,
+                "wins": 4
+              },
+              "object-hidden": {
+                "losses": 1,
+                "wins": 2
+              },
+              "retry-direct": {
+                "losses": 2,
+                "wins": 4
+              },
+              "silent-direct": {
+                "losses": 2,
+                "wins": 5
+              },
+              "unlabelled-silent": {
+                "losses": 4,
+                "wins": 11
+              }
+            },
+            "n": 114
+          },
+          "valid": {
+            "arms": {
+              "adaptive": {
+                "bridge": 111,
+                "correct": 27,
+                "empty": 0
+              },
+              "direct": {
+                "bridge": 62,
+                "correct": 23,
+                "empty": 0
+              },
+              "fixed": {
+                "bridge": 110,
+                "correct": 28,
+                "empty": 0
+              },
+              "full": {
+                "bridge": 112,
+                "correct": 31,
+                "empty": 0
+              },
+              "goal": {
+                "bridge": 109,
+                "correct": 28,
+                "empty": 0
+              },
+              "hidden": {
+                "bridge": 102,
+                "correct": 23,
+                "empty": 0
+              },
+              "notes": {
+                "bridge": 61,
+                "correct": 24,
+                "empty": 0
+              },
+              "object": {
+                "bridge": 96,
+                "correct": 26,
+                "empty": 0
+              },
+              "retry": {
+                "bridge": 77,
+                "correct": 28,
+                "empty": 0
+              },
+              "silent": {
+                "bridge": 91,
+                "correct": 24,
+                "empty": 0
+              },
+              "unlabelled": {
+                "bridge": 102,
+                "correct": 32,
+                "empty": 0
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 1,
+                "wins": 0
+              },
+              "adaptive-goal": {
+                "losses": 1,
+                "wins": 0
+              },
+              "adaptive-object": {
+                "losses": 8,
+                "wins": 9
+              },
+              "full-direct": {
+                "losses": 7,
+                "wins": 15
+              },
+              "full-goal": {
+                "losses": 4,
+                "wins": 7
+              },
+              "full-hidden": {
+                "losses": 3,
+                "wins": 11
+              },
+              "full-notes": {
+                "losses": 5,
+                "wins": 12
+              },
+              "full-object": {
+                "losses": 6,
+                "wins": 11
+              },
+              "full-retry": {
+                "losses": 9,
+                "wins": 12
+              },
+              "full-silent": {
+                "losses": 3,
+                "wins": 10
+              },
+              "full-unlabelled": {
+                "losses": 6,
+                "wins": 5
+              },
+              "goal-hidden": {
+                "losses": 4,
+                "wins": 9
+              },
+              "notes-retry": {
+                "losses": 11,
+                "wins": 7
+              },
+              "object-hidden": {
+                "losses": 1,
+                "wins": 4
+              },
+              "retry-direct": {
+                "losses": 2,
+                "wins": 7
+              },
+              "silent-direct": {
+                "losses": 4,
+                "wins": 5
+              },
+              "unlabelled-silent": {
+                "losses": 4,
+                "wins": 12
+              }
+            },
+            "n": 722
+          }
+        }
+      },
+      "Qwen3.5-4B": {
+        "changed": 448,
+        "goal": {
+          "adaptive": 683,
+          "fixed": 251
+        },
+        "retrieved": 723,
+        "subsets": {
+          "all": {
+            "arms": {
+              "adaptive": {
+                "bridge": 150,
+                "correct": 82,
+                "empty": 5
+              },
+              "direct": {
+                "bridge": 165,
+                "correct": 87,
+                "empty": 2
+              },
+              "fixed": {
+                "bridge": 138,
+                "correct": 87,
+                "empty": 3
+              },
+              "full": {
+                "bridge": 134,
+                "correct": 94,
+                "empty": 4
+              },
+              "goal": {
+                "bridge": 147,
+                "correct": 82,
+                "empty": 5
+              },
+              "hidden": {
+                "bridge": 166,
+                "correct": 75,
+                "empty": 2
+              },
+              "notes": {
+                "bridge": 168,
+                "correct": 72,
+                "empty": 2
+              },
+              "object": {
+                "bridge": 126,
+                "correct": 86,
+                "empty": 2
+              },
+              "retry": {
+                "bridge": 164,
+                "correct": 87,
+                "empty": 2
+              },
+              "silent": {
+                "bridge": 176,
+                "correct": 76,
+                "empty": 2
+              },
+              "unlabelled": {
+                "bridge": 142,
+                "correct": 91,
+                "empty": 2
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 14,
+                "wins": 9
+              },
+              "adaptive-goal": {
+                "losses": 0,
+                "wins": 0
+              },
+              "adaptive-object": {
+                "losses": 26,
+                "wins": 22
+              },
+              "full-direct": {
+                "losses": 24,
+                "wins": 31
+              },
+              "full-goal": {
+                "losses": 0,
+                "wins": 12
+              },
+              "full-hidden": {
+                "losses": 15,
+                "wins": 34
+              },
+              "full-notes": {
+                "losses": 10,
+                "wins": 32
+              },
+              "full-object": {
+                "losses": 19,
+                "wins": 27
+              },
+              "full-retry": {
+                "losses": 25,
+                "wins": 32
+              },
+              "full-silent": {
+                "losses": 12,
+                "wins": 30
+              },
+              "full-unlabelled": {
+                "losses": 5,
+                "wins": 8
+              },
+              "goal-hidden": {
+                "losses": 20,
+                "wins": 27
+              },
+              "notes-retry": {
+                "losses": 30,
+                "wins": 15
+              },
+              "object-hidden": {
+                "losses": 6,
+                "wins": 17
+              },
+              "retry-direct": {
+                "losses": 12,
+                "wins": 12
+              },
+              "silent-direct": {
+                "losses": 22,
+                "wins": 11
+              },
+              "unlabelled-silent": {
+                "losses": 12,
+                "wins": 27
+              }
+            },
+            "n": 725
+          },
+          "other": {
+            "arms": {
+              "adaptive": {
+                "bridge": 87,
+                "correct": 25,
+                "empty": 5
+              },
+              "direct": {
+                "bridge": 99,
+                "correct": 31,
+                "empty": 2
+              },
+              "fixed": {
+                "bridge": 88,
+                "correct": 24,
+                "empty": 3
+              },
+              "full": {
+                "bridge": 85,
+                "correct": 28,
+                "empty": 4
+              },
+              "goal": {
+                "bridge": 85,
+                "correct": 25,
+                "empty": 5
+              },
+              "hidden": {
+                "bridge": 94,
+                "correct": 21,
+                "empty": 2
+              },
+              "notes": {
+                "bridge": 96,
+                "correct": 21,
+                "empty": 2
+              },
+              "object": {
+                "bridge": 80,
+                "correct": 21,
+                "empty": 2
+              },
+              "retry": {
+                "bridge": 96,
+                "correct": 32,
+                "empty": 2
+              },
+              "silent": {
+                "bridge": 104,
+                "correct": 20,
+                "empty": 2
+              },
+              "unlabelled": {
+                "bridge": 88,
+                "correct": 28,
+                "empty": 2
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 1,
+                "wins": 2
+              },
+              "adaptive-goal": {
+                "losses": 0,
+                "wins": 0
+              },
+              "adaptive-object": {
+                "losses": 6,
+                "wins": 10
+              },
+              "full-direct": {
+                "losses": 12,
+                "wins": 9
+              },
+              "full-goal": {
+                "losses": 0,
+                "wins": 3
+              },
+              "full-hidden": {
+                "losses": 4,
+                "wins": 11
+              },
+              "full-notes": {
+                "losses": 4,
+                "wins": 11
+              },
+              "full-object": {
+                "losses": 4,
+                "wins": 11
+              },
+              "full-retry": {
+                "losses": 12,
+                "wins": 8
+              },
+              "full-silent": {
+                "losses": 4,
+                "wins": 12
+              },
+              "full-unlabelled": {
+                "losses": 2,
+                "wins": 2
+              },
+              "goal-hidden": {
+                "losses": 5,
+                "wins": 9
+              },
+              "notes-retry": {
+                "losses": 15,
+                "wins": 4
+              },
+              "object-hidden": {
+                "losses": 2,
+                "wins": 2
+              },
+              "retry-direct": {
+                "losses": 2,
+                "wins": 3
+              },
+              "silent-direct": {
+                "losses": 13,
+                "wins": 2
+              },
+              "unlabelled-silent": {
+                "losses": 3,
+                "wins": 11
+              }
+            },
+            "n": 535
+          },
+          "pair": {
+            "arms": {
+              "adaptive": {
+                "bridge": 63,
+                "correct": 57,
+                "empty": 0
+              },
+              "direct": {
+                "bridge": 66,
+                "correct": 56,
+                "empty": 0
+              },
+              "fixed": {
+                "bridge": 50,
+                "correct": 63,
+                "empty": 0
+              },
+              "full": {
+                "bridge": 49,
+                "correct": 66,
+                "empty": 0
+              },
+              "goal": {
+                "bridge": 62,
+                "correct": 57,
+                "empty": 0
+              },
+              "hidden": {
+                "bridge": 72,
+                "correct": 54,
+                "empty": 0
+              },
+              "notes": {
+                "bridge": 72,
+                "correct": 51,
+                "empty": 0
+              },
+              "object": {
+                "bridge": 46,
+                "correct": 65,
+                "empty": 0
+              },
+              "retry": {
+                "bridge": 68,
+                "correct": 55,
+                "empty": 0
+              },
+              "silent": {
+                "bridge": 72,
+                "correct": 56,
+                "empty": 0
+              },
+              "unlabelled": {
+                "bridge": 54,
+                "correct": 63,
+                "empty": 0
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 13,
+                "wins": 7
+              },
+              "adaptive-goal": {
+                "losses": 0,
+                "wins": 0
+              },
+              "adaptive-object": {
+                "losses": 20,
+                "wins": 12
+              },
+              "full-direct": {
+                "losses": 12,
+                "wins": 22
+              },
+              "full-goal": {
+                "losses": 0,
+                "wins": 9
+              },
+              "full-hidden": {
+                "losses": 11,
+                "wins": 23
+              },
+              "full-notes": {
+                "losses": 6,
+                "wins": 21
+              },
+              "full-object": {
+                "losses": 15,
+                "wins": 16
+              },
+              "full-retry": {
+                "losses": 13,
+                "wins": 24
+              },
+              "full-silent": {
+                "losses": 8,
+                "wins": 18
+              },
+              "full-unlabelled": {
+                "losses": 3,
+                "wins": 6
+              },
+              "goal-hidden": {
+                "losses": 15,
+                "wins": 18
+              },
+              "notes-retry": {
+                "losses": 15,
+                "wins": 11
+              },
+              "object-hidden": {
+                "losses": 4,
+                "wins": 15
+              },
+              "retry-direct": {
+                "losses": 10,
+                "wins": 9
+              },
+              "silent-direct": {
+                "losses": 9,
+                "wins": 9
+              },
+              "unlabelled-silent": {
+                "losses": 9,
+                "wins": 16
+              }
+            },
+            "n": 190
+          },
+          "valid": {
+            "arms": {
+              "adaptive": {
+                "bridge": 150,
+                "correct": 82,
+                "empty": 3
+              },
+              "direct": {
+                "bridge": 165,
+                "correct": 87,
+                "empty": 0
+              },
+              "fixed": {
+                "bridge": 138,
+                "correct": 87,
+                "empty": 1
+              },
+              "full": {
+                "bridge": 134,
+                "correct": 94,
+                "empty": 2
+              },
+              "goal": {
+                "bridge": 147,
+                "correct": 82,
+                "empty": 3
+              },
+              "hidden": {
+                "bridge": 166,
+                "correct": 75,
+                "empty": 0
+              },
+              "notes": {
+                "bridge": 168,
+                "correct": 72,
+                "empty": 0
+              },
+              "object": {
+                "bridge": 126,
+                "correct": 86,
+                "empty": 0
+              },
+              "retry": {
+                "bridge": 164,
+                "correct": 87,
+                "empty": 0
+              },
+              "silent": {
+                "bridge": 176,
+                "correct": 76,
+                "empty": 0
+              },
+              "unlabelled": {
+                "bridge": 142,
+                "correct": 91,
+                "empty": 0
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 14,
+                "wins": 9
+              },
+              "adaptive-goal": {
+                "losses": 0,
+                "wins": 0
+              },
+              "adaptive-object": {
+                "losses": 26,
+                "wins": 22
+              },
+              "full-direct": {
+                "losses": 24,
+                "wins": 31
+              },
+              "full-goal": {
+                "losses": 0,
+                "wins": 12
+              },
+              "full-hidden": {
+                "losses": 15,
+                "wins": 34
+              },
+              "full-notes": {
+                "losses": 10,
+                "wins": 32
+              },
+              "full-object": {
+                "losses": 19,
+                "wins": 27
+              },
+              "full-retry": {
+                "losses": 25,
+                "wins": 32
+              },
+              "full-silent": {
+                "losses": 12,
+                "wins": 30
+              },
+              "full-unlabelled": {
+                "losses": 5,
+                "wins": 8
+              },
+              "goal-hidden": {
+                "losses": 20,
+                "wins": 27
+              },
+              "notes-retry": {
+                "losses": 30,
+                "wins": 15
+              },
+              "object-hidden": {
+                "losses": 6,
+                "wins": 17
+              },
+              "retry-direct": {
+                "losses": 12,
+                "wins": 12
+              },
+              "silent-direct": {
+                "losses": 22,
+                "wins": 11
+              },
+              "unlabelled-silent": {
+                "losses": 12,
+                "wins": 27
+              }
+            },
+            "n": 723
+          }
+        }
+      },
+      "Qwen3.5-9B": {
+        "changed": 506,
+        "goal": {
+          "adaptive": 705,
+          "fixed": 199
+        },
+        "retrieved": 725,
+        "subsets": {
+          "all": {
+            "arms": {
+              "adaptive": {
+                "bridge": 97,
+                "correct": 152,
+                "empty": 2
+              },
+              "direct": {
+                "bridge": 148,
+                "correct": 149,
+                "empty": 0
+              },
+              "fixed": {
+                "bridge": 116,
+                "correct": 145,
+                "empty": 0
+              },
+              "full": {
+                "bridge": 88,
+                "correct": 137,
+                "empty": 2
+              },
+              "goal": {
+                "bridge": 97,
+                "correct": 152,
+                "empty": 2
+              },
+              "hidden": {
+                "bridge": 123,
+                "correct": 165,
+                "empty": 0
+              },
+              "notes": {
+                "bridge": 119,
+                "correct": 150,
+                "empty": 0
+              },
+              "object": {
+                "bridge": 124,
+                "correct": 145,
+                "empty": 0
+              },
+              "retry": {
+                "bridge": 156,
+                "correct": 150,
+                "empty": 0
+              },
+              "silent": {
+                "bridge": 128,
+                "correct": 151,
+                "empty": 0
+              },
+              "unlabelled": {
+                "bridge": 94,
+                "correct": 139,
+                "empty": 2
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 10,
+                "wins": 17
+              },
+              "adaptive-goal": {
+                "losses": 0,
+                "wins": 0
+              },
+              "adaptive-object": {
+                "losses": 20,
+                "wins": 27
+              },
+              "full-direct": {
+                "losses": 35,
+                "wins": 23
+              },
+              "full-goal": {
+                "losses": 18,
+                "wins": 3
+              },
+              "full-hidden": {
+                "losses": 46,
+                "wins": 18
+              },
+              "full-notes": {
+                "losses": 36,
+                "wins": 23
+              },
+              "full-object": {
+                "losses": 27,
+                "wins": 19
+              },
+              "full-retry": {
+                "losses": 37,
+                "wins": 24
+              },
+              "full-silent": {
+                "losses": 35,
+                "wins": 21
+              },
+              "full-unlabelled": {
+                "losses": 13,
+                "wins": 11
+              },
+              "goal-hidden": {
+                "losses": 33,
+                "wins": 20
+              },
+              "notes-retry": {
+                "losses": 21,
+                "wins": 21
+              },
+              "object-hidden": {
+                "losses": 25,
+                "wins": 5
+              },
+              "retry-direct": {
+                "losses": 6,
+                "wins": 7
+              },
+              "silent-direct": {
+                "losses": 14,
+                "wins": 16
+              },
+              "unlabelled-silent": {
+                "losses": 31,
+                "wins": 19
+              }
+            },
+            "n": 725
+          },
+          "other": {
+            "arms": {
+              "adaptive": {
+                "bridge": 64,
+                "correct": 51,
+                "empty": 1
+              },
+              "direct": {
+                "bridge": 97,
+                "correct": 53,
+                "empty": 0
+              },
+              "fixed": {
+                "bridge": 76,
+                "correct": 44,
+                "empty": 0
+              },
+              "full": {
+                "bridge": 58,
+                "correct": 44,
+                "empty": 2
+              },
+              "goal": {
+                "bridge": 64,
+                "correct": 51,
+                "empty": 1
+              },
+              "hidden": {
+                "bridge": 92,
+                "correct": 54,
+                "empty": 0
+              },
+              "notes": {
+                "bridge": 85,
+                "correct": 49,
+                "empty": 0
+              },
+              "object": {
+                "bridge": 84,
+                "correct": 46,
+                "empty": 0
+              },
+              "retry": {
+                "bridge": 98,
+                "correct": 54,
+                "empty": 0
+              },
+              "silent": {
+                "bridge": 90,
+                "correct": 49,
+                "empty": 0
+              },
+              "unlabelled": {
+                "bridge": 61,
+                "correct": 45,
+                "empty": 2
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 2,
+                "wins": 9
+              },
+              "adaptive-goal": {
+                "losses": 0,
+                "wins": 0
+              },
+              "adaptive-object": {
+                "losses": 5,
+                "wins": 10
+              },
+              "full-direct": {
+                "losses": 13,
+                "wins": 4
+              },
+              "full-goal": {
+                "losses": 7,
+                "wins": 0
+              },
+              "full-hidden": {
+                "losses": 12,
+                "wins": 2
+              },
+              "full-notes": {
+                "losses": 9,
+                "wins": 4
+              },
+              "full-object": {
+                "losses": 8,
+                "wins": 6
+              },
+              "full-retry": {
+                "losses": 14,
+                "wins": 4
+              },
+              "full-silent": {
+                "losses": 9,
+                "wins": 4
+              },
+              "full-unlabelled": {
+                "losses": 4,
+                "wins": 3
+              },
+              "goal-hidden": {
+                "losses": 8,
+                "wins": 5
+              },
+              "notes-retry": {
+                "losses": 7,
+                "wins": 2
+              },
+              "object-hidden": {
+                "losses": 8,
+                "wins": 0
+              },
+              "retry-direct": {
+                "losses": 0,
+                "wins": 1
+              },
+              "silent-direct": {
+                "losses": 7,
+                "wins": 3
+              },
+              "unlabelled-silent": {
+                "losses": 9,
+                "wins": 5
+              }
+            },
+            "n": 497
+          },
+          "pair": {
+            "arms": {
+              "adaptive": {
+                "bridge": 33,
+                "correct": 101,
+                "empty": 1
+              },
+              "direct": {
+                "bridge": 51,
+                "correct": 96,
+                "empty": 0
+              },
+              "fixed": {
+                "bridge": 40,
+                "correct": 101,
+                "empty": 0
+              },
+              "full": {
+                "bridge": 30,
+                "correct": 93,
+                "empty": 0
+              },
+              "goal": {
+                "bridge": 33,
+                "correct": 101,
+                "empty": 1
+              },
+              "hidden": {
+                "bridge": 31,
+                "correct": 111,
+                "empty": 0
+              },
+              "notes": {
+                "bridge": 34,
+                "correct": 101,
+                "empty": 0
+              },
+              "object": {
+                "bridge": 40,
+                "correct": 99,
+                "empty": 0
+              },
+              "retry": {
+                "bridge": 58,
+                "correct": 96,
+                "empty": 0
+              },
+              "silent": {
+                "bridge": 38,
+                "correct": 102,
+                "empty": 0
+              },
+              "unlabelled": {
+                "bridge": 33,
+                "correct": 94,
+                "empty": 0
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 8,
+                "wins": 8
+              },
+              "adaptive-goal": {
+                "losses": 0,
+                "wins": 0
+              },
+              "adaptive-object": {
+                "losses": 15,
+                "wins": 17
+              },
+              "full-direct": {
+                "losses": 22,
+                "wins": 19
+              },
+              "full-goal": {
+                "losses": 11,
+                "wins": 3
+              },
+              "full-hidden": {
+                "losses": 34,
+                "wins": 16
+              },
+              "full-notes": {
+                "losses": 27,
+                "wins": 19
+              },
+              "full-object": {
+                "losses": 19,
+                "wins": 13
+              },
+              "full-retry": {
+                "losses": 23,
+                "wins": 20
+              },
+              "full-silent": {
+                "losses": 26,
+                "wins": 17
+              },
+              "full-unlabelled": {
+                "losses": 9,
+                "wins": 8
+              },
+              "goal-hidden": {
+                "losses": 25,
+                "wins": 15
+              },
+              "notes-retry": {
+                "losses": 14,
+                "wins": 19
+              },
+              "object-hidden": {
+                "losses": 17,
+                "wins": 5
+              },
+              "retry-direct": {
+                "losses": 6,
+                "wins": 6
+              },
+              "silent-direct": {
+                "losses": 7,
+                "wins": 13
+              },
+              "unlabelled-silent": {
+                "losses": 22,
+                "wins": 14
+              }
+            },
+            "n": 228
+          },
+          "valid": {
+            "arms": {
+              "adaptive": {
+                "bridge": 97,
+                "correct": 152,
+                "empty": 2
+              },
+              "direct": {
+                "bridge": 148,
+                "correct": 149,
+                "empty": 0
+              },
+              "fixed": {
+                "bridge": 116,
+                "correct": 145,
+                "empty": 0
+              },
+              "full": {
+                "bridge": 88,
+                "correct": 137,
+                "empty": 2
+              },
+              "goal": {
+                "bridge": 97,
+                "correct": 152,
+                "empty": 2
+              },
+              "hidden": {
+                "bridge": 123,
+                "correct": 165,
+                "empty": 0
+              },
+              "notes": {
+                "bridge": 119,
+                "correct": 150,
+                "empty": 0
+              },
+              "object": {
+                "bridge": 124,
+                "correct": 145,
+                "empty": 0
+              },
+              "retry": {
+                "bridge": 156,
+                "correct": 150,
+                "empty": 0
+              },
+              "silent": {
+                "bridge": 128,
+                "correct": 151,
+                "empty": 0
+              },
+              "unlabelled": {
+                "bridge": 94,
+                "correct": 139,
+                "empty": 2
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 10,
+                "wins": 17
+              },
+              "adaptive-goal": {
+                "losses": 0,
+                "wins": 0
+              },
+              "adaptive-object": {
+                "losses": 20,
+                "wins": 27
+              },
+              "full-direct": {
+                "losses": 35,
+                "wins": 23
+              },
+              "full-goal": {
+                "losses": 18,
+                "wins": 3
+              },
+              "full-hidden": {
+                "losses": 46,
+                "wins": 18
+              },
+              "full-notes": {
+                "losses": 36,
+                "wins": 23
+              },
+              "full-object": {
+                "losses": 27,
+                "wins": 19
+              },
+              "full-retry": {
+                "losses": 37,
+                "wins": 24
+              },
+              "full-silent": {
+                "losses": 35,
+                "wins": 21
+              },
+              "full-unlabelled": {
+                "losses": 13,
+                "wins": 11
+              },
+              "goal-hidden": {
+                "losses": 33,
+                "wins": 20
+              },
+              "notes-retry": {
+                "losses": 21,
+                "wins": 21
+              },
+              "object-hidden": {
+                "losses": 25,
+                "wins": 5
+              },
+              "retry-direct": {
+                "losses": 6,
+                "wins": 7
+              },
+              "silent-direct": {
+                "losses": 14,
+                "wins": 16
+              },
+              "unlabelled-silent": {
+                "losses": 31,
+                "wins": 19
+              }
+            },
+            "n": 725
+          }
+        }
+      },
+      "gemma-4-E4B-it": {
+        "changed": 68,
+        "goal": {
+          "adaptive": 719,
+          "fixed": 659
+        },
+        "retrieved": 725,
+        "subsets": {
+          "all": {
+            "arms": {
+              "adaptive": {
+                "bridge": 110,
+                "correct": 94,
+                "empty": 0
+              },
+              "direct": {
+                "bridge": 181,
+                "correct": 76,
+                "empty": 0
+              },
+              "fixed": {
+                "bridge": 120,
+                "correct": 93,
+                "empty": 0
+              },
+              "full": {
+                "bridge": 128,
+                "correct": 95,
+                "empty": 0
+              },
+              "goal": {
+                "bridge": 110,
+                "correct": 93,
+                "empty": 0
+              },
+              "hidden": {
+                "bridge": 154,
+                "correct": 78,
+                "empty": 0
+              },
+              "notes": {
+                "bridge": 153,
+                "correct": 71,
+                "empty": 2
+              },
+              "object": {
+                "bridge": 181,
+                "correct": 81,
+                "empty": 0
+              },
+              "retry": {
+                "bridge": 173,
+                "correct": 88,
+                "empty": 0
+              },
+              "silent": {
+                "bridge": 156,
+                "correct": 69,
+                "empty": 1
+              },
+              "unlabelled": {
+                "bridge": 130,
+                "correct": 92,
+                "empty": 0
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 0,
+                "wins": 1
+              },
+              "adaptive-goal": {
+                "losses": 0,
+                "wins": 1
+              },
+              "adaptive-object": {
+                "losses": 13,
+                "wins": 26
+              },
+              "full-direct": {
+                "losses": 15,
+                "wins": 34
+              },
+              "full-goal": {
+                "losses": 8,
+                "wins": 10
+              },
+              "full-hidden": {
+                "losses": 16,
+                "wins": 33
+              },
+              "full-notes": {
+                "losses": 11,
+                "wins": 35
+              },
+              "full-object": {
+                "losses": 14,
+                "wins": 28
+              },
+              "full-retry": {
+                "losses": 20,
+                "wins": 27
+              },
+              "full-silent": {
+                "losses": 10,
+                "wins": 36
+              },
+              "full-unlabelled": {
+                "losses": 4,
+                "wins": 7
+              },
+              "goal-hidden": {
+                "losses": 15,
+                "wins": 30
+              },
+              "notes-retry": {
+                "losses": 32,
+                "wins": 15
+              },
+              "object-hidden": {
+                "losses": 4,
+                "wins": 7
+              },
+              "retry-direct": {
+                "losses": 0,
+                "wins": 12
+              },
+              "silent-direct": {
+                "losses": 18,
+                "wins": 11
+              },
+              "unlabelled-silent": {
+                "losses": 10,
+                "wins": 33
+              }
+            },
+            "n": 725
+          },
+          "other": {
+            "arms": {
+              "adaptive": {
+                "bridge": 63,
+                "correct": 37,
+                "empty": 0
+              },
+              "direct": {
+                "bridge": 91,
+                "correct": 38,
+                "empty": 0
+              },
+              "fixed": {
+                "bridge": 72,
+                "correct": 36,
+                "empty": 0
+              },
+              "full": {
+                "bridge": 82,
+                "correct": 33,
+                "empty": 0
+              },
+              "goal": {
+                "bridge": 63,
+                "correct": 36,
+                "empty": 0
+              },
+              "hidden": {
+                "bridge": 66,
+                "correct": 40,
+                "empty": 0
+              },
+              "notes": {
+                "bridge": 73,
+                "correct": 27,
+                "empty": 2
+              },
+              "object": {
+                "bridge": 102,
+                "correct": 38,
+                "empty": 0
+              },
+              "retry": {
+                "bridge": 90,
+                "correct": 41,
+                "empty": 0
+              },
+              "silent": {
+                "bridge": 69,
+                "correct": 30,
+                "empty": 1
+              },
+              "unlabelled": {
+                "bridge": 89,
+                "correct": 30,
+                "empty": 0
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 0,
+                "wins": 1
+              },
+              "adaptive-goal": {
+                "losses": 0,
+                "wins": 1
+              },
+              "adaptive-object": {
+                "losses": 5,
+                "wins": 4
+              },
+              "full-direct": {
+                "losses": 10,
+                "wins": 5
+              },
+              "full-goal": {
+                "losses": 4,
+                "wins": 1
+              },
+              "full-hidden": {
+                "losses": 10,
+                "wins": 3
+              },
+              "full-notes": {
+                "losses": 3,
+                "wins": 9
+              },
+              "full-object": {
+                "losses": 8,
+                "wins": 3
+              },
+              "full-retry": {
+                "losses": 12,
+                "wins": 4
+              },
+              "full-silent": {
+                "losses": 5,
+                "wins": 8
+              },
+              "full-unlabelled": {
+                "losses": 0,
+                "wins": 3
+              },
+              "goal-hidden": {
+                "losses": 7,
+                "wins": 3
+              },
+              "notes-retry": {
+                "losses": 17,
+                "wins": 3
+              },
+              "object-hidden": {
+                "losses": 2,
+                "wins": 0
+              },
+              "retry-direct": {
+                "losses": 0,
+                "wins": 3
+              },
+              "silent-direct": {
+                "losses": 10,
+                "wins": 2
+              },
+              "unlabelled-silent": {
+                "losses": 5,
+                "wins": 5
+              }
+            },
+            "n": 531
+          },
+          "pair": {
+            "arms": {
+              "adaptive": {
+                "bridge": 47,
+                "correct": 57,
+                "empty": 0
+              },
+              "direct": {
+                "bridge": 90,
+                "correct": 38,
+                "empty": 0
+              },
+              "fixed": {
+                "bridge": 48,
+                "correct": 57,
+                "empty": 0
+              },
+              "full": {
+                "bridge": 46,
+                "correct": 62,
+                "empty": 0
+              },
+              "goal": {
+                "bridge": 47,
+                "correct": 57,
+                "empty": 0
+              },
+              "hidden": {
+                "bridge": 88,
+                "correct": 38,
+                "empty": 0
+              },
+              "notes": {
+                "bridge": 80,
+                "correct": 44,
+                "empty": 0
+              },
+              "object": {
+                "bridge": 79,
+                "correct": 43,
+                "empty": 0
+              },
+              "retry": {
+                "bridge": 83,
+                "correct": 47,
+                "empty": 0
+              },
+              "silent": {
+                "bridge": 87,
+                "correct": 39,
+                "empty": 0
+              },
+              "unlabelled": {
+                "bridge": 41,
+                "correct": 62,
+                "empty": 0
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 0,
+                "wins": 0
+              },
+              "adaptive-goal": {
+                "losses": 0,
+                "wins": 0
+              },
+              "adaptive-object": {
+                "losses": 8,
+                "wins": 22
+              },
+              "full-direct": {
+                "losses": 5,
+                "wins": 29
+              },
+              "full-goal": {
+                "losses": 4,
+                "wins": 9
+              },
+              "full-hidden": {
+                "losses": 6,
+                "wins": 30
+              },
+              "full-notes": {
+                "losses": 8,
+                "wins": 26
+              },
+              "full-object": {
+                "losses": 6,
+                "wins": 25
+              },
+              "full-retry": {
+                "losses": 8,
+                "wins": 23
+              },
+              "full-silent": {
+                "losses": 5,
+                "wins": 28
+              },
+              "full-unlabelled": {
+                "losses": 4,
+                "wins": 4
+              },
+              "goal-hidden": {
+                "losses": 8,
+                "wins": 27
+              },
+              "notes-retry": {
+                "losses": 15,
+                "wins": 12
+              },
+              "object-hidden": {
+                "losses": 2,
+                "wins": 7
+              },
+              "retry-direct": {
+                "losses": 0,
+                "wins": 9
+              },
+              "silent-direct": {
+                "losses": 8,
+                "wins": 9
+              },
+              "unlabelled-silent": {
+                "losses": 5,
+                "wins": 28
+              }
+            },
+            "n": 194
+          },
+          "valid": {
+            "arms": {
+              "adaptive": {
+                "bridge": 110,
+                "correct": 94,
+                "empty": 0
+              },
+              "direct": {
+                "bridge": 181,
+                "correct": 76,
+                "empty": 0
+              },
+              "fixed": {
+                "bridge": 120,
+                "correct": 93,
+                "empty": 0
+              },
+              "full": {
+                "bridge": 128,
+                "correct": 95,
+                "empty": 0
+              },
+              "goal": {
+                "bridge": 110,
+                "correct": 93,
+                "empty": 0
+              },
+              "hidden": {
+                "bridge": 154,
+                "correct": 78,
+                "empty": 0
+              },
+              "notes": {
+                "bridge": 153,
+                "correct": 71,
+                "empty": 2
+              },
+              "object": {
+                "bridge": 181,
+                "correct": 81,
+                "empty": 0
+              },
+              "retry": {
+                "bridge": 173,
+                "correct": 88,
+                "empty": 0
+              },
+              "silent": {
+                "bridge": 156,
+                "correct": 69,
+                "empty": 1
+              },
+              "unlabelled": {
+                "bridge": 130,
+                "correct": 92,
+                "empty": 0
+              }
+            },
+            "changes": {
+              "adaptive-fixed": {
+                "losses": 0,
+                "wins": 1
+              },
+              "adaptive-goal": {
+                "losses": 0,
+                "wins": 1
+              },
+              "adaptive-object": {
+                "losses": 13,
+                "wins": 26
+              },
+              "full-direct": {
+                "losses": 15,
+                "wins": 34
+              },
+              "full-goal": {
+                "losses": 8,
+                "wins": 10
+              },
+              "full-hidden": {
+                "losses": 16,
+                "wins": 33
+              },
+              "full-notes": {
+                "losses": 11,
+                "wins": 35
+              },
+              "full-object": {
+                "losses": 14,
+                "wins": 28
+              },
+              "full-retry": {
+                "losses": 20,
+                "wins": 27
+              },
+              "full-silent": {
+                "losses": 10,
+                "wins": 36
+              },
+              "full-unlabelled": {
+                "losses": 4,
+                "wins": 7
+              },
+              "goal-hidden": {
+                "losses": 15,
+                "wins": 30
+              },
+              "notes-retry": {
+                "losses": 32,
+                "wins": 15
+              },
+              "object-hidden": {
+                "losses": 4,
+                "wins": 7
+              },
+              "retry-direct": {
+                "losses": 0,
+                "wins": 12
+              },
+              "silent-direct": {
+                "losses": 18,
+                "wins": 11
+              },
+              "unlabelled-silent": {
+                "losses": 10,
+                "wins": 33
+              }
+            },
+            "n": 725
+          }
+        }
+      }
+    },
+    "draws": 50000,
+    "effects": {
+      "Qwen3.5-27B": {
+        "adaptive-fixed": {
+          "em": {
+            "ci95": [
+              -0.9762900976290098,
+              1.2448132780082988
+            ],
+            "delta": 0.13793103448275862
+          }
+        },
+        "adaptive-goal": {
+          "em": {
+            "ci95": [
+              -0.4160887656033287,
+              1.6107923793028827
+            ],
+            "delta": 0.5517241379310345
+          }
+        },
+        "adaptive-object": {
+          "em": {
+            "ci95": [
+              -0.801068090787717,
+              1.5915119363395225
+            ],
+            "delta": 0.41379310344827586
+          }
+        },
+        "full-direct": {
+          "em": {
+            "ci95": [
+              1.4945652173913044,
+              4.945054945054945
+            ],
+            "delta": 3.1724137931034484
+          }
+        },
+        "full-goal": {
+          "em": {
+            "ci95": [
+              -0.5340632429692351,
+              2.1828103683492497
+            ],
+            "delta": 0.8275862068965517
+          }
+        },
+        "full-hidden": {
+          "em": {
+            "ci95": [
+              -0.40540540540540543,
+              2.3480662983425415
+            ],
+            "delta": 0.9655172413793104
+          }
+        },
+        "full-notes": {
+          "em": {
+            "ci95": [
+              -0.8264462809917356,
+              1.9498607242339834
+            ],
+            "delta": 0.5517241379310345
+          }
+        },
+        "full-object": {
+          "em": {
+            "ci95": [
+              -0.6821282401091405,
+              2.066115702479339
+            ],
+            "delta": 0.6896551724137931
+          }
+        },
+        "full-retry": {
+          "em": {
+            "ci95": [
+              0.4132231404958678,
+              3.2303370786516856
+            ],
+            "delta": 1.7931034482758619
+          }
+        },
+        "full-silent": {
+          "em": {
+            "ci95": [
+              -0.5625879043600562,
+              2.008608321377331
+            ],
+            "delta": 0.6896551724137931
+          }
+        },
+        "full-unlabelled": {
+          "em": {
+            "ci95": [
+              -0.5486968449931412,
+              1.6551724137931034
+            ],
+            "delta": 0.5517241379310345
+          }
+        },
+        "goal-hidden": {
+          "em": {
+            "ci95": [
+              -1.476510067114094,
+              1.7759562841530054
+            ],
+            "delta": 0.13793103448275862
+          }
+        },
+        "notes-retry": {
+          "em": {
+            "ci95": [
+              -0.13831258644536654,
+              2.6737967914438503
+            ],
+            "delta": 1.2413793103448276
+          }
+        },
+        "object-hidden": {
+          "em": {
+            "ci95": [
+              -0.8379888268156425,
+              1.4204545454545454
+            ],
+            "delta": 0.27586206896551724
+          }
+        },
+        "retry-direct": {
+          "em": {
+            "ci95": [
+              0.4064903132116573,
+              2.509907529722589
+            ],
+            "delta": 1.3793103448275863
+          }
+        },
+        "silent-direct": {
+          "em": {
+            "ci95": [
+              0.957592339261286,
+              4.107648725212465
+            ],
+            "delta": 2.4827586206896552
+          }
+        },
+        "unlabelled-silent": {
+          "em": {
+            "ci95": [
+              -1.248266296809986,
+              1.5736766809728182
+            ],
+            "delta": 0.13793103448275862
+          }
+        }
+      },
+      "Qwen3.5-2B": {
+        "adaptive-fixed": {
+          "em": {
+            "ci95": [
+              -0.423728813559322,
+              0.0
+            ],
+            "delta": -0.13793103448275862
+          }
+        },
+        "adaptive-goal": {
+          "em": {
+            "ci95": [
+              -0.423728813559322,
+              0.0
+            ],
+            "delta": -0.13793103448275862
+          }
+        },
+        "adaptive-object": {
+          "em": {
+            "ci95": [
+              -0.9695290858725761,
+              1.248266296809986
+            ],
+            "delta": 0.13793103448275862
+          }
+        },
+        "full-direct": {
+          "em": {
+            "ci95": [
+              -0.13850415512465375,
+              2.3842917251051894
+            ],
+            "delta": 1.103448275862069
+          }
+        },
+        "full-goal": {
+          "em": {
+            "ci95": [
+              -0.42134831460674155,
+              1.349527665317139
+            ],
+            "delta": 0.41379310344827586
+          }
+        },
+        "full-hidden": {
+          "em": {
+            "ci95": [
+              0.13679890560875513,
+              2.15633423180593
+            ],
+            "delta": 1.103448275862069
+          }
+        },
+        "full-notes": {
+          "em": {
+            "ci95": [
+              -0.13736263736263737,
+              2.112676056338028
+            ],
+            "delta": 0.9655172413793104
+          }
+        },
+        "full-object": {
+          "em": {
+            "ci95": [
+              -0.41379310344827586,
+              1.8131734882307602
+            ],
+            "delta": 0.6896551724137931
+          }
+        },
+        "full-retry": {
+          "em": {
+            "ci95": [
+              -0.8287292817679558,
+              1.6643550624133148
+            ],
+            "delta": 0.41379310344827586
+          }
+        },
+        "full-silent": {
+          "em": {
+            "ci95": [
+              0.0,
+              1.971830985915493
+            ],
+            "delta": 0.9655172413793104
+          }
+        },
+        "full-unlabelled": {
+          "em": {
+            "ci95": [
+              -1.011597291351229,
+              0.708215297450425
+            ],
+            "delta": -0.13793103448275862
+          }
+        },
+        "goal-hidden": {
+          "em": {
+            "ci95": [
+              -0.2743484224965706,
+              1.680672268907563
+            ],
+            "delta": 0.6896551724137931
+          }
+        },
+        "notes-retry": {
+          "em": {
+            "ci95": [
+              -1.7105591636008708,
+              0.5610098176718092
+            ],
+            "delta": -0.5517241379310345
+          }
+        },
+        "object-hidden": {
+          "em": {
+            "ci95": [
+              -0.13908205841446453,
+              1.0854816824966078
+            ],
+            "delta": 0.41379310344827586
+          }
+        },
+        "retry-direct": {
+          "em": {
+            "ci95": [
+              -0.1358695652173913,
+              1.532033426183844
+            ],
+            "delta": 0.6896551724137931
+          }
+        },
+        "silent-direct": {
+          "em": {
+            "ci95": [
+              -0.6887052341597797,
+              0.9681881051175657
+            ],
+            "delta": 0.13793103448275862
+          }
+        },
+        "unlabelled-silent": {
+          "em": {
+            "ci95": [
+              0.0,
+              2.2284122562674096
+            ],
+            "delta": 1.103448275862069
+          }
+        }
+      },
+      "Qwen3.5-2B_vs_large": {
+        "full-direct": {
+          "em": {
+            "ci95": [
+              -21.80856536205236,
+              -15.571404602109299
+            ],
+            "delta": -18.620689655172416
+          }
+        },
+        "full-full": {
+          "em": {
+            "ci95": [
+              -25.210084033613445,
+              -18.52898612165615
+            ],
+            "delta": -21.793103448275865
+          }
+        }
+      },
+      "Qwen3.5-4B": {
+        "adaptive-fixed": {
+          "em": {
+            "ci95": [
+              -2.0689655172413794,
+              0.6775067750677507
+            ],
+            "delta": -0.6896551724137931
+          }
+        },
+        "adaptive-goal": {
+          "em": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          }
+        },
+        "adaptive-object": {
+          "em": {
+            "ci95": [
+              -2.4896265560165975,
+              1.4064697609001406
+            ],
+            "delta": -0.5517241379310345
+          }
+        },
+        "full-direct": {
+          "em": {
+            "ci95": [
+              -0.9776536312849162,
+              2.9787234042553195
+            ],
+            "delta": 0.9655172413793104
+          }
+        },
+        "full-goal": {
+          "em": {
+            "ci95": [
+              0.8152173913043478,
+              2.6462395543175488
+            ],
+            "delta": 1.6551724137931034
+          }
+        },
+        "full-hidden": {
+          "em": {
+            "ci95": [
+              0.700280112044818,
+              4.570637119113574
+            ],
+            "delta": 2.6206896551724137
+          }
+        },
+        "full-notes": {
+          "em": {
+            "ci95": [
+              1.2587412587412588,
+              4.878048780487805
+            ],
+            "delta": 3.0344827586206895
+          }
+        },
+        "full-object": {
+          "em": {
+            "ci95": [
+              -0.823045267489712,
+              3.0386740331491713
+            ],
+            "delta": 1.103448275862069
+          }
+        },
+        "full-retry": {
+          "em": {
+            "ci95": [
+              -1.07095046854083,
+              2.9770391270549648
+            ],
+            "delta": 0.9655172413793104
+          }
+        },
+        "full-silent": {
+          "em": {
+            "ci95": [
+              0.7022471910112359,
+              4.335664335664335
+            ],
+            "delta": 2.4827586206896552
+          }
+        },
+        "full-unlabelled": {
+          "em": {
+            "ci95": [
+              -0.5509641873278237,
+              1.400560224089636
+            ],
+            "delta": 0.41379310344827586
+          }
+        },
+        "goal-hidden": {
+          "em": {
+            "ci95": [
+              -0.9358288770053476,
+              2.8925619834710745
+            ],
+            "delta": 0.9655172413793104
+          }
+        },
+        "notes-retry": {
+          "em": {
+            "ci95": [
+              -3.9509536784741144,
+              -0.27137042062415195
+            ],
+            "delta": -2.0689655172413794
+          }
+        },
+        "object-hidden": {
+          "em": {
+            "ci95": [
+              0.2691790040376851,
+              2.896551724137931
+            ],
+            "delta": 1.5172413793103448
+          }
+        },
+        "retry-direct": {
+          "em": {
+            "ci95": [
+              -1.342281879194631,
+              1.3477543641396699
+            ],
+            "delta": 0.0
+          }
+        },
+        "silent-direct": {
+          "em": {
+            "ci95": [
+              -3.146374829001368,
+              0.0
+            ],
+            "delta": -1.5172413793103448
+          }
+        },
+        "unlabelled-silent": {
+          "em": {
+            "ci95": [
+              0.4103967168262654,
+              3.829787234042553
+            ],
+            "delta": 2.0689655172413794
+          }
+        }
+      },
+      "Qwen3.5-4B_vs_large": {
+        "full-direct": {
+          "em": {
+            "ci95": [
+              -12.885154061624648,
+              -7.084468664850137
+            ],
+            "delta": -9.931034482758621
+          }
+        },
+        "full-full": {
+          "em": {
+            "ci95": [
+              -16.256830601092894,
+              -10.05361930294906
+            ],
+            "delta": -13.10344827586207
+          }
+        }
+      },
+      "Qwen3.5-9B": {
+        "adaptive-fixed": {
+          "em": {
+            "ci95": [
+              -0.42253521126760557,
+              2.4657534246575343
+            ],
+            "delta": 0.9655172413793104
+          }
+        },
+        "adaptive-goal": {
+          "em": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          }
+        },
+        "adaptive-object": {
+          "em": {
+            "ci95": [
+              -0.9497964721845319,
+              2.8885832187070153
+            ],
+            "delta": 0.9655172413793104
+          }
+        },
+        "full-direct": {
+          "em": {
+            "ci95": [
+              -3.7552155771905427,
+              0.4172461752433936
+            ],
+            "delta": -1.6551724137931034
+          }
+        },
+        "full-goal": {
+          "em": {
+            "ci95": [
+              -3.35195530726257,
+              -0.8583384426732048
+            ],
+            "delta": -2.0689655172413794
+          }
+        },
+        "full-hidden": {
+          "em": {
+            "ci95": [
+              -6.082036775106082,
+              -1.7241379310344827
+            ],
+            "delta": -3.8620689655172415
+          }
+        },
+        "full-notes": {
+          "em": {
+            "ci95": [
+              -3.8770053475935833,
+              0.2743484224965706
+            ],
+            "delta": -1.7931034482758619
+          }
+        },
+        "full-object": {
+          "em": {
+            "ci95": [
+              -2.9810298102981028,
+              0.8000267022696945
+            ],
+            "delta": -1.103448275862069
+          }
+        },
+        "full-retry": {
+          "em": {
+            "ci95": [
+              -3.9270687237026647,
+              0.28368794326241137
+            ],
+            "delta": -1.7931034482758619
+          }
+        },
+        "full-silent": {
+          "em": {
+            "ci95": [
+              -3.9671682626538987,
+              0.0
+            ],
+            "delta": -1.9310344827586208
+          }
+        },
+        "full-unlabelled": {
+          "em": {
+            "ci95": [
+              -1.6151284404668187,
+              1.0767160161507403
+            ],
+            "delta": -0.27586206896551724
+          }
+        },
+        "goal-hidden": {
+          "em": {
+            "ci95": [
+              -3.7815126050420167,
+              0.13908205841446453
+            ],
+            "delta": -1.7931034482758619
+          }
+        },
+        "notes-retry": {
+          "em": {
+            "ci95": [
+              -1.7520806733815668,
+              1.766304347826087
+            ],
+            "delta": 0.0
+          }
+        },
+        "object-hidden": {
+          "em": {
+            "ci95": [
+              -4.395604395604396,
+              -1.2465373961218837
+            ],
+            "delta": -2.7586206896551726
+          }
+        },
+        "retry-direct": {
+          "em": {
+            "ci95": [
+              -0.8298755186721992,
+              1.1142061281337048
+            ],
+            "delta": 0.13793103448275862
+          }
+        },
+        "silent-direct": {
+          "em": {
+            "ci95": [
+              -1.21790323112974,
+              1.7711171662125342
+            ],
+            "delta": 0.27586206896551724
+          }
+        },
+        "unlabelled-silent": {
+          "em": {
+            "ci95": [
+              -3.5665294924554183,
+              0.2724795640326975
+            ],
+            "delta": -1.6551724137931034
+          }
+        }
+      },
+      "Qwen3.5-9B_vs_large": {
+        "full-direct": {
+          "em": {
+            "ci95": [
+              -6.751054852320674,
+              -1.2747875354107647
+            ],
+            "delta": -4.0
+          }
+        },
+        "full-full": {
+          "em": {
+            "ci95": [
+              -9.97229916897507,
+              -4.43206789492275
+            ],
+            "delta": -7.1724137931034475
+          }
+        }
+      },
+      "gemma-4-E4B-it": {
+        "adaptive-fixed": {
+          "em": {
+            "ci95": [
+              0.0,
+              0.4243281471004243
+            ],
+            "delta": 0.13793103448275862
+          }
+        },
+        "adaptive-goal": {
+          "em": {
+            "ci95": [
+              0.0,
+              0.4243281471004243
+            ],
+            "delta": 0.13793103448275862
+          }
+        },
+        "adaptive-object": {
+          "em": {
+            "ci95": [
+              0.13736263736263737,
+              3.4993270524899054
+            ],
+            "delta": 1.7931034482758619
+          }
+        },
+        "full-direct": {
+          "em": {
+            "ci95": [
+              0.6887052341597797,
+              4.5769764216366156
+            ],
+            "delta": 2.6206896551724137
+          }
+        },
+        "full-goal": {
+          "em": {
+            "ci95": [
+              -0.8391902215431626,
+              1.4204545454545454
+            ],
+            "delta": 0.27586206896551724
+          }
+        },
+        "full-hidden": {
+          "em": {
+            "ci95": [
+              0.42674253200568996,
+              4.2699724517906334
+            ],
+            "delta": 2.344827586206897
+          }
+        },
+        "full-notes": {
+          "em": {
+            "ci95": [
+              1.5235457063711912,
+              5.160390516039052
+            ],
+            "delta": 3.310344827586207
+          }
+        },
+        "full-object": {
+          "em": {
+            "ci95": [
+              0.14204545454545456,
+              3.708791208791209
+            ],
+            "delta": 1.9310344827586208
+          }
+        },
+        "full-retry": {
+          "em": {
+            "ci95": [
+              -0.949828734292962,
+              2.8727770177838576
+            ],
+            "delta": 0.9655172413793104
+          }
+        },
+        "full-silent": {
+          "em": {
+            "ci95": [
+              1.790633608815427,
+              5.47400376294233
+            ],
+            "delta": 3.5862068965517238
+          }
+        },
+        "full-unlabelled": {
+          "em": {
+            "ci95": [
+              -0.425531914893617,
+              1.349527665317139
+            ],
+            "delta": 0.41379310344827586
+          }
+        },
+        "goal-hidden": {
+          "em": {
+            "ci95": [
+              0.27548209366391185,
+              3.9160839160839163
+            ],
+            "delta": 2.0689655172413794
+          }
+        },
+        "notes-retry": {
+          "em": {
+            "ci95": [
+              -4.264099037138927,
+              -0.4304006528182583
+            ],
+            "delta": -2.344827586206897
+          }
+        },
+        "object-hidden": {
+          "em": {
+            "ci95": [
+              -0.4231311706629055,
+              1.3404825737265416
+            ],
+            "delta": 0.41379310344827586
+          }
+        },
+        "retry-direct": {
+          "em": {
+            "ci95": [
+              0.8152173913043478,
+              2.6525198938992043
+            ],
+            "delta": 1.6551724137931034
+          }
+        },
+        "silent-direct": {
+          "em": {
+            "ci95": [
+              -2.496532593619972,
+              0.5434782608695652
+            ],
+            "delta": -0.9655172413793104
+          }
+        },
+        "unlabelled-silent": {
+          "em": {
+            "ci95": [
+              1.4204545454545454,
+              4.979811574697174
+            ],
+            "delta": 3.1724137931034484
+          }
+        }
+      },
+      "gemma-4-E4B-it_vs_large": {
+        "full-direct": {
+          "em": {
+            "ci95": [
+              -12.973817473795885,
+              -6.666666666666667
+            ],
+            "delta": -9.793103448275863
+          }
+        },
+        "full-full": {
+          "em": {
+            "ci95": [
+              -16.301369863013697,
+              -9.749229241588594
+            ],
+            "delta": -12.96551724137931
+          }
+        }
+      },
+      "small": {
+        "adaptive-fixed": {
+          "bridge": {
+            "ci95": [
+              -1.304654442877292,
+              0.2074688796680498
+            ],
+            "delta": -0.5517241379310345
+          },
+          "em": {
+            "ci95": [
+              -0.4584001889209507,
+              0.6097560975609756
+            ],
+            "delta": 0.06896551724137931,
+            "family": 3,
+            "simultaneous95": [
+              -0.5829903978052127,
+              0.7261410788381742
+            ]
+          },
+          "f1": {
+            "ci95": [
+              -0.4956300323239961,
+              0.5880575450011504
+            ],
+            "delta": 0.04732904763330735
+          }
+        },
+        "adaptive-goal": {
+          "bridge": {
+            "ci95": [
+              -0.03506311360448808,
+              0.4098360655737705
+            ],
+            "delta": 0.1724137931034483
+          },
+          "em": {
+            "ci95": [
+              -0.10316368638239339,
+              0.10330578512396695
+            ],
+            "delta": 0.0,
+            "family": 3,
+            "simultaneous95": [
+              -0.13192612137203166,
+              0.1342281879194631
+            ]
+          },
+          "f1": {
+            "ci95": [
+              -0.12038086799667182,
+              0.14210582235444114
+            ],
+            "delta": 0.006329877019532191
+          }
+        },
+        "adaptive-object": {
+          "bridge": {
+            "ci95": [
+              -3.3448275862068964,
+              -0.7402422611036339
+            ],
+            "delta": -2.0344827586206895
+          },
+          "em": {
+            "ci95": [
+              -0.2824858757062147,
+              1.4644351464435146
+            ],
+            "delta": 0.5862068965517242,
+            "family": 3,
+            "simultaneous95": [
+              -0.47814207650273227,
+              1.6619853764165495
+            ]
+          },
+          "f1": {
+            "ci95": [
+              -0.5818666214139333,
+              1.184938748656328
+            ],
+            "delta": 0.2994430139764825
+          }
+        },
+        "full-direct": {
+          "bridge": {
+            "ci95": [
+              -4.652777777777778,
+              -1.8439716312056738
+            ],
+            "delta": -3.2413793103448274
+          },
+          "em": {
+            "ci95": [
+              -0.2393980848153215,
+              1.766338658322356
+            ],
+            "delta": 0.7586206896551724,
+            "family": 4,
+            "simultaneous95": [
+              -0.496697836406888,
+              2.0590554413671667
+            ]
+          },
+          "f1": {
+            "ci95": [
+              0.3524440471871602,
+              2.385997381660354
+            ],
+            "delta": 1.3535245098261182
+          }
+        },
+        "full-goal": {
+          "bridge": {
+            "ci95": [
+              -0.8928571428571428,
+              0.8207934336525308
+            ],
+            "delta": -0.034482758620689655
+          },
+          "em": {
+            "ci95": [
+              -0.41552687287969536,
+              0.554016620498615
+            ],
+            "delta": 0.06896551724137931
+          },
+          "f1": {
+            "ci95": [
+              -0.14994462200178793,
+              0.8505287892001966
+            ],
+            "delta": 0.3463304211411581
+          }
+        },
+        "full-hidden": {
+          "bridge": {
+            "ci95": [
+              -4.281767955801105,
+              -1.4767932489451476
+            ],
+            "delta": -2.8620689655172415
+          },
+          "em": {
+            "ci95": [
+              -0.37774725274725274,
+              1.5006821282401093
+            ],
+            "delta": 0.5517241379310345
+          },
+          "f1": {
+            "ci95": [
+              0.1862725134716711,
+              2.070112773876206
+            ],
+            "delta": 1.1171962953197263
+          }
+        },
+        "full-notes": {
+          "bridge": {
+            "ci95": [
+              -2.755693481516604,
+              0.06858710562414265
+            ],
+            "delta": -1.3448275862068966
+          },
+          "em": {
+            "ci95": [
+              0.4433682544579962,
+              2.3383768913342506
+            ],
+            "delta": 1.3793103448275863,
+            "family": 4,
+            "simultaneous95": [
+              0.17409470752089137,
+              2.6101693863365543
+            ]
+          },
+          "f1": {
+            "ci95": [
+              0.7680697046897383,
+              2.650418811995938
+            ],
+            "delta": 1.69461749073465
+          }
+        },
+        "full-object": {
+          "bridge": {
+            "ci95": [
+              -3.5569173261546445,
+              -0.9467040673211781
+            ],
+            "delta": -2.2413793103448274
+          },
+          "em": {
+            "ci95": [
+              -0.24339360222531292,
+              1.5499056223601846
+            ],
+            "delta": 0.6551724137931034
+          },
+          "f1": {
+            "ci95": [
+              -0.25700772962795265,
+              1.540525438256165
+            ],
+            "delta": 0.6394435580981083
+          }
+        },
+        "full-retry": {
+          "bridge": {
+            "ci95": [
+              -5.116758241758242,
+              -2.361111111111111
+            ],
+            "delta": -3.724137931034482
+          },
+          "em": {
+            "ci95": [
+              -0.8368200836820083,
+              1.1224489795918366
+            ],
+            "delta": 0.13793103448275862,
+            "family": 4,
+            "simultaneous95": [
+              -1.1055634807417976,
+              1.394700139470014
+            ]
+          },
+          "f1": {
+            "ci95": [
+              -0.38143851766511905,
+              1.6417622549177113
+            ],
+            "delta": 0.6182005426056003
+          }
+        },
+        "full-silent": {
+          "bridge": {
+            "ci95": [
+              -4.467939972714871,
+              -1.6960363820343567
+            ],
+            "delta": -3.0689655172413794
+          },
+          "em": {
+            "ci95": [
+              0.3798342541436464,
+              2.207977207977208
+            ],
+            "delta": 1.2758620689655173
+          },
+          "f1": {
+            "ci95": [
+              0.8210854466922818,
+              2.6544218759378997
+            ],
+            "delta": 1.7176012036860946
+          }
+        },
+        "full-unlabelled": {
+          "bridge": {
+            "ci95": [
+              -0.9129213483146067,
+              0.49295774647887325
+            ],
+            "delta": -0.20689655172413793
+          },
+          "em": {
+            "ci95": [
+              -0.3928571428571429,
+              0.6056527590847914
+            ],
+            "delta": 0.10344827586206896,
+            "family": 4,
+            "simultaneous95": [
+              -0.5304101838755304,
+              0.7467819699059037
+            ]
+          },
+          "f1": {
+            "ci95": [
+              -0.6653478235743372,
+              0.3060407803040197
+            ],
+            "delta": -0.17955429563869932
+          }
+        },
+        "goal-hidden": {
+          "bridge": {
+            "ci95": [
+              -4.120111731843576,
+              -1.5582655826558265
+            ],
+            "delta": -2.8275862068965516
+          },
+          "em": {
+            "ci95": [
+              -0.4149377593360996,
+              1.396457765667575
+            ],
+            "delta": 0.4827586206896552
+          },
+          "f1": {
+            "ci95": [
+              -0.14857348334556625,
+              1.7082352278295871
+            ],
+            "delta": 0.7708658741785678
+          }
+        },
+        "notes-retry": {
+          "bridge": {
+            "ci95": [
+              -3.571428571428571,
+              -1.2119113573407203
+            ],
+            "delta": -2.379310344827586
+          },
+          "em": {
+            "ci95": [
+              -2.1587743732590527,
+              -0.34198558378746013
+            ],
+            "delta": -1.2413793103448276
+          },
+          "f1": {
+            "ci95": [
+              -1.9383987041250015,
+              -0.21847058987577395
+            ],
+            "delta": -1.0764169481290509
+          }
+        },
+        "object-hidden": {
+          "bridge": {
+            "ci95": [
+              -1.6095890410958904,
+              0.34435261707988984
+            ],
+            "delta": -0.6206896551724138
+          },
+          "em": {
+            "ci95": [
+              -0.6983240223463687,
+              0.4881450488145049
+            ],
+            "delta": -0.10344827586206896
+          },
+          "f1": {
+            "ci95": [
+              -0.13717944762918918,
+              1.0954298966660694
+            ],
+            "delta": 0.4777527372216173
+          }
+        },
+        "retry-direct": {
+          "bridge": {
+            "ci95": [
+              -0.28169014084507044,
+              1.2567934782608696
+            ],
+            "delta": 0.4827586206896552
+          },
+          "em": {
+            "ci95": [
+              0.1375515818431912,
+              1.1142061281337048
+            ],
+            "delta": 0.6206896551724138
+          },
+          "f1": {
+            "ci95": [
+              0.237412566566528,
+              1.2429690242196618
+            ],
+            "delta": 0.7353239672205188
+          }
+        },
+        "silent-direct": {
+          "bridge": {
+            "ci95": [
+              -1.1643835616438356,
+              0.8230636916763958
+            ],
+            "delta": -0.1724137931034483
+          },
+          "em": {
+            "ci95": [
+              -1.280323450134771,
+              0.24407252440725244
+            ],
+            "delta": -0.5172413793103449
+          },
+          "f1": {
+            "ci95": [
+              -1.0617296181084546,
+              0.3370403928222383
+            ],
+            "delta": -0.3640766938599755
+          }
+        },
+        "unlabelled-silent": {
+          "bridge": {
+            "ci95": [
+              -4.224376731301939,
+              -1.518194192377494
+            ],
+            "delta": -2.8620689655172415
+          },
+          "em": {
+            "ci95": [
+              0.3090553350970018,
+              2.080394922425952
+            ],
+            "delta": 1.1724137931034484
+          },
+          "f1": {
+            "ci95": [
+              0.9951146204962686,
+              2.82628729373451
+            ],
+            "delta": 1.897155499324793
+          }
+        }
+      },
+      "small_vs_large": {
+        "full-direct": {
+          "em": {
+            "ci95": [
+              -13.129515295326764,
+              -8.127572016460906
+            ],
+            "delta": -10.586206896551724
+          }
+        },
+        "full-full": {
+          "em": {
+            "ci95": [
+              -16.492365318842342,
+              -11.134163208852007
+            ],
+            "delta": -13.75862068965517
+          }
+        }
+      }
+    },
+    "n": 725,
+    "registration": "cf562c7a57f469fcd53b7cf626dfb71fbd01b1c30507f7a2517e9de09c098031",
+    "scorer": "b4f3e2f56457388f98477cbdbee2b4885877e13f436173909e594ea6f68441c5",
+    "scores": {
+      "Qwen3.5-27B": {
+        "adaptive": {
+          "bridge": 5.241379310344827,
+          "em": 25.79310344827586,
+          "f1": 32.48384273283387
+        },
+        "direct": {
+          "bridge": 10.620689655172413,
+          "em": 22.896551724137932,
+          "f1": 28.995339436313067
+        },
+        "fixed": {
+          "bridge": 5.241379310344827,
+          "em": 25.655172413793103,
+          "f1": 32.610539565413056
+        },
+        "full": {
+          "bridge": 2.7586206896551726,
+          "em": 26.068965517241377,
+          "f1": 32.27238637310165
+        },
+        "goal": {
+          "bridge": 3.310344827586207,
+          "em": 25.24137931034483,
+          "f1": 31.991888709845366
+        },
+        "hidden": {
+          "bridge": 8.689655172413794,
+          "em": 25.103448275862068,
+          "f1": 31.739458314007262
+        },
+        "notes": {
+          "bridge": 6.758620689655172,
+          "em": 25.517241379310345,
+          "f1": 32.44389077584338
+        },
+        "object": {
+          "bridge": 5.517241379310345,
+          "em": 25.379310344827587,
+          "f1": 32.564562553918805
+        },
+        "retry": {
+          "bridge": 10.758620689655173,
+          "em": 24.275862068965516,
+          "f1": 30.845705162540867
+        },
+        "silent": {
+          "bridge": 7.310344827586207,
+          "em": 25.379310344827587,
+          "f1": 32.18092030029683
+        },
+        "unlabelled": {
+          "bridge": 7.1724137931034475,
+          "em": 25.517241379310345,
+          "f1": 31.831756009550393
+        }
+      },
+      "Qwen3.5-2B": {
+        "adaptive": {
+          "bridge": 15.310344827586206,
+          "em": 3.724137931034482,
+          "f1": 6.567917140330932
+        },
+        "direct": {
+          "bridge": 8.551724137931034,
+          "em": 3.1724137931034484,
+          "f1": 5.62208377603915
+        },
+        "fixed": {
+          "bridge": 15.172413793103448,
+          "em": 3.8620689655172415,
+          "f1": 6.5477579891373
+        },
+        "full": {
+          "bridge": 15.448275862068966,
+          "em": 4.275862068965517,
+          "f1": 7.268781252554072
+        },
+        "goal": {
+          "bridge": 15.03448275862069,
+          "em": 3.8620689655172415,
+          "f1": 6.556422887457371
+        },
+        "hidden": {
+          "bridge": 14.06896551724138,
+          "em": 3.1724137931034484,
+          "f1": 5.632950191570881
+        },
+        "notes": {
+          "bridge": 8.413793103448276,
+          "em": 3.310344827586207,
+          "f1": 6.07775301101873
+        },
+        "object": {
+          "bridge": 13.241379310344827,
+          "em": 3.5862068965517238,
+          "f1": 6.378276084969796
+        },
+        "retry": {
+          "bridge": 10.620689655172413,
+          "em": 3.8620689655172415,
+          "f1": 6.390611416980585
+        },
+        "silent": {
+          "bridge": 12.551724137931034,
+          "em": 3.310344827586207,
+          "f1": 5.802050935316654
+        },
+        "unlabelled": {
+          "bridge": 14.06896551724138,
+          "em": 4.413793103448276,
+          "f1": 7.604678688451508
+        }
+      },
+      "Qwen3.5-4B": {
+        "adaptive": {
+          "bridge": 20.689655172413794,
+          "em": 11.310344827586206,
+          "f1": 15.475237567433572
+        },
+        "direct": {
+          "bridge": 22.758620689655174,
+          "em": 12.0,
+          "f1": 16.84169078216265
+        },
+        "fixed": {
+          "bridge": 19.034482758620687,
+          "em": 12.0,
+          "f1": 16.864797928190693
+        },
+        "full": {
+          "bridge": 18.482758620689655,
+          "em": 12.96551724137931,
+          "f1": 17.302648470706547
+        },
+        "goal": {
+          "bridge": 20.275862068965516,
+          "em": 11.310344827586206,
+          "f1": 15.59934334671177
+        },
+        "hidden": {
+          "bridge": 22.896551724137932,
+          "em": 10.344827586206897,
+          "f1": 15.265949129179617
+        },
+        "notes": {
+          "bridge": 23.17241379310345,
+          "em": 9.931034482758621,
+          "f1": 15.095854090119062
+        },
+        "object": {
+          "bridge": 17.379310344827587,
+          "em": 11.862068965517242,
+          "f1": 17.305359869442288
+        },
+        "retry": {
+          "bridge": 22.620689655172413,
+          "em": 12.0,
+          "f1": 17.433708725904733
+        },
+        "silent": {
+          "bridge": 24.275862068965516,
+          "em": 10.482758620689655,
+          "f1": 15.511737057726169
+        },
+        "unlabelled": {
+          "bridge": 19.586206896551726,
+          "em": 12.551724137931034,
+          "f1": 17.406287488138666
+        }
+      },
+      "Qwen3.5-9B": {
+        "adaptive": {
+          "bridge": 13.379310344827585,
+          "em": 20.96551724137931,
+          "f1": 26.227679626163663
+        },
+        "direct": {
+          "bridge": 20.413793103448278,
+          "em": 20.551724137931036,
+          "f1": 24.91478962382133
+        },
+        "fixed": {
+          "bridge": 16.0,
+          "em": 20.0,
+          "f1": 24.933330042158907
+        },
+        "full": {
+          "bridge": 12.137931034482758,
+          "em": 18.89655172413793,
+          "f1": 25.024417795978454
+        },
+        "goal": {
+          "bridge": 13.379310344827585,
+          "em": 20.96551724137931,
+          "f1": 26.227679626163663
+        },
+        "hidden": {
+          "bridge": 16.96551724137931,
+          "em": 22.758620689655174,
+          "f1": 27.165619430528153
+        },
+        "notes": {
+          "bridge": 16.413793103448278,
+          "em": 20.689655172413794,
+          "f1": 25.05628093373955
+        },
+        "object": {
+          "bridge": 17.103448275862068,
+          "em": 20.0,
+          "f1": 25.551746108850836
+        },
+        "retry": {
+          "bridge": 21.517241379310345,
+          "em": 20.689655172413794,
+          "f1": 24.860728742174242
+        },
+        "silent": {
+          "bridge": 17.655172413793103,
+          "em": 20.82758620689655,
+          "f1": 25.095658019390264
+        },
+        "unlabelled": {
+          "bridge": 12.96551724137931,
+          "em": 19.17241379310345,
+          "f1": 25.1022411000055
+        }
+      },
+      "gemma-4-E4B-it": {
+        "adaptive": {
+          "bridge": 15.172413793103448,
+          "em": 12.96551724137931,
+          "f1": 18.727090042206942
+        },
+        "direct": {
+          "bridge": 24.96551724137931,
+          "em": 10.482758620689655,
+          "f1": 15.56526433129401
+        },
+        "fixed": {
+          "bridge": 16.551724137931036,
+          "em": 12.827586206896552,
+          "f1": 18.46272222611499
+        },
+        "full": {
+          "bridge": 17.655172413793103,
+          "em": 13.10344827586207,
+          "f1": 18.76207903338254
+        },
+        "goal": {
+          "bridge": 15.172413793103448,
+          "em": 12.827586206896552,
+          "f1": 18.589159007724184
+        },
+        "hidden": {
+          "bridge": 21.241379310344826,
+          "em": 10.758620689655173,
+          "f1": 15.824622620064064
+        },
+        "notes": {
+          "bridge": 21.103448275862068,
+          "em": 9.793103448275863,
+          "f1": 15.349568554805673
+        },
+        "object": {
+          "bridge": 24.96551724137931,
+          "em": 11.172413793103448,
+          "f1": 16.564770256966266
+        },
+        "retry": {
+          "bridge": 23.862068965517242,
+          "em": 12.137931034482758,
+          "f1": 17.200075497139657
+        },
+        "silent": {
+          "bridge": 21.517241379310345,
+          "em": 9.517241379310343,
+          "f1": 15.078075725444146
+        },
+        "unlabelled": {
+          "bridge": 17.93103448275862,
+          "em": 12.689655172413794,
+          "f1": 18.96293645858074
+        }
+      },
+      "small": {
+        "adaptive": {
+          "bridge": 16.137931034482758,
+          "em": 12.241379310344827,
+          "f1": 16.74948109403378
+        },
+        "direct": {
+          "bridge": 19.17241379310345,
+          "em": 11.551724137931034,
+          "f1": 15.735957128329286
+        },
+        "fixed": {
+          "bridge": 16.689655172413794,
+          "em": 12.172413793103448,
+          "f1": 16.70215204640047
+        },
+        "full": {
+          "bridge": 15.931034482758621,
+          "em": 12.310344827586208,
+          "f1": 17.089481638155405
+        },
+        "goal": {
+          "bridge": 15.96551724137931,
+          "em": 12.241379310344827,
+          "f1": 16.743151217014248
+        },
+        "hidden": {
+          "bridge": 18.79310344827586,
+          "em": 11.758620689655173,
+          "f1": 15.97228534283568
+        },
+        "notes": {
+          "bridge": 17.275862068965516,
+          "em": 10.931034482758621,
+          "f1": 15.394864147420753
+        },
+        "object": {
+          "bridge": 18.17241379310345,
+          "em": 11.655172413793103,
+          "f1": 16.450038080057293
+        },
+        "retry": {
+          "bridge": 19.655172413793103,
+          "em": 12.172413793103448,
+          "f1": 16.471281095549802
+        },
+        "silent": {
+          "bridge": 19.0,
+          "em": 11.03448275862069,
+          "f1": 15.37188043446931
+        },
+        "unlabelled": {
+          "bridge": 16.137931034482758,
+          "em": 12.206896551724137,
+          "f1": 17.269035933794104
+        }
+      }
+    },
+    "seed": 42,
+    "sources": {
+      "Qwen3.5-27B": "7601a47063caa885d1ddcf8eb2ea1ab727ce3eb5cda0ede8d4fd64441b8bbabe",
+      "Qwen3.5-2B": "226f4da2a616a5a58566bc40eabb875b11013a6adea45cfe338f9aebe7d5976e",
+      "Qwen3.5-4B": "3e979ff6a34bc769e9d177b5665307bec74dee138c008b2315fd6a7e4dde9ec8",
+      "Qwen3.5-9B": "8462aa582ec868c7f5caeb4692a833b8bb9c89d44c23cd88be1b1b7bd3736679",
+      "gemma-4-E4B-it": "90db5d21acef1411cc04bdd729ed16e6f5474a98baeaf3e61d5adfacfab41c79"
+    },
+    "usage": {
+      "Qwen3.5-27B": {
+        "adaptive": {
+          "invalid": 0,
+          "logical": 725,
+          "output": 1450,
+          "prompt": 437903
+        },
+        "direct": {
+          "invalid": 0,
+          "logical": 725,
+          "output": 4715,
+          "prompt": 324078
+        },
+        "fixed": {
+          "invalid": 0,
+          "logical": 725,
+          "output": 1450,
+          "prompt": 437903
+        },
+        "notes": {
+          "invalid": 564,
+          "logical": 725,
+          "output": 67769,
+          "prompt": 322628
+        },
+        "reader": {
+          "invalid": 0,
+          "logical": 5235,
+          "output": 39405,
+          "prompt": 3192974
+        },
+        "search": {
+          "invalid": 0,
+          "logical": 725,
+          "output": 7772,
+          "prompt": 214688
+        },
+        "writer": {
+          "invalid": 0,
+          "logical": 725,
+          "output": 13477,
+          "prompt": 345828
+        }
+      },
+      "Qwen3.5-2B": {
+        "adaptive": {
+          "invalid": 0,
+          "logical": 724,
+          "output": 1448,
+          "prompt": 426683
+        },
+        "direct": {
+          "invalid": 0,
+          "logical": 724,
+          "output": 7251,
+          "prompt": 313015
+        },
+        "fixed": {
+          "invalid": 0,
+          "logical": 724,
+          "output": 1448,
+          "prompt": 426683
+        },
+        "notes": {
+          "invalid": 184,
+          "logical": 724,
+          "output": 53724,
+          "prompt": 311567
+        },
+        "reader": {
+          "invalid": 0,
+          "logical": 5598,
+          "output": 46077,
+          "prompt": 3332412
+        },
+        "search": {
+          "invalid": 1,
+          "logical": 725,
+          "output": 10751,
+          "prompt": 214688
+        },
+        "writer": {
+          "invalid": 2,
+          "logical": 724,
+          "output": 21218,
+          "prompt": 334735
+        }
+      },
+      "Qwen3.5-4B": {
+        "adaptive": {
+          "invalid": 0,
+          "logical": 723,
+          "output": 1446,
+          "prompt": 425695
+        },
+        "direct": {
+          "invalid": 0,
+          "logical": 723,
+          "output": 5760,
+          "prompt": 312184
+        },
+        "fixed": {
+          "invalid": 0,
+          "logical": 723,
+          "output": 1446,
+          "prompt": 425695
+        },
+        "notes": {
+          "invalid": 595,
+          "logical": 723,
+          "output": 67480,
+          "prompt": 310738
+        },
+        "reader": {
+          "invalid": 5,
+          "logical": 5189,
+          "output": 38744,
+          "prompt": 3086807
+        },
+        "search": {
+          "invalid": 2,
+          "logical": 725,
+          "output": 9251,
+          "prompt": 214688
+        },
+        "writer": {
+          "invalid": 0,
+          "logical": 723,
+          "output": 17093,
+          "prompt": 333874
+        }
+      },
+      "Qwen3.5-9B": {
+        "adaptive": {
+          "invalid": 0,
+          "logical": 725,
+          "output": 1450,
+          "prompt": 429236
+        },
+        "direct": {
+          "invalid": 0,
+          "logical": 725,
+          "output": 4889,
+          "prompt": 315411
+        },
+        "fixed": {
+          "invalid": 0,
+          "logical": 725,
+          "output": 1450,
+          "prompt": 429236
+        },
+        "notes": {
+          "invalid": 586,
+          "logical": 725,
+          "output": 67893,
+          "prompt": 313961
+        },
+        "reader": {
+          "invalid": 6,
+          "logical": 5213,
+          "output": 44342,
+          "prompt": 3118417
+        },
+        "search": {
+          "invalid": 0,
+          "logical": 725,
+          "output": 7712,
+          "prompt": 214688
+        },
+        "writer": {
+          "invalid": 0,
+          "logical": 725,
+          "output": 15842,
+          "prompt": 337161
+        }
+      },
+      "gemma-4-E4B-it": {
+        "adaptive": {
+          "invalid": 0,
+          "logical": 725,
+          "output": 1450,
+          "prompt": 421403
+        },
+        "direct": {
+          "invalid": 0,
+          "logical": 725,
+          "output": 5219,
+          "prompt": 311203
+        },
+        "fixed": {
+          "invalid": 0,
+          "logical": 725,
+          "output": 1450,
+          "prompt": 421403
+        },
+        "notes": {
+          "invalid": 122,
+          "logical": 725,
+          "output": 49631,
+          "prompt": 311928
+        },
+        "reader": {
+          "invalid": 2,
+          "logical": 5678,
+          "output": 43623,
+          "prompt": 3369987
+        },
+        "search": {
+          "invalid": 0,
+          "logical": 725,
+          "output": 7965,
+          "prompt": 210721
+        },
+        "writer": {
+          "invalid": 0,
+          "logical": 725,
+          "output": 15513,
+          "prompt": 334403
+        }
+      }
+    }
+  }
+}

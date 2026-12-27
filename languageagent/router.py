@@ -1,4 +1,4 @@
-"""An explicit, fixed OpenRouter route. No key storage or implicit fallback."""
+"""Isolated PowerShell gateway for OpenRouter and RouterAI. No key storage or implicit fallback."""
 
 import json
 import os
@@ -18,11 +18,17 @@ TAG = "deepinfra/bf16"
 RATES = DEFAULT_RATES  # maximum USD per million tokens
 
 
-def wire(path, payload=None):
+def wire(path, payload=None, *, service="openrouter"):
+    if service not in ("openrouter", "routerai"):
+        raise ValueError("Unknown gateway")
     shell = shutil.which("pwsh") or shutil.which("powershell")
     if not shell:
-        raise RuntimeError("Install PowerShell 7 for the OpenRouter transport")
-    req = {"path": path, "payload": json.dumps(payload, ensure_ascii=False)}
+        raise RuntimeError("Install PowerShell to use the external model service")
+    req = {
+        "service": service,
+        "path": path,
+        "payload": json.dumps(payload, ensure_ascii=False),
+    }
     proc = subprocess.run(
         [
             shell,
@@ -34,10 +40,10 @@ def wire(path, payload=None):
         input=json.dumps(req).encode(),
         capture_output=True,
         check=False,
-        timeout=120,
+        timeout=510 if service == "routerai" and payload is not None else 120,
     )
     if proc.returncode:
-        raise RuntimeError("OpenRouter transport failed, check PowerShell availability")
+        raise RuntimeError("API transport failed, check PowerShell availability")
     try:
         resp = json.loads(proc.stdout)
     except ValueError:
@@ -75,7 +81,6 @@ def check(model=MODEL, tag=TAG, rates=RATES):
         "model": model,
         "provider": item["provider_name"],
         "tag": tag,
-        "usd_per_million": price,
         "quantization": item.get("quantization"),
         "params": item["supported_parameters"],
     }
@@ -142,8 +147,15 @@ class Router:
                 self._error = exc
                 raise
 
+    def response_format(self, kind):
+        if kind != "reflect" and "response_format" in self.route["params"]:
+            return {"type": "json_object"}
+
+    def completion_cap(self, kind):
+        return 512 if kind == "reflect" else 768
+
     def _call(self, messages, arm, phase, uid, kind):
-        cap = 512 if kind == "reflect" else 768
+        cap = self.completion_cap(kind)
         route = self.route
         body = {
             "model": self.model,
@@ -166,8 +178,9 @@ class Router:
             )
         if "reasoning" in params:
             body["reasoning"] = {"enabled": False}
-        if kind != "reflect" and "response_format" in params:
-            body["response_format"] = {"type": "json_object"}
+        response_format = self.response_format(kind)
+        if response_format:
+            body["response_format"] = response_format
         raw = json.dumps(body, ensure_ascii=False).encode()
         prompt_reserve = len(raw) + 512
         reserve = (prompt_reserve * self.rates[0] + cap * self.rates[1]) / 1e6

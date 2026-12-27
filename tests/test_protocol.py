@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 
 from languageagent.engine import Engine
 from languageagent.optimize import gepa_search
-from languageagent.report import paired_effects, projected_usd, summary, write_table
+from languageagent.report import paired_effects, summary, write_table
 from languageagent.task import score
 
 
@@ -63,14 +63,12 @@ class Protocol(unittest.TestCase):
         usage = [event(a, "test", 0.1) for a in rows for _ in range(2)]
         usage.extend([event("ours", "test", 0.2), event("ours", "train", 0.5)])
         scores = summary(rows, usage)
-        costs = scores["ours"]["costs"]
-        self.assertAlmostEqual(costs["total_usd"], 0.9)
-        self.assertAlmostEqual(projected_usd(costs, 20), 4.5)
-        self.assertAlmostEqual(projected_usd(costs, 0), 0.5)
+        self.assertNotIn("costs", scores["ours"])
         changes = paired_effects(rows, scores)
         self.assertAlmostEqual(changes[0]["delta_micro_f1"], 1 / 3)
-        self.assertAlmostEqual(changes[0]["delta_apply_usd_per_document"], 0.1)
-        self.assertAlmostEqual(changes[0]["delta_search_usd"], 0.5)
+        self.assertEqual(
+            set(changes[0]), {"left", "right", "documents", "delta_micro_f1"}
+        )
         with TemporaryDirectory() as tmp:
             write_table(
                 Path(tmp),

@@ -1,0 +1,26 @@
+# Does access to a tentative link improve verification?
+
+This protocol evaluates interaction between two model calls at fixed document context. The policy tested is a bounded hypothesis–review–revision loop. It tests one mechanism and does not identify the value of all agent architectures. Corpus-level statistics and the previous reading study informed the question. This is a new experiment, not a post-hoc reanalysis of the same targets.
+
+## Method
+
+[Self-Refine, algorithm 1](https://arxiv.org/pdf/2303.17651#page=3) and [source implementation](https://github.com/madaan/self-refine/blob/9a206d41e5d2d0c241bb441f41eeadb945afaa55/src/commongen/run.py) motivate one round of feedback and revision. [ImCoref-CeS, Checker-Splitter](https://aclanthology.org/2026.acl-long.1122.pdf#page=4) motivates checking a proposed referential link. [Multiagent Debate](https://proceedings.mlr.press/v235/du24e.html) motivates passing a proposed answer between isolated roles. No full implementation of these original systems is claimed. The intervention adapts the sequence, removes example prompts, includes a blind reviewer, and uses an identical final decision prompt. No labeled examples, lexical rules, restricted candidates, voting, probabilistic action thresholds or gold correction are used.
+
+All roles get byte-identical indexed document text from its beginning through the end of the target plus at most 320 characters, the complete ordered list of earlier marked mentions, and the same Russian coreference instruction. Use the original language of each passage. The output may be any prior address referring to the same entity or zero for a first mention. This is a diagnostic task with given positions, not a comparison of whole-document clustering scores. Other than the original input, roles receive only specified intermediate outputs. Model Qwen3.5 9B, DeepInfra BF16, reasoning off, temperature zero, requested seed 42, strict schema, maximum 256 output tokens per inference. Tokens are counted, not assumed equal.
+
+1. Direct. A shared draft selects a single address.
+2. Independent. A second model call, with the same weights, gives supporting evidence, a counterargument and its own decision without seeing the draft. Score this decision also as a single-call deliberation baseline.
+3. Parallel. The final reader gets the draft and the independent report.
+4. Interactive. The reviewer is given the draft ID, including zero, to challenge it, then the reader sees the draft and review with the same revision instruction. The feedback reports are generated with the same prompt and schema in both arms. Only the availability of the draft ID differs in the review input.
+
+The order of the two reviews and of the two decisions is counterbalanced by a separate deterministic hash. Reuse identical final inputs within the same case. Logical calls for parallel and interactive are both three, direct and independent one each. Intermediate failures invalidate only dependent outputs and are tallied explicitly as unsuccessful. An invalid address, malformed response or truncation is never rewritten. Retry transport errors only as in the original gateway. Persist the lock and all returned outputs. Pilot and main positions are disjoint. Stop and declare a new version if implementation errors require changing the protocol.
+
+## Data and sampling
+
+Use 240 goals per corpus, sorted by seeded hashes, and two separate technical pilot cases per corpus. Inscriptor materials at commit 6005d33, 12 previously studied documents, 20 new goals per text excluding all earlier pilot and evaluation positions. RuCoCo release v1.0.0, 60 previously unused Russian texts, four goals per text. LitBank at 3e50db0, 60 previously unused English texts, four goals per text, reconstructed from the CoNLL token and cluster columns. Corpus conventions differ, especially singletons. Do not pool absolute scores as if annotation criteria matched. Do not compare scores directly to those of the reading study.
+
+Exclude only the first mention, which has no predecessor, and documents without enough mentions for the planned sample and a reserved position. Use SHA-256 as specified in coref_multi.py. No disjointness of pretraining data is assumed. New lab targets may occur as context in the earlier experiment. Treat both other corpora as external checks. Any later change to the method requires a new manifest and independent evidence.
+
+## Analysis
+
+Primary contrast is interactive minus parallel, averaged equally across the three fixed corpora and across texts within each. Also report the external-only mean and all individual results including losses. Resample paired document differences within each corpus, 50,000 bootstrap draws per corpus with independent seeds, 95% percentile interval. For a claim of a positive effect in every corpus require positive lower endpoints of all three Bonferroni-adjusted two-sided intervals (98.33% each). State that bootstrap inference within fixed corpora does not establish universality. Secondary descriptive controls compare the same variants to the original draft and the independent deliberation response. Report valid counts, gains and losses, first versus repeated mentions, and token totals. No model or method selection using main outcomes.
